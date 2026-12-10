@@ -370,6 +370,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .t-list li > span { font-size: 13px; color: var(--aubergine-mid); }
 .t-list .small.picked { background: var(--brand); color: var(--brand-on); }
 .t-note { font-size: 13px; color: var(--aubergine-mid); }
+.t-sub { margin: -6px 0 8px; font-size: 13px; color: var(--aubergine-mid); }
 .t-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .t-card { display: grid; gap: 3px; font-size: 14px; animation: rise .4s both; }
 .t-card:nth-child(2) { animation-delay: .1s; }
@@ -435,7 +436,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .w:nth-child(odd) { --fx: -120%; } .w:nth-child(even) { --fx: 120%; }
 @keyframes fly { from { opacity: 0; transform: translateX(var(--fx, -100%)) rotate(-6deg); } }
 .w-tabs { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; animation: rise .5s both; animation-delay: calc(1.9s + var(--i) * 140ms); }
-.w-tabs span { text-align: center; font-size: 13px; font-weight: 700; padding: 8px 0 6px; border-bottom: 5px solid var(--c); }
+.w-tabs { border-top: 1px solid #e6dcea; padding-top: 6px; }
+.w-tabs span { display: grid; justify-items: center; gap: 3px; font-size: 12px; font-weight: 700; padding: 4px 0 6px; border-bottom: 4px solid var(--c); border-radius: 0 0 3px 3px; }
+.w-tabs svg { width: 22px; height: 22px; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .w-tabs .shell { --c: var(--shell); } .w-tabs .style { --c: var(--style); } .w-tabs .perks { --c: var(--perks); } .w-tabs .scan { --c: var(--scan); }
 .m-stack { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px 16px 16px; background: #fff; position: relative; }
 .m-stack h2 { font-size: 22px !important; font-weight: 800; animation: rise .4s both; }
@@ -623,3 +626,21 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
 .present-again { align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 18px; font-weight: 700; font-size: 14px; background: var(--primary); color: var(--primary-on); }
+
+/* Business, dev and QA on one app */
+.roles { display: grid; gap: 14px; }
+.role-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.role { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--primary); border-radius: 14px; padding: 14px 16px; animation: rise .5s both; animation-delay: calc(var(--i) * 120ms); }
+.role h4 { font-size: 18px; font-weight: 800; }
+.role small { display: block; color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
+.role ul { display: grid; gap: 6px; padding: 0; list-style: none; }
+.role li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.35; }
+.role li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+.rhythm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0; list-style: none; }
+.rhythm li { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; background: var(--ink); color: var(--ink-on, #fff); animation: rise .5s both; animation-delay: calc(var(--i) * 120ms); }
+.rhythm b { color: var(--lemon); font-size: 15px; }
+.rhythm span { font-size: 13px; opacity: .9; }
+
+/* Changing theme: the new one grows as a circle from the button (see src/theme.js). */
+html[data-vt=theme] .p-stage { view-transition-name: none; }
+html[data-vt=theme]::view-transition-old(root), html[data-vt=theme]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

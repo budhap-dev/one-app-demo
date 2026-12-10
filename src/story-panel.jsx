@@ -61,7 +61,7 @@ export function TodayMap({ pulse, pains, signIns }) {
       {pains.includes('list') && (
         <g className="break">
           <path d={`M${mid(0)} 64C${mid(0)} 4 ${mid(3)} 4 ${mid(3)} 64`} />
-          <text x="430" y="24">✕ list</text>
+          <text x="430" y="24">✕ orders</text>
         </g>
       )}
       {pains.includes('perk') && (
@@ -83,6 +83,9 @@ export function TodayMap({ pulse, pains, signIns }) {
           <text x={mid(i) + 12} y="243">Own data</text>
         </g>
       ))}
+      {/* Unseen boxes round each pair of apps, for the presentation's notes. */}
+      <rect data-mark="pair-web" x={x(0)} y="64" width={x(1) + 184 - x(0)} height="56" fill="none" />
+      <rect data-mark="pair-native" x={x(2)} y="64" width={x(3) + 184 - x(2)} height="56" fill="none" />
       <g className={`login ${lit.has('identity') ? 'lit' : ''} ${pains.includes('signin') ? 'sore' : ''}`} data-mark="login">
         <rect x="20" y="282" width="820" height="42" rx="10" />
         <text x="430" y="309">{signIns > 1 ? `One shared login, entered ${signIns} times` : 'One shared login: the only thing in common'}</text>
@@ -464,6 +467,28 @@ export function EventFlow() {
   );
 }
 
+/** How each role works on one app, and the rhythm they share. */
+export function Roles() {
+  return (
+    <div className="roles">
+      <div className="role-cols">
+        {UPKEEP.roles.map((r, i) => (
+          <section key={r.id} className="role" data-role={r.id} style={{ '--i': i }}>
+            <h4>{r.who}</h4>
+            <small>{r.lead}</small>
+            <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          </section>
+        ))}
+      </div>
+      <ol className="rhythm">
+        {UPKEEP.rhythm.map((x, i) => (
+          <li key={x.when} data-mark={`rhythm-${i}`} style={{ '--i': i + 3 }}><b>{x.when}</b><span>{x.what}</span></li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function Upkeep() {
   return (
     <>
@@ -482,6 +507,10 @@ function Upkeep() {
             </div>
           ))}
         </div>
+      </div>
+      <div className="card-list">
+        <h3>Business, dev and QA</h3>
+        <Roles />
       </div>
       <ul className="cards">
         {UPKEEP.practices.map((p, i) => <li key={p.title} style={{ '--i': i }}><b>{p.title}</b><span>{p.text}</span></li>)}

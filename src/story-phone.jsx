@@ -6,6 +6,14 @@ import { APPS } from './steps.js';
 import { money, perkAmount } from './use-demo.js';
 
 const Art = ({ svg, className }) => <div className={className} dangerouslySetInnerHTML={{ __html: svg }} />;
+/** The one app's tabs: one for each app, with Food inside Home. */
+export const TABS = [
+  { id: 'home', label: 'Home', icon: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z' },
+  { id: 'style', label: 'Style', icon: 'M12 7a2.5 2.5 0 1 1 2.5-2.5M12 7v3l9 6.5V19H3v-2.5L12 10' },
+  { id: 'perks', label: 'Perks', icon: 'M3 8h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM12 8v11' },
+  { id: 'scan', label: 'Scan', icon: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6M12 9v6M16 9v6' },
+];
+
 export const AppIcon = ({ app }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={app.icon} /></svg>;
 const appById = Object.fromEntries(APPS.map((a) => [a.id, a]));
 
@@ -75,7 +83,8 @@ function FoodApp({ demo, customer }) {
   const picks = [...planFor(customer).products, 'milk', 'bananas'].filter((id) => products[id].store === 'food');
   return (
     <>
-      <h2>Suggested for you</h2>
+      <h2>Order again</h2>
+      <p className="t-sub">From your past orders</p>
       <Pain>Only Food products. This app can’t see what {customer.firstName} buys from Style.</Pain>
       <ul className="t-list">
         {picks.map((id) => {
@@ -84,12 +93,12 @@ function FoodApp({ demo, customer }) {
             <li key={id}>
               <Art className="tile" svg={productSvg(id)} />
               <span><b>{products[id].name}</b>{money(products[id].price)}</span>
-              <button className={on ? 'small picked' : 'small'} aria-pressed={on} onClick={() => todayList(id)}>{on ? 'On list' : 'Add to list'}</button>
+              <button className={on ? 'small picked' : 'small'} aria-pressed={on} onClick={() => todayList(id)}>{on ? 'In basket' : 'Add to basket'}</button>
             </li>
           );
         })}
       </ul>
-      <p className="t-note">Your list: {today.list.length} {today.list.length === 1 ? 'item' : 'items'}, saved in the Food app</p>
+      <p className="t-note">Basket: {today.list.length} {today.list.length === 1 ? 'item' : 'items'}, for delivery. Your past orders stay in this app.</p>
     </>
   );
 }
@@ -147,8 +156,8 @@ function ScanApp({ demo }) {
       <div className="t-finder"><span className="beam" /><p>Point at a barcode</p></div>
       <h2>Your Scan list</h2>
       <Pain>{n
-        ? `Your Food list has ${n} ${n === 1 ? 'item' : 'items'}. None of them are here: Scan keeps its own list.`
-        : 'Scan keeps its own list. What you add in the Food app never shows here.'}</Pain>
+        ? `Your Food basket has ${n} ${n === 1 ? 'item' : 'items'}. Scan can’t see it, or your past orders, so this list starts empty.`
+        : 'Scan can’t see what you order from Food, so this list starts empty.'}</Pain>
       <p className="t-empty">Nothing on this list yet</p>
       {active > 0 && <Pain>You activated {active === 1 ? 'a perk' : `${active} perks`} in Perks. Scan can’t show {active === 1 ? 'it' : 'them'}.</Pain>}
     </>
@@ -170,7 +179,7 @@ function DesignPhone({ name }) {
         <span className="m-one">One app</span>
       </div>
       <div className="m-wire" aria-label="The one app’s home screen, built from all four apps">
-        <div className="w shell" style={{ '--i': 0 }}><b>Hello {name}</b><small>Shell, new</small></div>
+        <div className="w shell" style={{ '--i': 0 }}><b>Hello {name}</b><small>New in one app</small></div>
         <div className="w recs tall" data-mark="design-plan" style={{ '--i': 1 }}><b>A plan from all four apps</b><small>Recommendations</small></div>
         <div className="w-row">
           <div className="w food" style={{ '--i': 2 }}><small>Food</small></div>
@@ -178,8 +187,12 @@ function DesignPhone({ name }) {
           <div className="w food" style={{ '--i': 4 }}><small>Food</small></div>
         </div>
         <div className="w perks" style={{ '--i': 5 }}><b>Your perks, ready to use</b><small>Perks</small></div>
-        <div className="w-tabs" style={{ '--i': 6 }}>
-          <span className="shell">Home</span><span className="style">Style</span><span className="perks">Perks</span><span className="scan">Scan</span>
+        <div className="w-tabs" data-mark="design-tabs" role="img" aria-label="Tabs: Home, Style, Perks and Scan" style={{ '--i': 6 }}>
+          {TABS.map((t) => (
+            <span key={t.id} className={t.id === 'home' ? 'shell' : t.id}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} /></svg>{t.label}
+            </span>
+          ))}
         </div>
       </div>
     </div>

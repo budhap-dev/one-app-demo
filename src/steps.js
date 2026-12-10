@@ -2,7 +2,7 @@
 
 /** The four mobile apps that exist today. */
 export const APPS = [
-  { id: 'food', name: 'Food', built: 'Flutter + web app', what: 'Grocery shopping and lists', icon: 'M3 9h18l-2.2 11H5.2zM7.5 9 12 3.5 16.5 9M9 13v3.5M15 13v3.5' },
+  { id: 'food', name: 'Food', built: 'Flutter + web app', what: 'Grocery orders online', icon: 'M3 9h18l-2.2 11H5.2zM7.5 9 12 3.5 16.5 9M9 13v3.5M15 13v3.5' },
   { id: 'style', name: 'Style', built: 'React Native + web app', what: 'Clothing and home', icon: 'M12 7a2.5 2.5 0 1 1 2.5-2.5M12 7v3l9 6.5V19H3v-2.5L12 10' },
   { id: 'perks', name: 'Perks', built: 'React Native', what: 'Loyalty balance and offers', icon: 'M3 8h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM12 8v11' },
   { id: 'scan', name: 'Scan', built: 'React Native', what: 'Scan as you shop in store', icon: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6M12 9v6M16 9v6' },
@@ -20,7 +20,7 @@ export const PAINS = [
   { id: 'signin', title: 'Signing in again and again', text: 'One login, but each app asks for it and keeps its own session.', hint: 'Open two apps' },
   { id: 'picks', title: 'Picks from one shop only', text: 'Each app suggests only its own products, from its own data.', hint: 'Open Food' },
   { id: 'perk', title: 'Perks out of sight', text: 'An offer activated in Perks shows in no other app: not in Food, Style or Scan.', hint: 'Activate a perk, then open Style or Scan' },
-  { id: 'list', title: 'Two lists that never meet', text: 'Food and Scan each keep their own shopping list. What you add in one never shows in the other.', hint: 'Add to your list in Food, then open Scan' },
+  { id: 'list', title: 'Past orders never reach the store', text: 'Food knows what she orders every week. Scan, in the store, can’t see it, so its list starts empty.', hint: 'Look at Order again in Food, then open Scan' },
 ];
 
 export const BUSINESS_PAINS = [
@@ -57,7 +57,7 @@ export const TECH = {
     { id: 'c', title: 'Mini-apps loaded later', text: 'The shell downloads each team’s module on its own.', good: 'Teams release on their own', bad: 'The most complex. App store rules limit it.' },
   ],
   modules: [
-    { app: 'food', today: 'Flutter, showing the Food web app', becomes: 'Web view', reused: 'The Food web app: search, list, basket and checkout', rebuilt: 'The Flutter wrapper, as a React Native screen, and its own login' },
+    { app: 'food', today: 'Flutter, showing the Food web app', becomes: 'Web view', reused: 'The Food web app: search, past orders, basket and checkout', rebuilt: 'The Flutter wrapper, as a React Native screen, and its own login' },
     { app: 'style', today: 'React Native, showing the Style web app', becomes: 'Web view', reused: 'The Style web app: product pages, sizes, basket and checkout', rebuilt: 'Its own login and navigation' },
     { app: 'perks', today: 'React Native', becomes: 'Package', reused: 'Its screens, and the loyalty service behind them', rebuilt: 'Its own login and navigation' },
     { app: 'scan', today: 'React Native', becomes: 'Package', reused: 'Its screens, the scanner and the link to the tills', rebuilt: 'Its own list, replaced by the one shared list' },
@@ -84,7 +84,7 @@ export const TECH = {
   work: [
     { title: 'One session in every web view', text: 'The shell passes the customer’s session into the Food and Style web views, and each web app skips its own login.' },
     { title: 'One set of messages', text: 'Both web apps talk to the shell the same way: get the session, add to the list, open a screen, record an event. An adapter covers Food’s old Flutter messages until the web app is updated.' },
-    { title: 'One list', text: 'The shopping list moves to one service behind the app API. The Food web app and Scan both use it.' },
+    { title: 'One list', text: 'Scan’s list moves to one service behind the app API. The plan and Food’s past orders fill it, and Scan ticks it off in store.' },
     { title: 'One React Native version', text: 'Style, Perks and Scan move to the same React Native version and the same libraries first.' },
     { title: 'Back goes back', text: 'The shell’s tabs, the Android back button and each web app’s own history work together, so back never throws a customer out.' },
     { title: 'Keep the busiest app', text: 'The app with the most customers becomes the one app, keeping its installs and ratings. Even Food can: the stores check the app ID and signing key, not how the app is built.' },
@@ -144,6 +144,26 @@ export const UPKEEP = {
     { title: 'Plumbing built once', text: 'Networking, analytics, crash reports and notifications, built once instead of four times.' },
     { title: 'See every request', text: 'Tracing follows each request from the phone, through the app API, to each service.' },
     { title: 'Keep the app small and fast', text: 'Each module has a size and start-up budget, checked on every build. Libraries the four apps each brought in are removed.' },
+  ],
+  /** How business, development and QA work on one app without waiting for each other. */
+  roles: [
+    {
+      id: 'business', who: 'Business', lead: 'A product owner for each shop',
+      points: ['Keeps their own roadmap, budget and targets', 'Chooses the day a feature goes live, with a flag', 'Agrees the shared parts, such as Home, in one planning'],
+    },
+    {
+      id: 'dev', who: 'Development', lead: 'Each team in its own module',
+      points: ['Runs its module alone in a dev shell, already signed in', 'Food and Style change their web apps any day', 'Native changes join the weekly app release'],
+    },
+    {
+      id: 'qa', who: 'QA', lead: 'Testing at three levels',
+      points: ['Each team tests its own module', 'Contract tests stop one team breaking another', 'Every merge builds the whole app and runs the main journeys'],
+    },
+  ],
+  rhythm: [
+    { when: 'Any day', what: 'Web app changes, and flags switched on' },
+    { when: 'Every week', what: 'One app release, to a few customers first' },
+    { when: 'Every two weeks', what: 'One planning for the shared parts' },
   ],
 };
 
@@ -269,8 +289,8 @@ export const STEPS = [
     real: 'The Scan app’s own React Native screens and scanner, as a package in the shell',
     uses: ['api', 'food', 'till', 'perks'],
     merge: [
-      { name: 'Scan', now: 'A separate app with its own list, not linked to Food’s list or to Perks.', together: 'Part of the one app. It ticks off the list as you scan.' },
-      { name: 'Food', now: 'Its list stays in the Food app, apart from the one in Scan.', together: 'The list made in Plan comes with you into the store.' },
+      { name: 'Scan', now: 'A separate app with its own list, not linked to Food’s orders or to Perks.', together: 'Part of the one app. It ticks off the list as you scan.' },
+      { name: 'Food', now: 'Its past orders stay in the Food app. The store never sees them.', together: 'What she orders often, and the plan, go on the list she takes into the store.' },
       { name: 'Perks', now: 'Money back is shown in its own app.', together: 'Money back is added as soon as you finish.' },
     ],
     needs: [

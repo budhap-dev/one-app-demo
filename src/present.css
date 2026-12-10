@@ -188,3 +188,17 @@
   /* No room for side notes on a phone: keep the circles and underlines only. */
   .marks .mk-arrow, .marks .mk-head, .marks .mk-note { display: none; }
 }
+/* A word in a title, picked out with a highlighter swipe. */
+.b-word { position: relative; z-index: 0; white-space: nowrap; }
+.b-word::before { content: ''; position: absolute; z-index: -1; inset: 14% -8px 6% -10px; background: var(--lemon); border-radius: 8px 18px 10px 14px; transform: rotate(-1.5deg) scaleX(0); transform-origin: left center; animation: swipe .6s .7s cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes swipe { to { transform: rotate(-1.5deg) scaleX(1); } }
+html[data-theme=dark] .b-word { animation: ink .25s .85s forwards; }
+@keyframes ink { to { color: #2b1238; } }
+.b-visual .roles { gap: 18px; }
+.b-visual .role { padding: 18px 22px; }
+.b-visual .role h4 { font-size: 22px; }
+.b-visual .role small { font-size: 15px; }
+.b-visual .role li { font-size: clamp(14px, 1.15vw, 17px); }
+.b-visual .role ul { gap: 4px; }
+.b-visual .rhythm li { padding: 12px 18px; }
+.b-visual .rhythm b { font-size: 18px; } .b-visual .rhythm span { font-size: 15px; }

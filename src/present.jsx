@@ -6,7 +6,7 @@ import { APPS, PAINS, BUSINESS_PAINS, TECH, RECS, ROADMAP, RISKS } from './steps
 import { BEATS, PRESENT_ACTS } from './beats.js';
 import { Phone } from './phone.jsx';
 import { AppIcon } from './story-phone.jsx';
-import { TodayMap, Builds, ArchOne, EventFlow } from './story-panel.jsx';
+import { TodayMap, Builds, ArchOne, EventFlow, Roles } from './story-panel.jsx';
 import { THEMES } from './panel.jsx';
 import { Marks } from './marks.jsx';
 import './present.css';
@@ -82,7 +82,7 @@ export function Presentation({ demo, theme, index, setIndex, onExplore }) {
         </nav>
         <div className="p-tools">
           <div className="toggle theme" role="group" aria-label="Theme">
-            {THEMES.map((t) => <button key={t.id} aria-pressed={theme.choice === t.id} onClick={() => theme.setChoice(t.id)}>{t.label}</button>)}
+            {THEMES.map((t) => <button key={t.id} aria-pressed={theme.choice === t.id} onClick={(e) => theme.setChoice(t.id, e)}>{t.label}</button>)}
           </div>
           <button className="p-tool" onClick={fullscreen} title="Full screen (F)">Full screen</button>
           <button className="p-tool strong" onClick={() => onExplore(beat.step)} title="Explore every part (E)">Explore</button>
@@ -100,7 +100,7 @@ export function Presentation({ demo, theme, index, setIndex, onExplore }) {
             <li key={a.id} className="p-group">
               {BEATS.map((b, i) => b.act === a.id && (
                 <button key={b.id} className={i === index ? 'p-now' : i < index ? 'p-done' : ''} onClick={() => go(i)}
-                  aria-label={`${i + 1}: ${fill(Array.isArray(b.title) ? b.title.join(' ') : b.title, name)}`} aria-current={i === index ? 'step' : undefined} />
+                  aria-label={`${i + 1}: ${fill(Array.isArray(b.title) ? b.title.join(' ') : b.title, name).replaceAll('*', '')}`} aria-current={i === index ? 'step' : undefined} />
               ))}
             </li>
           ))}
@@ -118,6 +118,9 @@ function fullscreen() {
 }
 
 const fill = (text, name) => text?.replaceAll('{name}', name);
+
+/** A beat title. A word in *stars* can be marked, as `title-word`. */
+const titled = (text, name) => fill(text, name).split(/\*(.+?)\*/).map((part, i) => (i % 2 ? <span key={i} className="b-word" data-mark="title-word">{part}</span> : part));
 
 function Beat({ beat, demo, name, onExplore }) {
   const root = useRef(null);
@@ -161,7 +164,7 @@ function PhoneBeat({ beat, demo, name }) {
     <div className="phone-beat">
       <div className="b-copy">
         <p className="b-kicker r" style={{ '--i': 0 }}>{beat.kicker}</p>
-        <h1 className="b-title r" style={{ '--i': 1 }}>{fill(beat.title, name)}</h1>
+        <h1 className="b-title r" style={{ '--i': 1 }}>{titled(beat.title, name)}</h1>
         <ol className="b-points">
           {beat.points.map((p, i) => <li key={p} className="r" style={{ '--i': i + 2 }}><i>{i + 1}</i>{p}</li>)}
         </ol>
@@ -178,7 +181,7 @@ function VisualBeat({ beat, name }) {
     <>
       <div className="b-copy wide">
         <p className="b-kicker r" style={{ '--i': 0 }}>{beat.kicker}</p>
-        <h1 className="b-title r" style={{ '--i': 1 }}>{fill(beat.title, name)}</h1>
+        <h1 className="b-title r" style={{ '--i': 1 }}>{titled(beat.title, name)}</h1>
         <p className="b-text r" style={{ '--i': 2 }}>{fill(beat.text, name)}</p>
       </div>
       <div className={`b-visual v-${beat.visual} r`} style={{ '--i': 3 }}><Visual /></div>
@@ -284,13 +287,13 @@ function Teams() {
         <b>Platform team</b>
         <span>Shell · login · design system · app API · event stream · release tools</span>
       </div>
-      <div className="team-row">
+      <div className="team-row" data-mark="team-row">
         {APPS.map((a, i) => (
           <div key={a.id} className="team" data-app={a.id} style={{ '--i': i }}>
             <AppIcon app={a} />
             <b>{a.name} team</b>
             <span>{a.name} module + {a.name === 'Scan' ? 'tills' : `${a.name} service`}</span>
-            <small data-mark={i === 0 ? 'team-flags' : undefined}>Ships behind its own flags</small>
+            <small>Ships behind its own flags</small>
           </div>
         ))}
       </div>
@@ -328,6 +331,7 @@ const VISUALS = {
   ladder: Ladder,
   data: () => <div className="map-wrap"><EventFlow /></div>,
   teams: Teams,
+  roles: Roles,
   roadmap: Roadmap,
   risks: Risks,
 };
