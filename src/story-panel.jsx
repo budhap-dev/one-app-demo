@@ -111,7 +111,7 @@ function Design() {
           </g>
         ))}
         <text className="col-label" x="120" y="14">Today</text>
-        <text className="col-label" x="720" y="14">In the one app</text>
+        <text className="col-label" x="720" y="14">Tabs in the one app</text>
         {DESIGN.sections.map((s, i) => (
           <g key={s.id} className={`section-box ${i === 0 ? 'hero' : ''}`} style={{ '--i': i + 4 }}>
             <rect x="600" y={yl(i) - 25} width="240" height="50" rx="12" />
@@ -119,6 +119,7 @@ function Design() {
           </g>
         ))}
       </svg></div>
+      <p className="aside design-note">{DESIGN.note}</p>
       <ul className="cards">
         {DESIGN.principles.map((p, i) => <li key={p.title} style={{ '--i': i }}><b>{p.title}</b><span>{p.text}</span></li>)}
       </ul>

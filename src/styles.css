@@ -413,6 +413,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .design-map .section-box rect { fill: #fff; stroke: var(--aubergine); stroke-width: 2.5; } .design-map .section-box text { text-anchor: middle; font-weight: 700; }
 .design-map .section-box.hero rect { fill: var(--lemon); }
 .design-map .link { fill: none; stroke: var(--brand); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .85; animation: draw .8s cubic-bezier(.5, 0, .3, 1) forwards; animation-delay: calc(.5s + var(--i) * 130ms); }
+.design-note { margin-top: -6px; max-width: 75ch; }
 .design-map .col-label { font-size: 14px; font-weight: 700; fill: var(--aubergine-mid); text-anchor: middle; text-transform: uppercase; letter-spacing: .08em; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .cards li { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border-radius: 14px; background: var(--lilac); font-size: 14px; border-left: 6px solid var(--aubergine); animation: rise .45s both; animation-delay: calc(.3s + var(--i) * 80ms); transition: transform .2s; }

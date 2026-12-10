@@ -37,8 +37,9 @@ export const DESIGN = {
     { id: 'perks', label: 'Perks' },
     { id: 'scan', label: 'Scan' },
   ],
-  // Which of today's apps feeds each part of the one app.
-  links: [['food', 'home'], ['food', 'scan'], ['style', 'home'], ['style', 'style'], ['perks', 'home'], ['perks', 'perks'], ['perks', 'scan'], ['scan', 'scan']],
+  // Which of today's apps feeds each tab of the one app. Scan feeds Home too: what people buy in store shapes their picks and balance.
+  links: [['food', 'home'], ['food', 'scan'], ['style', 'home'], ['style', 'style'], ['perks', 'home'], ['perks', 'perks'], ['perks', 'scan'], ['scan', 'home'], ['scan', 'scan']],
+  note: 'Food has no tab of its own. It runs through Home, the plan and the list you take into Scan. Scan stays a tab because shopping in store is its own moment: camera first, quick, and with the list and perks in view.',
   principles: [
     { title: 'One design system', text: 'Shared colours, type and components, so screens from four teams feel like one app.' },
     { title: 'Tabs for moments, not teams', text: 'Home, Style, Perks and Scan. Food runs through Home, the plan and the list.' },
