@@ -39,7 +39,7 @@ Use **Next** or the left and right arrow keys to move through the 13 steps.
 |---|---|---|---|
 | 1 Today | Four apps | Open Food and add to the list. Open Perks and activate an offer. Then open Style and Scan. | Four apps, one login, and nothing else shared. Watch the problems light up. |
 | 2 Bring them together | Design | Let the four icons merge | Organise around what customers do, not around the four teams. |
-| | Technology | Point at the recommended option | Three apps are React Native and two are web apps in a wrapper, so all four become modules in one React Native shell. Don’t rebuild everything. |
+| | Technology | Let the diagram play, then press **Four store files** and **One app** to replay it. Point at the recommended option | Three apps are React Native and two are web apps in a wrapper, so all four become modules in one React Native shell. Don’t rebuild everything. |
 | | Architecture | Press **Today**, then **One app** | One front door, services unchanged, events instead of wiring. |
 | 3 One app | Home | Switch from Maya to Owen, then back | One request decides the whole home screen. |
 | | Plan | Add the sun cream to the list | Food and Style products in one plan, each with a reason. |
@@ -47,6 +47,8 @@ Use **Next** or the left and right arrow keys to move through the 13 steps.
 | | Perks | Activate the sun cream perk | The Perks app’s own screens move in as they are. |
 | | Scan | Scan the sun cream and milk, then finish | The list and the perk follow the customer into the store. |
 | 4 Make it better | Recommendations, Data, Maintainability, Roadmap | Let each step animate | Picks across all shops, one stream of events, teams that ship behind their own flags, and five phases to get there, with a plan for each risk. |
+
+Use **Light**, **Dark** or **Auto** at the top of the controls to match the room. Dark suits a dim room or a projector.
 
 Two strong extras in act 3:
 

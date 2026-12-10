@@ -8,7 +8,7 @@ Last updated: 10 December 2026
 
 These come from the project owner and override anything else in this file.
 
-1. **Do not commit, merge or push.** The owner checks the work first. Make changes in the local folder only, until they say otherwise.
+1. **Ship each finished change.** Since 10 December 2026 the owner wants changes committed, pushed, raised as a pull request and merged without asking each time. Run `npm test` and `npm run build` first, and report what was merged.
 2. **Use no company terms.** This covers code, comments, screen text, file names, commit messages and this file. It includes brand, product, loyalty scheme and people's names. If you are unsure whether a word counts, ask the owner, and don't write the list of banned words anywhere in this project.
 3. **Mock everything.** No real customers, prices, sign-in, payments or calls to outside services.
 4. **It must deploy to Vercel.**
@@ -70,8 +70,8 @@ Everything in this section is built, unless section 9 says otherwise.
 
 | Act | Steps | Phone | Panel |
 |---|---|---|---|
-| 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, two lists that never meet. What the business runs into. |
-| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. Three ways to build it, with “One shell, four modules” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
+| 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login, each labelled with what it is built with. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, two lists that never meet. What the business runs into. |
+| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. A diagram that animates four store files, each with its own APK, IPA and app ID, into one build: the web apps move into web views, Perks and Scan move in as packages, the three React Native layers become the shell, and Food's Flutter wrapper is replaced. Three ways to build it, with “One shell, four modules” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
 | 3 One app | Home, Plan, Style, Perks, Scan | The one app, as described below | As described below |
 | 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four module teams. Five phases, and five risks with a plan for each. |
 
@@ -92,11 +92,12 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | Control | It must |
 |---|---|
 | Customer | Switch customer and reset the journey. Maya gets the sun plan, Owen school, and Leila baby. |
-| X-ray view | Colour and label each part of the phone by the app it comes from, and say whether it is new, reused or rebuilt. |
+| X-ray view | Colour and label each part of the phone by the app it comes from, and say how it gets there: new in the shell, a web app in a web view, or a React Native package. |
 | Shared sign-in | Turn the Style module's use of the shell's login on or off. |
 | Personalisation consent | When off, never call recommendations. Show popular products instead. |
 | Recommendation service | When off, act as if it has failed. Show popular products, and never an error. |
 | Start again | Reset the journey and the four apps in act 1, for the current customer. The switches stay as they are. |
+| Theme | Light, Dark or Auto, which follows the computer. It sits at the top of the controls, and the choice is kept between visits. The phone's screens look the same in both themes. |
 
 ### "Under the hood" panel, in act 3
 
@@ -146,6 +147,7 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | `src/panel.jsx` | The controls, story navigation, map and request list |
 | `src/story-panel.jsx` | The panel in acts 1, 2 and 4: maps, diagrams, cards and animations |
 | `src/steps.js` | All the wording, for every step |
+| `src/theme.js` | The light and dark themes, and the saved choice. `index.html` applies it before the first paint |
 | `src/styles.css` | All styling and animation |
 | `index.html` | The page that loads `src/main.jsx` |
 | `vite.config.js` | Build settings, and `mockApi()`, which runs `api/*.js` during `npm run dev` and `npm run preview` |
@@ -185,6 +187,7 @@ These were design choices, so the owner can change them.
 - **Colours:** lemon `#ffd43b` and aubergine `#2b1238`, with white and pale lilac. Avoid green, so the demo doesn't look like a real brand.
 - **App colours:** Food orange `#ff5a1f` with aubergine text, Style pink `#d1106c`, Perks violet `#7b3fe4` and Scan blue `#0a74c4`, all with white text. Recommendations are gold `#ffb800` with aubergine text, and the shell is aubergine with lemon. Act 1, the diagrams, the X-ray view and the map all use them. Text on each colour was checked for contrast.
 - **The one app** uses lemon and aubergine. The background behind the phone is four colours in act 1, glows lemon in act 2, and is lemon from act 3.
+- **Themes:** everything around the phone uses the theme colours at the top of `src/styles.css`. In light, the controls are a pale lilac panel and the story panel is white. In dark, both are deep aubergine, the background behind the phone is dark with a lemon glow, and the main buttons turn lemon. The phone's screens keep their light colours in both, as a real app would look the same whatever the presenter's laptop uses.
 - **Animation:** steps reveal in sequence, the apps open and merge, diagrams draw themselves and measures count up. All of it is switched off for reduced motion.
 - **Font:** Fira Sans, stored in `public/fonts`, so it needs no outside service.
 - **Offers** look like shelf-edge price tickets.
@@ -201,6 +204,7 @@ These were design choices, so the owner can change them.
 | `npm install` on the owner's computer | Works with Node 24 and npm 11. npm skips esbuild's install script, which does no harm |
 | Vite: `npm run dev`, hot reload and `npm run preview` | Works. Style and screen edits keep the demo's place, wording edits return to the same step, and the mock API answers in both modes |
 | Vercel deployment | **Not checked** |
+| Light and dark themes, at laptop and phone sizes, in headless Chromium | Works, with no console errors. The Technology diagram animates in both |
 | Safari, Firefox and a real phone | **Not checked** |
 
 ## 9. Known gaps
@@ -233,8 +237,9 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 2. Done: the panel now shows each service today and in one app, and what a real version needs.
 2a. Done, not yet reviewed: the demo was rebuilt as a four-act story. It starts from four separate mobile apps that share only a login, and Style is now a module instead of a website.
 2b. Done, not yet reviewed: Technology now uses the real apps' stacks. Perks and Scan are no longer shown as rebuilt or wrapped: they move in as packages, and Food and Style open in web views. The Style, Perks, Scan and Roadmap steps, the X-ray labels and the README were changed to match.
+2c. Done, not yet reviewed: light and dark themes, the Technology diagram of four store files becoming one, what each app is built with in act 1, and X-ray labels that say how each part arrives.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
-4. Done: the demo was pushed and pull request 1 was raised. Next, the owner reviews and merges it.
+4. Done: pull request 1 was merged into `main` on 10 December 2026.
 5. Once the owner agrees, deploy to Vercel.
 6. Check the deployed site on the laptop that will be used to present.
 
@@ -244,7 +249,7 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 - No approval is needed, because GitHub doesn't let the owner approve their own pull request.
 - Comment threads must be resolved before merging. Force-pushing to `main` and deleting it are blocked.
 - A branch is deleted automatically once its pull request is merged.
-- Only the owner merges.
+- Claude merges its own pull requests, as ground rule 1 says.
 
 ### Ideas, not agreed
 
@@ -262,4 +267,4 @@ Ask the owner before starting any of these.
 - [ ] Each of the four switches still does what section 4 says.
 - [ ] No company terms were added.
 - [ ] This file is updated if behaviour changed.
-- [ ] Nothing was committed, merged or pushed without the owner's say-so.
+- [ ] The change is merged through a pull request, and local `main` is up to date.

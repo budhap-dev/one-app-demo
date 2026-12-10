@@ -10,10 +10,18 @@ const SWITCHES = [
   { key: 'recommendations', label: 'Recommendation service', hint: 'Turn off to pretend it has failed' },
 ];
 
-export function Controls({ demo }) {
+const THEMES = [{ id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }, { id: 'auto', label: 'Auto' }];
+
+export function Controls({ demo, theme }) {
   const { customerId, switches, flip, restart } = demo;
   return (
     <div className="controls">
+      <div className="brand-row">
+        <span className="mark" aria-hidden="true" />
+        <div className="toggle theme" role="group" aria-label="Theme">
+          {THEMES.map((t) => <button key={t.id} aria-pressed={theme.choice === t.id} onClick={() => theme.setChoice(t.id)}>{t.label}</button>)}
+        </div>
+      </div>
       <h1>Four apps, one app</h1>
       <p>A demo with made-up shops, customers and prices.</p>
       <fieldset className="people">
