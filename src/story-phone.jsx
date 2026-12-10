@@ -19,7 +19,7 @@ export function TodayPhone({ demo }) {
       <div className="sb-status" aria-hidden="true"><span>9:41</span><span>●●● 5G</span></div>
       <p className="sb-hello">{customer.firstName}’s phone</p>
       <p className="sb-sub">Four apps from one retailer</p>
-      <div className="sb-grid">
+      <div className="sb-grid" data-mark="app-icons">
         {APPS.map((a, i) => (
           <button key={a.id} className="app-icon" data-app={a.id} style={{ '--i': i }} onClick={() => openApp(a.id)}>
             <span className="icon-tile"><AppIcon app={a} />{today.signedIn.includes(a.id) && <i className="signed" title="Signed in" />}</span>
@@ -27,7 +27,7 @@ export function TodayPhone({ demo }) {
           </button>
         ))}
       </div>
-      <div className="sb-foot" aria-label="What this means">
+      <div className="sb-foot" data-mark="sb-foot" aria-label="What this means">
         <span><b>4</b> downloads</span><span><b>4</b> sessions</span><span><b>1</b> shared login</span>
       </div>
     </div>
@@ -171,7 +171,7 @@ function DesignPhone({ name }) {
       </div>
       <div className="m-wire" aria-label="The one app’s home screen, built from all four apps">
         <div className="w shell" style={{ '--i': 0 }}><b>Hello {name}</b><small>Shell, new</small></div>
-        <div className="w recs tall" style={{ '--i': 1 }}><b>A plan from all four apps</b><small>Recommendations</small></div>
+        <div className="w recs tall" data-mark="design-plan" style={{ '--i': 1 }}><b>A plan from all four apps</b><small>Recommendations</small></div>
         <div className="w-row">
           <div className="w food" style={{ '--i': 2 }}><small>Food</small></div>
           <div className="w style" style={{ '--i': 3 }}><small>Style</small></div>

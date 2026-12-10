@@ -64,6 +64,26 @@ All invented. Use these in place of any real name.
 
 Everything in this section is built, unless section 9 says otherwise.
 
+### Presentation and Explore
+
+The demo has two modes.
+
+- **Presentation** is what a laptop opens on. It shows one point at a time, full screen, in 26 beats across the four acts, for an audience of both technical and non-technical people. Each beat has a short title, a few lines, and one picture: a diagram, a set of cards, or the live phone. Hand-drawn circles, underlines, arrows and notes in red marker then draw onto the points that matter, one after another. Beats slide between each other, and an act opens with a large numbered card. In act 3 the phone is live, so the presenter can tap it.
+- **Explore** is the full page described in the rest of this section: phone, story panel and controls. The Explore button, the E key or a link to a step (such as `#plan`) opens it, on the step that matches the beat. "Back to the presentation" returns to the same beat. A phone opens on Explore.
+
+| Key | Does |
+|---|---|
+| Right arrow, Page Down, Space | Next beat. Most clickers send Page Down |
+| Left arrow, Page Up | Previous beat |
+| Home, End | First or last beat |
+| F | Full screen |
+| E | Explore |
+
+- The address holds the beat, such as `#present/12`, so a reload or a link returns to it.
+- The wording and marks for every beat are in `src/beats.js`. Marks are scripted. There is no live pen.
+- The marks are redrawn if the window changes size. On a phone only the circles and underlines show, as there is no room for the notes.
+- With reduced motion, beats change without sliding and the marks appear at once.
+
 ### The story
 
 13 steps in four acts. The panel shows the act and its steps, a progress bar and a Next button. The left and right arrow keys move through all 13.
@@ -147,6 +167,10 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | `src/panel.jsx` | The controls, story navigation, map and request list |
 | `src/story-panel.jsx` | The panel in acts 1, 2 and 4: maps, diagrams, cards and animations |
 | `src/steps.js` | All the wording, for every step |
+| `src/present.jsx` | The presentation: the beats, keys, and the diagrams and cards each beat shows |
+| `src/beats.js` | The wording and marks for every beat |
+| `src/marks.jsx` | Draws the hand-drawn circles, underlines, arrows and notes onto anything with a matching `data-mark` |
+| `src/present.css` | The presentation's styling, slides between beats and marker animation |
 | `src/theme.js` | The light and dark themes, and the saved choice. `index.html` applies it before the first paint |
 | `src/styles.css` | All styling and animation |
 | `index.html` | The page that loads `src/main.jsx` |
@@ -189,7 +213,8 @@ These were design choices, so the owner can change them.
 - **The one app** uses lemon and aubergine. The background behind the phone is four colours in act 1, glows lemon in act 2, and is lemon from act 3.
 - **Themes:** everything around the phone uses the theme colours at the top of `src/styles.css`. In light, the controls are a pale lilac panel and the story panel is white. In dark, both are deep aubergine, the background behind the phone is dark with a lemon glow, and the main buttons turn lemon. The phone's screens keep their light colours in both, as a real app would look the same whatever the presenter's laptop uses.
 - **Animation:** steps reveal in sequence, the apps open and merge, diagrams draw themselves and measures count up. All of it is switched off for reduced motion.
-- **Font:** Fira Sans, stored in `public/fonts`, so it needs no outside service.
+- **Font:** Fira Sans, stored in `public/fonts`, so it needs no outside service. The marker notes use Caveat Bold, stored there too, under the SIL Open Font Licence in `OFL-caveat.txt`.
+- **Marker:** red, `#dd2d17` in light and `#ff6b4f` in dark, so it reads as a pen on top of the slide and not as part of it.
 - **Offers** look like shelf-edge price tickets.
 - **Wording:** plain British English, short sentences, sentence case.
 
@@ -205,6 +230,8 @@ These were design choices, so the owner can change them.
 | Vite: `npm run dev`, hot reload and `npm run preview` | Works. Style and screen edits keep the demo's place, wording edits return to the same step, and the mock API answers in both modes |
 | Vercel deployment | **Not checked** |
 | Light and dark themes, at laptop and phone sizes, in headless Chromium | Works, with no console errors. The Technology diagram animates in both |
+| All 26 beats of the presentation, at 1440×900 and 1280×720, in light and dark, in headless Chromium | Works, with no console errors. Every mark draws and no note covers content. Keys, Explore and back, tapping the live phone, and links to a beat all work |
+| The presentation at phone size | Fits with no sideways scrolling. Notes are hidden |
 | Safari, Firefox and a real phone | **Not checked** |
 
 ## 9. Known gaps
@@ -216,6 +243,7 @@ These were design choices, so the owner can change them.
 - Not known yet: which React Native version Style, Perks and Scan each use, and what Food's Flutter wrapper does besides showing the web page. Both decide how much work the merge is.
 - In act 4 the phone shows Home only.
 - The measures in Data are example targets, not real figures.
+- In the presentation, the Technology beat plays the four store files becoming one once. Its replay buttons are only in Explore.
 
 ### Assumptions the story relies on
 
@@ -238,6 +266,7 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 2a. Done, not yet reviewed: the demo was rebuilt as a four-act story. It starts from four separate mobile apps that share only a login, and Style is now a module instead of a website.
 2b. Done, not yet reviewed: Technology now uses the real apps' stacks. Perks and Scan are no longer shown as rebuilt or wrapped: they move in as packages, and Food and Style open in web views. The Style, Perks, Scan and Roadmap steps, the X-ray labels and the README were changed to match.
 2c. Done, not yet reviewed: light and dark themes, the Technology diagram of four store files becoming one, what each app is built with in act 1, and X-ray labels that say how each part arrives.
+2d. Done, not yet reviewed: the presentation. A laptop now opens on 26 focused beats with hand-drawn marks and slides between them, and the full page became Explore.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
 4. Done: pull request 1 was merged into `main` on 10 December 2026.
 5. Once the owner agrees, deploy to Vercel.
