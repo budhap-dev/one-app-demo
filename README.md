@@ -46,7 +46,7 @@ Use **Next** or the left and right arrow keys to move through the 13 steps.
 | | Style | Choose a size and add to bag, then turn off **Shared sign-in** | The Style app is reused as a module, signed in through the shell. |
 | | Perks | Activate the sun cream perk | Loyalty screens are quick to rebuild. |
 | | Scan | Scan the sun cream and milk, then finish | The list and the perk follow the customer into the store. |
-| 4 Make it better | Recommendations, Data, Maintainability, Roadmap | Let each step animate | Picks across all shops, one stream of events, teams that ship on their own, and five phases to get there. |
+| 4 Make it better | Recommendations, Data, Maintainability, Roadmap | Let each step animate | Picks across all shops, one stream of events, teams that ship behind their own flags, and five phases to get there, with a plan for each risk. |
 
 Two strong extras in act 3:
 

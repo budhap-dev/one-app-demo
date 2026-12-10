@@ -47,7 +47,7 @@ export function Panel({ demo }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target.closest?.('input, button, summary') || e.altKey || e.metaKey || e.ctrlKey) return;
+      if (e.target.closest?.('input, select, textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
       const to = e.key === 'ArrowRight' ? STEPS[index + 1] : e.key === 'ArrowLeft' ? STEPS[index - 1] : null;
       if (to) goTo(to.id);
     };

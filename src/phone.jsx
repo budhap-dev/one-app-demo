@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { products, offers } from '../shared/data.js';
 import { productSvg, planSvg } from '../shared/art.js';
-import { money } from './use-demo.js';
+import { money, perkAmount } from './use-demo.js';
 import { TodayPhone, MergePhone } from './story-phone.jsx';
 
 const Art = ({ svg, className }) => <div className={className} dangerouslySetInnerHTML={{ __html: svg }} />;
@@ -59,7 +59,7 @@ function Ticket({ offer, demo }) {
   const on = demo.journey.active.includes(offer.id);
   return (
     <article className={`ticket ${on ? 'on' : ''}`}>
-      <strong className="ticket-price">{offer.back < 1 ? `${Math.round(offer.back * 100)}p` : offer.back % 1 ? money(offer.back) : `£${offer.back}`}</strong>
+      <strong className="ticket-price">{perkAmount(offer.back)}</strong>
       <span className="ticket-text">{offer.title}</span>
       <button onClick={() => demo.activate(offer.id)} disabled={on}>{on ? 'Activated' : 'Activate'}</button>
     </article>

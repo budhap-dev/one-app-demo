@@ -61,12 +61,12 @@ Everything in this section is built, unless section 9 says otherwise.
 
 | Act | Steps | Phone | Panel |
 |---|---|---|---|
-| 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, the list stuck in Food. What the business runs into. |
+| 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, two lists that never meet. What the business runs into. |
 | 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. Three ways to build it, with “One shell, four modules” recommended. What happens to each app. How one login works. An architecture diagram that animates from today to one app. |
 | 3 One app | Home, Plan, Style, Perks, Scan | The one app, as described below | As described below |
-| 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four module teams. Five phases. |
+| 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four module teams. Five phases, and five risks with a plan for each. |
 
-The wording for every step is in `src/steps.js`. The example measures in Data are made up and say so on screen.
+The wording for every step is in `src/steps.js`. The example measures in Data are made up, and each tile is marked “Example”. Events in Data use a coded customer ID, never a name.
 
 ### Phone app, in act 3
 
@@ -203,6 +203,15 @@ These were design choices, so the owner can change them.
 - The tech stack of the four real apps is unknown. Technology says how option B works for React Native and for native apps.
 - In act 4 the phone shows Home only.
 - The measures in Data are example targets, not real figures.
+
+### Assumptions the story relies on
+
+The story relies on these. The owner confirmed them on 10 December 2026.
+
+- Each app asks for the shared login on its own, so a customer signs in up to four times.
+- Perks is fully separate: no other app shows its offers.
+- Scan has its own built-in shopping list, separate from the one in Food.
+- Each app suggests only its own products today.
 
 ### Deliberately left out
 

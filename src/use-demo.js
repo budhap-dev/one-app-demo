@@ -82,7 +82,8 @@ export function useDemo() {
 
   // Act 1: four separate apps.
   const openApp = (id) => {
-    setToday((t) => withPain({ ...t, open: id }, OPENING_PAIN[id]));
+    // Scan also shows that a perk activated in Perks can't be seen there.
+    setToday((t) => withPain(withPain({ ...t, open: id }, OPENING_PAIN[id]), id === 'scan' && t.active.length ? 'perk' : null));
     ping([id]);
   };
   const closeApp = () => setToday((t) => ({ ...t, open: null }));
@@ -128,3 +129,5 @@ export function useDemo() {
 }
 
 export const money = (n) => `£${n.toFixed(2)}`;
+/** How a perk is written on its ticket: 60p, £2 or £1.50. */
+export const perkAmount = (n) => (n < 1 ? `${Math.round(n * 100)}p` : n % 1 ? money(n) : `£${n}`);

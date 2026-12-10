@@ -1,6 +1,6 @@
 // The panel in acts 1, 2 and 4: the story around the one app.
 import { useEffect, useState } from 'react';
-import { APPS, PAINS, BUSINESS_PAINS, DESIGN, TECH, ARCH, RECS, DATA, UPKEEP, ROADMAP } from './steps.js';
+import { APPS, PAINS, BUSINESS_PAINS, DESIGN, TECH, ARCH, RECS, DATA, UPKEEP, ROADMAP, RISKS } from './steps.js';
 import { AppIcon } from './story-phone.jsx';
 import { Why } from './panel.jsx';
 
@@ -284,6 +284,7 @@ function Recs({ demo }) {
   );
 }
 
+const PSEUDONYM = { maya: 'c-4f2a', owen: 'c-91d3', leila: 'c-07be' };
 const EVENT_NAMES = { '/api/home': 'home_viewed', '/api/token': 'module_signed_in', '/api/offer': 'perk_activated', '/api/scan': 'item_scanned', '/api/finish': 'shop_finished' };
 
 function Data({ demo }) {
@@ -309,10 +310,11 @@ function Data({ demo }) {
         </div>
         <div className="card-list">
           <h3>Events from this demo, in one format</h3>
+          <p className="aside lead">Each event carries a coded customer ID, never a name.</p>
           {events.length === 0 ? <p className="aside">Walk through the one app to see its events here.</p> : (
             <ul className="events">
               {events.map((e) => (
-                <li key={e.id}><code>{`{ event: "${e.event}", module: "${e.module}", customer: "${demo.customerId}", consent: ${demo.switches.consent} }`}</code></li>
+                <li key={e.id}><code>{`{ event: "${e.event}", module: "${e.module}", customer: "${PSEUDONYM[demo.customerId]}", consent: ${demo.switches.consent} }`}</code></li>
               ))}
             </ul>
           )}
@@ -341,8 +343,9 @@ function Measure({ m, i }) {
   return (
     <div className="measure" style={{ '--i': i }}>
       <span className="m-label">{m.label}</span>
+      <em className="m-example">Example</em>
       <b>{Math.round(value)}{m.unit}</b>
-      <span className="m-from">from {m.from}{m.unit} today</span>
+      <span className="m-from">from {m.from}{m.unit}</span>
       <span className="m-bar"><i style={{ width: `${fill}%` }} /></span>
     </div>
   );
@@ -403,7 +406,7 @@ function Upkeep() {
               <AppIcon app={a} />
               <b>{a.name} team</b>
               <span>{a.name} module + {a.name === 'Scan' ? 'tills' : `${a.name} service`}</span>
-              <small>Releases on its own</small>
+              <small>Ships behind its own flags</small>
             </div>
           ))}
         </div>
@@ -427,6 +430,12 @@ function Roadmap() {
           </li>
         ))}
       </ol>
+      <div className="card-list">
+        <h3>Risks, and the plan for each</h3>
+        <ul className="risks">
+          {RISKS.map((r, i) => <li key={r.risk} style={{ '--i': i }}><b>{r.risk}</b><span>{r.plan}</span></li>)}
+        </ul>
+      </div>
       <div className="finale">
         <p>Four apps become one</p>
         <ul>

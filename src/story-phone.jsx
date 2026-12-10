@@ -3,7 +3,7 @@ import { customers, offers, plans, products } from '../shared/data.js';
 import { scorePlans } from '../shared/engine.js';
 import { productSvg } from '../shared/art.js';
 import { APPS } from './steps.js';
-import { money } from './use-demo.js';
+import { money, perkAmount } from './use-demo.js';
 
 const Art = ({ svg, className }) => <div className={className} dangerouslySetInnerHTML={{ __html: svg }} />;
 export const AppIcon = ({ app }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={app.icon} /></svg>;
@@ -101,8 +101,8 @@ function StyleApp({ demo, customer }) {
     <>
       <h2>New in for you</h2>
       <Pain>{active
-        ? `You activated ${money(active.back)} ${active.title} in Perks. Style can’t show it.`
-        : 'Perks offers don’t show here. Style can’t see them.'}</Pain>
+        ? `You activated ${perkAmount(active.back)} ${active.title} in Perks. Style can’t show it.`
+        : 'Perks offers don’t show here, or in any app but Perks.'}</Pain>
       <div className="t-grid">
         {picks.map((id) => (
           <div key={id} className="t-card">
@@ -128,7 +128,7 @@ function PerksApp({ demo, customer }) {
         const on = today.active.includes(o.id);
         return (
           <div key={o.id} className={`ticket ${on ? 'on' : ''}`}>
-            <strong className="ticket-price">£{o.back}</strong>
+            <strong className="ticket-price">{perkAmount(o.back)}</strong>
             <span className="ticket-text">{o.title}</span>
             <button onClick={() => todayActivate(o.id)} disabled={on}>{on ? 'Activated' : 'Activate'}</button>
           </div>
@@ -141,14 +141,16 @@ function PerksApp({ demo, customer }) {
 
 function ScanApp({ demo }) {
   const n = demo.today.list.length;
+  const active = demo.today.active.length;
   return (
     <>
       <div className="t-finder"><span className="beam" /><p>Point at a barcode</p></div>
-      <h2>Your shopping list</h2>
+      <h2>Your Scan list</h2>
       <Pain>{n
-        ? `You made a list of ${n} in the Food app. Scan can’t see it.`
-        : 'Lists live in the Food app. Scan can’t see them.'}</Pain>
-      <p className="t-empty">No list</p>
+        ? `Your Food list has ${n} ${n === 1 ? 'item' : 'items'}. None of them are here: Scan keeps its own list.`
+        : 'Scan keeps its own list. What you add in the Food app never shows here.'}</Pain>
+      <p className="t-empty">Nothing on this list yet</p>
+      {active > 0 && <Pain>You activated {active === 1 ? 'a perk' : `${active} perks`} in Perks. Scan can’t show {active === 1 ? 'it' : 'them'}.</Pain>}
     </>
   );
 }
@@ -175,7 +177,7 @@ function DesignPhone({ name }) {
           <div className="w style" style={{ '--i': 3 }}><small>Style</small></div>
           <div className="w food" style={{ '--i': 4 }}><small>Food</small></div>
         </div>
-        <div className="w perks" style={{ '--i': 5 }}><b>£2 back on sun cream</b><small>Perks</small></div>
+        <div className="w perks" style={{ '--i': 5 }}><b>Your perks, ready to use</b><small>Perks</small></div>
         <div className="w-tabs" style={{ '--i': 6 }}>
           <span className="shell">Home</span><span className="style">Style</span><span className="perks">Perks</span><span className="scan">Scan</span>
         </div>

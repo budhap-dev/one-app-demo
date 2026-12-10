@@ -19,13 +19,13 @@ export const ACTS = [
 export const PAINS = [
   { id: 'signin', title: 'Signing in again and again', text: 'One login, but each app asks for it and keeps its own session.', hint: 'Open two apps' },
   { id: 'picks', title: 'Picks from one shop only', text: 'Each app suggests only its own products, from its own data.', hint: 'Open Food' },
-  { id: 'perk', title: 'Perks out of sight', text: 'An offer activated in Perks doesn’t show while shopping in Style.', hint: 'Activate a perk, then open Style' },
-  { id: 'list', title: 'The list stays at home', text: 'The shopping list made in Food never reaches Scan in the store.', hint: 'Add to your list in Food, then open Scan' },
+  { id: 'perk', title: 'Perks out of sight', text: 'An offer activated in Perks shows in no other app: not in Food, Style or Scan.', hint: 'Activate a perk, then open Style or Scan' },
+  { id: 'list', title: 'Two lists that never meet', text: 'Food and Scan each keep their own shopping list. What you add in one never shows in the other.', hint: 'Add to your list in Food, then open Scan' },
 ];
 
 export const BUSINESS_PAINS = [
   'Four apps to build, release, market and support',
-  'Login, search, basket, notifications and analytics, each built four times',
+  'Sign-in screens, search, basket, notifications and analytics, each built four times',
   'Four separate stores of customer data, so nobody sees the whole customer',
   'Four release schedules that have to be lined up for anything shared',
 ];
@@ -46,6 +46,7 @@ export const DESIGN = {
     { title: 'One list, one balance, two baskets', text: 'Food and Style keep their own checkouts at first. A shared basket can come later.' },
     { title: 'Changes with context', text: 'At home it leads with the plan. In a store it opens on Scan.' },
     { title: 'Nobody left behind', text: 'The old apps open the matching screen in the new app until they are retired.' },
+    { title: 'Fits each customer', text: 'Someone who only buys clothes sees Style first. Nobody is pushed into services they don’t use.' },
   ],
 };
 
@@ -59,14 +60,14 @@ export const TECH = {
     { app: 'food', becomes: 'Module', reused: 'Search, list, basket and checkout', rebuilt: 'Its own login and navigation' },
     { app: 'style', becomes: 'Module', reused: 'Product pages, sizes, basket and checkout', rebuilt: 'Its own login and navigation' },
     { app: 'perks', becomes: 'Rebuilt screens', reused: 'The loyalty service behind it', rebuilt: 'The screens, which are mostly lists and buttons' },
-    { app: 'scan', becomes: 'Native module', reused: 'The scanner and the link to the tills', rebuilt: 'The start and finish screens' },
+    { app: 'scan', becomes: 'Native module', reused: 'The scanner, its list screen and the link to the tills', rebuilt: 'Its own list store, replaced by the one shared list' },
   ],
   stack: 'If today’s apps use React Native, each becomes a package in one repository. If they are native, the shell hosts their screens as native modules. Either way the customer sees one app.',
   login: [
     { who: 'Customer', text: 'Signs in once, with the login they already have' },
     { who: 'Shell', text: 'Keeps one token in the phone’s secure storage' },
-    { who: 'Module', text: 'Asks the shell for a token for its own service' },
-    { who: 'App API', text: 'Swaps it for a token that only that service accepts' },
+    { who: 'Module', text: 'Asks the shell for a token for its own service. It never shows a login.' },
+    { who: 'App API', text: 'Swaps the shell’s token for one that only that service accepts' },
   ],
 };
 
@@ -105,7 +106,7 @@ export const DATA = {
     { label: 'Customers using two or more services', from: 18, to: 40, unit: '%' },
     { label: 'Store shops that start from a list', from: 6, to: 35, unit: '%' },
     { label: 'Perks activated before shopping', from: 22, to: 50, unit: '%' },
-    { label: 'Apps to build and support', from: 4, to: 1, unit: '' },
+    { label: 'Apps in the app stores', from: 4, to: 1, unit: '' },
   ],
 };
 
@@ -113,10 +114,10 @@ export const UPKEEP = {
   practices: [
     { title: 'One repository, clear borders', text: 'Each module has its own folder and owners. Shared code goes through the platform team.' },
     { title: 'Contract tests', text: 'Every request and event between shell, modules and app API is tested, so one team can’t quietly break another.' },
-    { title: 'Release without waiting', text: 'Feature flags, over-the-air updates and staged rollouts, so teams ship on their own schedule.' },
+    { title: 'Release often, safely', text: 'Feature flags and over-the-air updates let a team ship screen and logic changes any day. Native changes ride a shared app release, rolled out to a few customers first.' },
     { title: 'Plumbing built once', text: 'Networking, analytics, crash reports and notifications, built once instead of four times.' },
     { title: 'See every request', text: 'Tracing follows each request from the phone, through the app API, to each service.' },
-    { title: 'Keep the app small', text: 'Remove libraries the four apps each brought in, and download rarely used parts when needed.' },
+    { title: 'Keep the app small and fast', text: 'Each module has a size and start-up budget, checked on every build. Libraries the four apps each brought in are removed.' },
   ],
 };
 
@@ -126,6 +127,15 @@ export const ROADMAP = [
   { title: 'Food and Style move in', text: 'Both apps become modules, using the shell’s login and events.' },
   { title: 'Picks for everyone', text: 'The shared profile, consent and recommendations on Home.' },
   { title: 'Retire the old apps', text: 'The four apps point to the new one, then close.' },
+];
+
+/** What could go wrong, and what we do about it. Shown on the Roadmap step. */
+export const RISKS = [
+  { risk: 'Customers don’t move', plan: 'Grow the most used app into the one app, so its installs, ratings and sign-ins carry over. A welcome perk for moving.' },
+  { risk: 'One bad release hits all four', plan: 'Feature flags, staged rollouts and crash alerts for each module, so a fault is switched off in minutes.' },
+  { risk: 'A bigger, slower app', plan: 'A size and start-up budget for each module, checked on every build.' },
+  { risk: 'Teams slow each other down', plan: 'Clear owners, a platform team for shared parts, and contract tests between them.' },
+  { risk: 'Customers lose trust', plan: 'Consent asked once, data protection sign-off before any profiling, and picks that explain themselves.' },
 ];
 
 export const STEPS = [
@@ -233,8 +243,8 @@ export const STEPS = [
     real: 'The Scan app’s scanner, wrapped as a native module in the shell',
     uses: ['api', 'food', 'till', 'perks'],
     merge: [
-      { name: 'Scan', now: 'A separate app with no link to the list or Perks.', together: 'Part of the one app. It ticks off the list as you scan.' },
-      { name: 'Food', now: 'The shopping list stays in the Food app.', together: 'The list made in Plan comes with you into the store.' },
+      { name: 'Scan', now: 'A separate app with its own list, not linked to Food’s list or to Perks.', together: 'Part of the one app. It ticks off the list as you scan.' },
+      { name: 'Food', now: 'Its list stays in the Food app, apart from the one in Scan.', together: 'The list made in Plan comes with you into the store.' },
       { name: 'Perks', now: 'Money back is shown in its own app.', together: 'Money back is added as soon as you finish.' },
     ],
     needs: [
@@ -257,12 +267,12 @@ export const STEPS = [
   {
     id: 'upkeep', act: 'better', label: 'Maintainability',
     title: 'Four teams, one app, no traffic jams',
-    text: 'One app must not mean one giant team. A platform team owns the shell. Each service team keeps its own module and service, and can release without waiting for the others.',
+    text: 'One app must not mean one giant team. A platform team owns the shell. Each service team keeps its own module and service, and ships changes behind its own flags without waiting for the others.',
   },
   {
     id: 'roadmap', act: 'better', label: 'Roadmap',
     title: 'Get there one step at a time',
-    text: 'Each phase ships something customers can use, and the old apps keep working until the last one.',
+    text: 'Each phase ships something customers can use, and the old apps keep working until the last one. The main risks are known, and each has a plan.',
   },
 ];
 
