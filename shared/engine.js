@@ -6,6 +6,7 @@ const ok = (body) => ({ status: 200, body });
 const fail = (status, message) => ({ status, body: { error: message, trace: [] } });
 const isOff = (value) => value === false || value === 'false';
 const pounds = (n) => Math.round(n * 100) / 100;
+const SERVICES = ['food', 'style', 'perks', 'scan'];
 
 /** Adds up each plan's points and returns the plans, best first. */
 export function scorePlans(customer) {
@@ -43,13 +44,15 @@ export function home({ customerId, consent, recommendations }) {
   });
 }
 
-/** POST /api/session: a one-time ticket that signs the customer in on the web page. */
-export function session({ customerId }) {
+/** POST /api/token: the shell asks for a token that only one service accepts. */
+export function token({ customerId, service = 'style' }) {
   const customer = customers[customerId];
   if (!customer) return fail(404, 'Customer not found');
+  if (!SERVICES.includes(service)) return fail(404, 'Service not found');
   return ok({
-    ticket: `demo-${Math.random().toString(36).slice(2, 10)}`,
-    expiresInSeconds: 60,
+    token: `demo-${service}-${Math.random().toString(36).slice(2, 10)}`,
+    service,
+    expiresInSeconds: 300,
     firstName: customer.firstName,
     savedSize: customer.size,
     trace: ['identity'],
@@ -89,4 +92,4 @@ export function finish({ customerId, items = [], activeOffers = [] }) {
   });
 }
 
-export const endpoints = { home, session, offer, scan, finish };
+export const endpoints = { home, token, offer, scan, finish };

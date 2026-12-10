@@ -21,7 +21,7 @@ function App() {
 
   if (isSmall) {
     return (
-      <div className="mobile">
+      <div className="mobile" data-act={demo.step.act}>
         <div className="mobile-bar">
           <span>Demo</span>
           <button ref={toggle} aria-expanded={sheet} onClick={() => setSheet(!sheet)}>{sheet ? 'Back to the app' : 'Under the hood'}</button>
@@ -32,7 +32,7 @@ function App() {
     );
   }
   return (
-    <div className="stage">
+    <div className="stage" data-act={demo.step.act}>
       <Controls demo={demo} />
       <div className="plinth"><Phone demo={demo} /></div>
       <Panel demo={demo} />

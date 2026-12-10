@@ -1,41 +1,56 @@
 # One app demo
 
-A small web app that shows how several shopping services could live in one phone app, next to a live view of the technology behind it.
+A small web app that tells one story in four acts: four separate shopping apps today, how to bring them together, the one app itself, and how to make it better. A clickable phone sits next to a live view of the design and technology behind it.
 
 Everything is made up: the shops, customers, prices and offers. Nothing is stored and nobody is charged.
 
 ## Run it on your computer
 
-You need Node 20 or newer.
+You need Node 20.19 or newer.
 
 ```
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Run `npm test` to check the mock API.
+Open http://localhost:3000. Changes show as soon as you save:
+
+- Changes to styles and screens appear straight away, and the demo keeps its place.
+- Changes to wording in `src/steps.js` reload the page, but it stays on the same step.
+
+Each step has its own address, such as http://localhost:3000/#arch, which is handy for jumping straight to a step.
+
+Other commands:
+
+- `npm test` checks the mock API.
+- `npm run preview` builds the site and serves it as it will be on Vercel.
 
 ## Deploy to Vercel
 
 1. Put this folder in a GitHub repository.
 2. In Vercel, choose **Add New**, then **Project**, and import the repository.
-3. Choose **Deploy**. `vercel.json` already holds the build settings.
+3. Choose **Deploy**. `vercel.json` already holds the build settings: Vite builds the site into `dist/`, and Vercel runs the files in `api/` as functions.
 
-## Show it in five minutes
+## Show it in ten minutes
 
-Use **Next** or the left and right arrow keys to move between screens.
+Use **Next** or the left and right arrow keys to move through the 13 steps.
 
-| Screen | Do this | Say this |
-|---|---|---|
-| Home | Switch from Maya to Owen, then back | One API call decides the whole home screen, so it changes without an app release. |
-| Plan | Add the sun cream to the list | Two services sell these products, but the customer sees one list and knows why each item is there. |
-| Perks | Activate the sun cream perk | Loyalty screens are simple, so they are quick to rebuild in the app. |
-| Style | Show “Signed in as Maya”, then turn off **Sign-in handoff** | We can reuse the existing website, but only if sign-in carries across. |
-| Scan | Scan the sun cream and milk, then finish | The perk follows the customer into the store, and the server sets every price. |
+| Act | Step | Do this | Say this |
+|---|---|---|---|
+| 1 Today | Four apps | Open Food and add to the list. Open Perks and activate an offer. Then open Style and Scan. | Four apps, one login, and nothing else shared. Watch the problems light up. |
+| 2 Bring them together | Design | Let the four icons merge | Organise around what customers do, not around the four teams. |
+| | Technology | Point at the recommended option | Keep the four apps as modules in one shell. Don’t rebuild everything. |
+| | Architecture | Press **Today**, then **One app** | One front door, services unchanged, events instead of wiring. |
+| 3 One app | Home | Switch from Maya to Owen, then back | One request decides the whole home screen. |
+| | Plan | Add the sun cream to the list | Food and Style products in one plan, each with a reason. |
+| | Style | Choose a size and add to bag, then turn off **Shared sign-in** | The Style app is reused as a module, signed in through the shell. |
+| | Perks | Activate the sun cream perk | Loyalty screens are quick to rebuild. |
+| | Scan | Scan the sun cream and milk, then finish | The list and the perk follow the customer into the store. |
+| 4 Make it better | Recommendations, Data, Maintainability, Roadmap | Let each step animate | Picks across all shops, one stream of events, teams that ship on their own, and five phases to get there. |
 
-Two strong extras:
+Two strong extras in act 3:
 
-- **X-ray view** colours each part of the phone by where it comes from.
+- **X-ray view** colours each part of the phone by the app it comes from.
 - **Recommendation service** pretends that service has failed. Customers see popular products, not an error.
 
 ## What is real and what is mocked
@@ -45,9 +60,9 @@ Two strong extras:
 | App screens | React in a browser | React Native |
 | App API | Vercel functions in `api/` | One API in front of the existing services |
 | Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
-| Style website | A separate page in an iframe, using `postMessage` | The existing website in a React Native WebView |
-| Sign-in handoff | A random ticket that nothing checks | A one-time code the website swaps for a session |
-| Scanning | Tapping a product | The phone camera |
+| Style module | A React component inside the phone | The Style app’s screens as a module in the shell |
+| Shared sign-in | A random token that nothing checks | The shell’s login, swapped by the app API for a token only one service accepts |
+| Scanning | Tapping a product | The Scan app’s scanner, wrapped as a native module |
 | Data | `shared/data.js` | The live services |
 
 If the network drops, the app runs the same mock API inside the browser, so the demo keeps going.
@@ -58,8 +73,10 @@ If the network drops, the app runs the same mock API inside the browser, so the 
 |---|---|
 | `api/` | One Vercel function per request |
 | `shared/` | Mock data, the mock API and the illustrations |
-| `src/` | The phone app, the panel and the Style web page |
-| `public/` | HTML pages and fonts (Fira Sans, under the Open Font License) |
-| `scripts/` | Build, local server and tests |
+| `src/` | The phone, the panel and the story around them |
+| `index.html` | The page that loads the app |
+| `public/` | Fonts (Fira Sans, under the Open Font License) |
+| `scripts/` | Tests |
+| `vite.config.js` | Build settings, and the mock API for local running |
 
-To change the wording in the panel, edit `src/steps.js`.
+To change any wording in the story, edit `src/steps.js`.

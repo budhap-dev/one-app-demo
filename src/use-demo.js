@@ -1,16 +1,27 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { products } from '../shared/data.js';
 import { request } from './api.js';
+import { APP_SCREENS, STEPS, stepFor } from './steps.js';
 
 const freshJourney = { list: [], bag: [], active: [], trolley: [], done: null, balance: null };
+// Act 1: the four separate apps, each with its own state.
+const freshToday = { open: null, signedIn: [], list: [], active: [], pains: [] };
+const OPENING_PAIN = { food: 'picks', style: 'perk', scan: 'list' };
+// The address keeps the current step, such as #plan, so a reload or a shared link opens it.
+const stepInAddress = () => {
+  const id = location.hash.slice(1);
+  return STEPS.some((s) => s.id === id) ? id : 'today';
+};
+const withPain = (t, pain) => (pain && !t.pains.includes(pain) ? { ...t, pains: [...t.pains, pain] } : t);
 
 /** All of the demo's state, and every action the app can take. */
 export function useDemo() {
   const [customerId, setCustomerId] = useState('maya');
-  const [switches, setSwitches] = useState({ xray: false, handoff: true, consent: true, recommendations: true });
-  const [screen, setScreen] = useState({ name: 'home' });
+  const [switches, setSwitches] = useState({ xray: false, sharedSignIn: true, consent: true, recommendations: true });
+  const [screen, setScreen] = useState(() => ({ name: stepInAddress() }));
   const [data, setData] = useState(null);
   const [journey, setJourney] = useState(freshJourney);
+  const [today, setToday] = useState(freshToday);
   const [log, setLog] = useState([]);
   const [pulse, setPulse] = useState(null);
   const [run, setRun] = useState(0);
@@ -21,6 +32,9 @@ export function useDemo() {
     setLog((l) => [{ ...entry, id }, ...l].slice(0, 30));
     setPulse({ id, trace: entry.trace || entry.body?.trace || [], failed: entry.body?.failed || [], kind: entry.kind });
   }, []);
+
+  /** Lights up the map without adding to the request list. Used by the four separate apps. */
+  const ping = useCallback((trace) => setPulse({ id: ++counter.current, trace, failed: [], kind: 'today' }), []);
 
   const call = useCallback(async (name, method, input) => {
     const entry = await request(name, method, input);
@@ -41,22 +55,51 @@ export function useDemo() {
     return () => { stale = true; };
   }, [customerId, consent, recommendations, run, record]);
 
+  useEffect(() => { history.replaceState(null, '', `#${screen.name}`); }, [screen.name]);
+  useEffect(() => {
+    const onHash = () => setScreen((s) => (s.name === stepInAddress() ? s : { name: stepInAddress() }));
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
   const goTo = useCallback((name, params = {}) => setScreen({ name, ...params }), []);
+  const leaveApp = (s) => (APP_SCREENS.has(s.name) ? { name: 'home' } : { name: s.name });
 
   const restart = useCallback((id) => {
     if (id) setCustomerId(id);
     setData(null);
     setJourney(freshJourney);
+    setToday(freshToday);
     setLog([]);
-    setScreen({ name: 'home' });
+    setScreen(leaveApp);
     setRun((n) => n + 1);
   }, []);
 
   const flip = useCallback((key) => {
     setSwitches((s) => ({ ...s, [key]: !s[key] }));
-    if (key === 'consent' || key === 'recommendations') setScreen((s) => (s.name === 'plan' ? s : { name: 'home' }));
+    if (key === 'consent' || key === 'recommendations') setScreen((s) => (s.name === 'plan' || !APP_SCREENS.has(s.name) ? s : { name: 'home' }));
   }, []);
 
+  // Act 1: four separate apps.
+  const openApp = (id) => {
+    setToday((t) => withPain({ ...t, open: id }, OPENING_PAIN[id]));
+    ping([id]);
+  };
+  const closeApp = () => setToday((t) => ({ ...t, open: null }));
+  const signIn = (id) => {
+    setToday((t) => withPain({ ...t, signedIn: [...new Set([...t.signedIn, id])] }, t.signedIn.length > 0 ? 'signin' : null));
+    ping(['identity', id]);
+  };
+  const todayList = (id) => {
+    setToday((t) => ({ ...t, list: t.list.includes(id) ? t.list.filter((x) => x !== id) : [...t.list, id] }));
+    ping(['food']);
+  };
+  const todayActivate = (offerId) => {
+    setToday((t) => ({ ...t, active: [...new Set([...t.active, offerId])] }));
+    ping(['perks']);
+  };
+
+  // Act 3: one app.
   const toggleList = (id) => setJourney((j) => ({
     ...j, list: j.list.includes(id) ? j.list.filter((x) => x !== id) : [...j.list, id],
   }));
@@ -78,8 +121,9 @@ export function useDemo() {
   };
 
   return {
-    customerId, switches, screen, data, journey, log, pulse,
+    customerId, switches, screen, step: stepFor(screen.name), data, journey, today, log, pulse,
     record, call, goTo, restart, flip, toggleList, addToBag, activate, scan, finish,
+    openApp, closeApp, signIn, todayList, todayActivate,
   };
 }
 

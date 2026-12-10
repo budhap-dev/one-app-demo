@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { products, offers } from '../shared/data.js';
 import { productSvg, planSvg } from '../shared/art.js';
 import { money } from './use-demo.js';
+import { TodayPhone, MergePhone } from './story-phone.jsx';
 
 const Art = ({ svg, className }) => <div className={className} dangerouslySetInnerHTML={{ __html: svg }} />;
 
@@ -17,17 +18,29 @@ const TABS = [
   { id: 'scan', label: 'Scan', icon: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6M12 9v6M16 9v6' },
 ];
 
-export function Phone({ demo }) {
-  const { screen, data, goTo, switches } = demo;
-  const body = useRef(null);
-  useEffect(() => { body.current?.scrollTo(0, 0); }, [screen.name, screen.product]);
+const SCREENS = { home: Home, plan: Plan, style: Style, perks: Perks, scan: Scan };
 
-  const current = { home: Home, plan: Plan, style: Style, perks: Perks, scan: Scan }[screen.name];
-  const Screen = current;
-  const tab = screen.name === 'plan' ? 'home' : screen.name;
+export function Phone({ demo }) {
+  const { screen, step, data, goTo, switches } = demo;
+  const body = useRef(null);
+  useEffect(() => { body.current?.scrollTo(0, 0); }, [screen.name, screen.product, demo.today.open]);
+
+  if (step.act === 'today' || step.act === 'merge') {
+    return (
+      <div className="phone" aria-label="Phone">
+        <div className="phone-body solo" ref={body}>
+          {step.act === 'today' ? <TodayPhone demo={demo} /> : <MergePhone demo={demo} key={step.id} />}
+        </div>
+      </div>
+    );
+  }
+
+  // Acts 3 and 4 show the one app. Act 4 keeps it on Home.
+  const Screen = SCREENS[screen.name] || Home;
+  const tab = SCREENS[screen.name] && screen.name !== 'plan' ? screen.name : 'home';
 
   return (
-    <div className={`phone ${switches.xray ? 'xray' : ''}`} aria-label="Phone app">
+    <div className={`phone one ${switches.xray ? 'xray' : ''}`} aria-label="Phone app">
       <div className="phone-body" ref={body}>
         {data ? <Screen demo={demo} key={screen.name} /> : <p className="loading">Loading…</p>}
       </div>
@@ -59,18 +72,18 @@ function Home({ demo }) {
   const openProduct = (p) => (p.store === 'style' ? goTo('style', { product: p.id }) : goTo('plan'));
   return (
     <>
-      <From layer="app" label="React Native screen" className="top">
+      <From layer="shell" label="Shell · new" className="top">
         <span className="wordmark">Pellow</span>
         <button className="balance" onClick={() => goTo('perks')}>{money(journey.balance ?? 0)} perks</button>
         <h1>Hello {data.customer.firstName}</h1>
       </From>
-      <From layer={tailored ? 'recs' : 'service'} label={tailored ? 'Recommendations' : 'Popular picks, not tailored'}>
+      <From layer={tailored ? 'recs' : 'shell'} label={tailored ? 'Recommendations' : 'Popular picks, not tailored'}>
         <button className="hero" onClick={() => goTo('plan')}>
           <Art className="hero-art" svg={planSvg(data.plan.id)} />
           <span className="hero-text"><strong>{data.plan.title}</strong><span>See all {data.products.length} picks</span></span>
         </button>
       </From>
-      <From layer={tailored ? 'recs' : 'service'} label="Food and Style, in one list" className="section">
+      <From layer={tailored ? 'recs' : 'shell'} label="Food and Style, picked together" className="section">
         <h2>{tailored ? 'Picked for you' : 'Popular with everyone'}</h2>
         <div className="shelf">
           {data.products.map((p) => (
@@ -82,7 +95,7 @@ function Home({ demo }) {
           ))}
         </div>
       </From>
-      <From layer="service" label="Perks service" className="section">
+      <From layer="perks" label="Perks · rebuilt" className="section">
         <h2>Your perks</h2>
         <Ticket offer={data.offers[0]} demo={demo} />
       </From>
@@ -94,7 +107,7 @@ function Plan({ demo }) {
   const { data, journey, goTo, toggleList } = demo;
   return (
     <>
-      <From layer="app" label="React Native screen" className="plan-top">
+      <From layer="shell" label="Shell · new" className="plan-top">
         <Art className="plan-art" svg={planSvg(data.plan.id)} />
         <button className="back" onClick={() => goTo('home')}>Back</button>
         <h1>{data.plan.title}</h1>
@@ -105,7 +118,7 @@ function Plan({ demo }) {
           const bagged = journey.bag.includes(p.id);
           return (
             <li key={p.id}>
-              <From layer={p.store === 'food' ? 'service' : 'web'} label={p.store === 'food' ? 'Food service' : 'Opens the Style website'} className="pick">
+              <From layer={p.store} label={p.store === 'food' ? 'Food module' : 'Opens the Style module'} className="pick">
                 <Art className="tile" svg={productSvg(p.id)} />
                 <div>
                   <span className="name">{p.name}</span>
@@ -131,41 +144,82 @@ function Plan({ demo }) {
 
 function Style({ demo }) {
   const { customerId, data, screen, switches, journey, goTo, record, call, addToBag } = demo;
-  const frame = useRef(null);
-  const productId = screen.product || data.products.find((p) => p.store === 'style').id;
-  const perk = journey.active.find((id) => offers[id].product === productId) || null;
-  const visit = `${customerId}-${productId}-${switches.handoff}`;
+  const productId = screen.product || data.products.find((p) => p.store === 'style')?.id || 'towel';
+  const product = products[productId];
+  const perk = journey.active.map((id) => offers[id]).find((o) => o.product === productId);
+  const [who, setWho] = useState(null);
+  const [size, setSize] = useState(null);
+  const [added, setAdded] = useState(false);
+  const visit = `${customerId}-${productId}-${switches.sharedSignIn}`;
+
+  const tellShell = useCallback((body) => record({ kind: 'event', from: 'Style module', to: 'shell', body, trace: ['bus', 'modules'] }), [record]);
 
   useEffect(() => {
     let open = true;
-    const toPage = (message) => {
-      frame.current?.contentWindow?.postMessage(message, location.origin);
-      record({ kind: 'message', from: 'App', to: 'web page', body: message, trace: ['bridge'] });
-    };
-    const onMessage = async (event) => {
-      if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
-      const message = event.data;
-      record({ kind: 'message', from: 'Web page', to: 'app', body: message, trace: ['bridge', 'site'] });
-      if (message.type === 'ready') {
-        if (!switches.handoff) return toPage({ type: 'no-session' });
-        const { body } = await call('session', 'POST', { customerId });
-        if (open) toPage({ type: 'session', ticket: body.ticket, firstName: body.firstName, savedSize: body.savedSize, perk });
-      }
-      if (message.type === 'added-to-bag' && products[message.product]) addToBag(message.product);
-    };
-    window.addEventListener('message', onMessage);
-    return () => { open = false; window.removeEventListener('message', onMessage); };
-  }, [visit, perk, record, call, addToBag]);
+    setWho(null);
+    setAdded(false);
+    setSize(product.sizes.length === 1 ? product.sizes[0] : null);
+    if (!switches.sharedSignIn) {
+      setWho({ wall: true });
+      return undefined;
+    }
+    tellShell({ type: 'token-needed', service: 'style' });
+    call('token', 'POST', { customerId, service: 'style' }).then(({ status, body }) => {
+      if (!open || status !== 200) return;
+      setWho(body);
+      if (product.sizes.includes(body.savedSize)) setSize(body.savedSize);
+    });
+    return () => { open = false; };
+  }, [visit]);
+
+  const signInAgain = () => {
+    tellShell({ type: 'signed-in-again' });
+    setWho({ firstName: null });
+  };
+  const add = () => {
+    if (!size) return;
+    setAdded(true);
+    addToBag(productId);
+    tellShell({ type: 'added-to-bag', product: productId, size });
+  };
 
   return (
     <div className="style-screen">
-      <From layer="app" label="React Native screen" className="web-bar">
+      <From layer="shell" label="Shell · new" className="web-bar">
         <button onClick={() => goTo('plan')}>Close</button>
         <strong>Style</strong>
-        <span>{journey.bag.length ? `Bag: ${journey.bag.length}` : 'Bag'}</span>
+        <span className={journey.bag.length ? 'bag full' : 'bag'}>{journey.bag.length ? `Bag: ${journey.bag.length}` : 'Bag'}</span>
       </From>
-      <From layer="web" label="Style website" className="web-frame">
-        <iframe ref={frame} key={visit} title="Style website" src={`/store/index.html?p=${productId}`} />
+      <From layer="style" label="Style module · reused" className="style-module">
+        {!who && <p className="loading">Getting a token from the shell…</p>}
+        {who?.wall && (
+          <section className="wall">
+            <h1>Sign in to Style</h1>
+            <p>You are signed in to the app, but this module still keeps its own login.</p>
+            <div className="field" aria-hidden="true">Email address</div>
+            <div className="field" aria-hidden="true">Password</div>
+            <button className="main" onClick={signInAgain}>Sign in again</button>
+          </section>
+        )}
+        {who && !who.wall && (
+          <>
+            <p className="who">{who.firstName ? `Signed in as ${who.firstName}, through the shell` : 'Signed in'}</p>
+            <Art className="photo" svg={productSvg(productId)} />
+            <section className="product-page">
+              <h1>{product.name}</h1>
+              <p>{product.detail}</p>
+              <p className="price">{money(product.price)}</p>
+              {perk && <p className="perk-tag">Your {money(perk.back)} perk is on</p>}
+              <fieldset>
+                <legend>{who.savedSize && product.sizes.includes(who.savedSize) ? 'Size, set to the one you saved' : 'Size'}</legend>
+                {product.sizes.map((s) => (
+                  <button key={s} className="size" aria-pressed={s === size} onClick={() => { setSize(s); setAdded(false); }}>{s}</button>
+                ))}
+              </fieldset>
+              <button className="main" onClick={add} disabled={added}>{added ? 'Added to bag' : size ? 'Add to bag' : 'Choose a size'}</button>
+            </section>
+          </>
+        )}
       </From>
     </div>
   );
@@ -175,12 +229,12 @@ function Perks({ demo }) {
   const { data, journey } = demo;
   return (
     <>
-      <From layer="app" label="React Native screen" className="perks-top">
+      <From layer="perks" label="Perks · rebuilt screens" className="perks-top">
         <h1>Perks</h1>
         <p className="big-balance">{money(journey.balance ?? 0)}</p>
         <p>to spend on your next shop</p>
       </From>
-      <From layer="service" label="Perks service" className="section">
+      <From layer="perks" label="Perks · loyalty service" className="section">
         <h2>Ready to activate</h2>
         {data.offers.map((o) => <Ticket key={o.id} offer={o} demo={demo} />)}
         <p className="hint">Activate before you shop. Money back lands here when you finish.</p>
@@ -198,7 +252,7 @@ function Scan({ demo }) {
 
   if (done) {
     return (
-      <From layer="app" label="React Native screen" className="done">
+      <From layer="shell" label="Shell · new" className="done">
         <h1>All done</h1>
         <dl>
           <div><dt>You paid</dt><dd>{money(done.total)}</dd></div>
@@ -222,7 +276,7 @@ function Scan({ demo }) {
 
   return (
     <>
-      <From layer="app" label="Phone camera" className={`finder ${busy ? 'busy' : ''}`}>
+      <From layer="scan" label="Scan · existing scanner, wrapped" className={`finder ${busy ? 'busy' : ''}`}>
         {busy ? <Art className="finder-art" svg={productSvg(busy)} /> : last ? <Art className="finder-art" svg={productSvg(last.id)} /> : null}
         <span className="beam" />
         <p aria-live="polite">{busy ? 'Scanning…' : last ? `${last.name}, ${money(last.price)}` : 'Tap an item below to scan it'}</p>
@@ -234,7 +288,7 @@ function Scan({ demo }) {
           </button>
         ))}
       </div>
-      <From layer="service" label="Till prices and perks" className="section trolley">
+      <From layer="scan" label="Scan · prices from the tills" className="section trolley">
         <h2>Your trolley</h2>
         {trolley.length === 0 && list.length === 0 && <p className="hint">Scanned items appear here with their price.</p>}
         <ul>

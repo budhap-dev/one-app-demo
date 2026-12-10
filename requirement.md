@@ -16,10 +16,14 @@ These come from the project owner and override anything else in this file.
 
 ## 2. Purpose
 
-The owner is taking part in a hackathon about joining several shopping services into one phone app. The demo has to show two things side by side:
+The owner is taking part in a hackathon about joining several shopping services into one phone app.
 
-- **How it behaves:** a phone app that people can click through.
-- **The technology behind it:** what runs when they click, and what a real version would use.
+**Starting point, set by the owner:** today there are four separate mobile apps: Food, Style, Perks and Scan. Each is hosted and released separately. Only the login is shared: one login works in all four. Food and Style also have websites, but those are out of scope. Only the mobile apps are being merged.
+
+The demo tells this as a story in four acts, with two things side by side:
+
+- **How it behaves:** a phone that people can click through.
+- **The thinking behind it:** design, technology, architecture, recommendations, data and maintainability.
 
 The audience is a mix of business sponsors and engineers, probably watching on a shared screen.
 
@@ -29,7 +33,8 @@ The audience is a mix of business sponsors and engineers, probably watching on a
 |---|---|---|
 | Q1 | Could loyalty and in-store scanning live in one cross-platform app, such as React Native? What can be reused, and what must be rebuilt? | Perks and Scan |
 | Q2 | How could customer data from several services build a profile and recommend what to show next? | Home and Plan |
-| Q3 | How could key parts of the existing shopping sites appear inside the app, instead of linking out? | Style |
+| Q3 | How could the existing apps’ screens be reused inside one app, instead of being rebuilt? | Technology and Style |
+| Q4 | What makes one app worth having, and how is it kept healthy over time? | Act 4 |
 
 ## 3. Names used in the demo
 
@@ -37,11 +42,12 @@ All invented. Use these in place of any real name.
 
 | Name | What it stands for |
 |---|---|
-| Pellow | The retailer |
-| Food | The grocery service |
-| Style | The clothing website |
-| Perks | The loyalty scheme |
-| Scan | Scanning items in store |
+| Pellow | The retailer, and the name of the one app. It doesn't appear in act 1. |
+| Food | The grocery app |
+| Style | The clothing app |
+| Perks | The loyalty app |
+| Scan | The app for scanning items in store |
+| Shell | The new app that holds the four as modules |
 | Plan | A themed set of products, such as "A week in the sun" |
 | Maya, Owen, Leila | The three customers |
 
@@ -49,13 +55,26 @@ All invented. Use these in place of any real name.
 
 Everything in this section is built, unless section 9 says otherwise.
 
-### Phone app
+### The story
+
+13 steps in four acts. The panel shows the act and its steps, a progress bar and a Next button. The left and right arrow keys move through all 13.
+
+| Act | Steps | Phone | Panel |
+|---|---|---|---|
+| 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, the list stuck in Food. What the business runs into. |
+| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. Three ways to build it, with “One shell, four modules” recommended. What happens to each app. How one login works. An architecture diagram that animates from today to one app. |
+| 3 One app | Home, Plan, Style, Perks, Scan | The one app, as described below | As described below |
+| 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four module teams. Five phases. |
+
+The wording for every step is in `src/steps.js`. The example measures in Data are made up and say so on screen.
+
+### Phone app, in act 3
 
 | Screen | It must |
 |---|---|
 | Home | Greet the customer, show their plan, four picked products, their Perks balance and one offer. All of it comes from one request. |
 | Plan | List four products from Food and Style together, each with the reason it was picked. Food items go on a shopping list. Style items open the Style screen. |
-| Style | Open a separate web page inside the app. With handoff on, the customer is already signed in and their saved size is chosen if the product comes in it. With handoff off, the page asks them to sign in again. Adding to the bag updates the count in the app. |
+| Style | Show the Style app's product page as a module inside the one app. With shared sign-in on, the module gets a token through the shell, the customer is already signed in, and their saved size is chosen if the product comes in it. With it off, the module asks them to sign in again. Adding to the bag updates the count in the app. |
 | Perks | Show the balance and the offers. An activated offer must take effect on Scan, and show on the matching Style product page. |
 | Scan | Scan an item by tapping it, show its price and any offer, tick off the shopping list, then finish and add the money back to the balance. |
 
@@ -64,16 +83,15 @@ Everything in this section is built, unless section 9 says otherwise.
 | Control | It must |
 |---|---|
 | Customer | Switch customer and reset the journey. Maya gets the sun plan, Owen school, and Leila baby. |
-| X-ray view | Colour and label each part of the phone by where it comes from. |
-| Sign-in handoff | Turn the Style sign-in on or off. |
+| X-ray view | Colour and label each part of the phone by the app it comes from, and say whether it is new, reused or rebuilt. |
+| Shared sign-in | Turn the Style module's use of the shell's login on or off. |
 | Personalisation consent | When off, never call recommendations. Show popular products instead. |
 | Recommendation service | When off, act as if it has failed. Show popular products, and never an error. |
-| Start again | Reset the journey for the current customer. The switches stay as they are. |
+| Start again | Reset the journey and the four apps in act 1, for the current customer. The switches stay as they are. |
 
-### "Under the hood" panel
+### "Under the hood" panel, in act 3
 
 - Follow whichever screen the phone is on.
-- Move between the five screens with numbered steps, a Next button and the left and right arrow keys.
 - Say what the screen shows, what the demo uses, and what a real app would use.
 - Show a map of the services, which lights up as each request or message happens.
 - List every request and message, newest first. Each one opens to show its data.
@@ -90,17 +108,18 @@ Everything in this section is built, unless section 9 says otherwise.
 
 | Layer | In this demo | In a real app |
 |---|---|---|
-| App screens | React 19 in the browser | React Native |
+| App screens | React 19 in the browser | A React Native shell with four modules |
 | App API | Vercel functions in `api/` | One API in front of the existing services |
 | Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
-| Style website | A separate page in an iframe, using `postMessage` | The existing website in a React Native WebView |
-| Sign-in handoff | A random ticket that nothing checks | A one-time code the website swaps for a session |
-| Scanning | Tapping a product | The phone camera, or the existing scanner as a native module |
+| Style module | A React component inside the phone | The Style app's screens as a module in the shell |
+| Shared sign-in | A random token that nothing checks | The shell's login, swapped by the app API for a token only one service accepts |
+| Scanning | Tapping a product | The Scan app's scanner, wrapped as a native module |
 
-- **Build:** esbuild, through `scripts/build.mjs`, into `dist/`. There is no framework.
-- **Packages:** `react`, `react-dom` and `esbuild` only. Ask before adding another.
+- **Build:** Vite, into `dist/`, with `@vitejs/plugin-react` for hot reload. There is no app framework. The owner asked for Vite on 10 December 2026.
+- **Packages:** `react` and `react-dom`, plus `vite` and `@vitejs/plugin-react` for development. Ask before adding another.
 - **Language:** JavaScript with JSX, not TypeScript.
-- **Node:** 20 or newer.
+- **Node:** 20.19 or newer, which Vite needs.
+- **Local running:** `npm run dev` gives hot reload. Changes to `src/steps.js` reload the page, which returns to the same step because the address holds it, such as `#plan`.
 
 ### Where things are
 
@@ -113,12 +132,14 @@ Everything in this section is built, unless section 9 says otherwise.
 | `api/*.js` | One small Vercel function per endpoint |
 | `src/use-demo.js` | All state and actions |
 | `src/api.js` | Sends requests, with the offline fallback |
-| `src/phone.jsx` | The phone app's screens |
-| `src/panel.jsx` | The controls, panel, map and request list |
-| `src/steps.js` | The panel's wording for each screen |
-| `src/store-page.js`, `src/store-page.css` | The Style web page |
-| `src/styles.css` | All other styling |
-| `scripts/dev-server.mjs` | Runs the site and API locally |
+| `src/phone.jsx` | The one app's screens, including the Style module |
+| `src/story-phone.jsx` | The phone in acts 1 and 2: the four apps, then the merge |
+| `src/panel.jsx` | The controls, story navigation, map and request list |
+| `src/story-panel.jsx` | The panel in acts 1, 2 and 4: maps, diagrams, cards and animations |
+| `src/steps.js` | All the wording, for every step |
+| `src/styles.css` | All styling and animation |
+| `index.html` | The page that loads `src/main.jsx` |
+| `vite.config.js` | Build settings, and `mockApi()`, which runs `api/*.js` during `npm run dev` and `npm run preview` |
 | `scripts/engine.test.mjs` | Tests for the mock API |
 
 ## 6. Mock API
@@ -128,34 +149,34 @@ Every successful response includes `trace`, a list of the services involved. The
 | Endpoint | Send | Get back |
 |---|---|---|
 | `GET /api/home` | `customerId`, `consent`, `recommendations` | `customer`, `plan`, `products`, `offers`, `why`, `failed` |
-| `POST /api/session` | `customerId` | `ticket`, `expiresInSeconds`, `firstName`, `savedSize` |
+| `POST /api/token` | `customerId`, `service` | `token`, `service`, `expiresInSeconds`, `firstName`, `savedSize` |
 | `POST /api/offer` | `customerId`, `offerId` | `offerId`, `active` |
 | `POST /api/scan` | `customerId`, `barcode`, `activeOffers` | `id`, `name`, `price`, `perk` |
 | `POST /api/finish` | `customerId`, `items`, `activeOffers` | `total`, `earned`, `balance` |
 
-- An unknown customer, offer or barcode returns 404 with `error`.
+- An unknown customer, offer, service or barcode returns 404 with `error`.
 - `why.mode` is `personal`, `no-consent` or `unavailable`.
 - The server works out the total itself in `/api/finish`. The app never sends a price.
 - The server keeps nothing between requests, so the browser holds the list, bag, trolley and balance.
 
-### Messages between the app and the Style page
+### Events from the Style module to the shell
 
-| Direction | Message | Meaning |
-|---|---|---|
-| Page to app | `ready` | The page has loaded |
-| App to page | `session` | Sign-in handoff: ticket, first name, saved size and any active offer |
-| App to page | `no-session` | Handoff is off, so ask the customer to sign in |
-| Page to app | `added-to-bag` | A product and size were added |
-| Page to app | `signed-in-again` | The customer signed in by hand |
+These show in the request list as "Event". In the demo they are only logged. In a real app they would go through the shell's event bus.
 
-Both sides must keep checking where a message came from before acting on it.
+| Event | Meaning |
+|---|---|
+| `token-needed` | The module asks the shell for a Style token |
+| `added-to-bag` | A product and size were added |
+| `signed-in-again` | Shared sign-in is off, and the customer signed in by hand |
 
 ## 7. Look and wording
 
 These were design choices, so the owner can change them.
 
 - **Colours:** lemon `#ffd43b` and aubergine `#2b1238`, with white and pale lilac. Avoid green, so the demo doesn't look like a real brand.
-- **Source colours:** blue for app screens, magenta for recommendations, orange for web pages, purple for other services. The X-ray view and the map must match.
+- **App colours:** Food orange `#ff5a1f` with aubergine text, Style pink `#d1106c`, Perks violet `#7b3fe4` and Scan blue `#0a74c4`, all with white text. Recommendations are gold `#ffb800` with aubergine text, and the shell is aubergine with lemon. Act 1, the diagrams, the X-ray view and the map all use them. Text on each colour was checked for contrast.
+- **The one app** uses lemon and aubergine. The background behind the phone is four colours in act 1, glows lemon in act 2, and is lemon from act 3.
+- **Animation:** steps reveal in sequence, the apps open and merge, diagrams draw themselves and measures count up. All of it is switched off for reduced motion.
 - **Font:** Fira Sans, stored in `public/fonts`, so it needs no outside service.
 - **Offers** look like shelf-edge price tickets.
 - **Wording:** plain British English, short sentences, sentence case.
@@ -164,11 +185,12 @@ These were design choices, so the owner can change them.
 
 | Check | Result |
 |---|---|
-| Mock API tests (`npm test`) | All 5 pass |
-| Full journey in Chrome, all five screens and all four switches | Works, with no console errors |
-| Laptop, tablet and phone sizes | Laid out correctly |
+| Mock API tests (`npm test`) | All 6 pass |
+| All 13 steps in headless Chromium, the four apps in act 1, the Style module with shared sign-in on and off, and X-ray view | Works, with no console errors |
+| Laptop, tablet and phone sizes | Laid out correctly. On a phone the diagrams scroll sideways. |
 | API unreachable | Falls back to the browser copy |
 | `npm install` on the owner's computer | Works with Node 24 and npm 11. npm skips esbuild's install script, which does no harm |
+| Vite: `npm run dev`, hot reload and `npm run preview` | Works. Style and screen edits keep the demo's place, wording edits return to the same step, and the mock API answers in both modes |
 | Vercel deployment | **Not checked** |
 | Safari, Firefox and a real phone | **Not checked** |
 
@@ -178,18 +200,31 @@ These were design choices, so the owner can change them.
 - An offer on a Style product shows on its page but never adds to the balance, because Style has no checkout.
 - After finishing a shop, Scan stays on the "All done" screen until you choose Start again.
 - In X-ray view, the top label partly covers the Perks balance on Home.
+- The tech stack of the four real apps is unknown. Technology says how option B works for React Native and for native apps.
+- In act 4 the phone shows Home only.
+- The measures in Data are example targets, not real figures.
 
 ### Deliberately left out
 
-Real payments, real sign-in, a combined basket for Food and Style, a database and a React Native build.
+Real payments, real sign-in, a combined basket for Food and Style, a database, a React Native build and the Food and Style websites.
 
 ## 10. Next steps
 
-1. The owner runs it locally and checks it.
-2. Make any changes they ask for.
-3. The owner creates an empty GitHub repository. Private is suggested, because the idea comes from work.
-4. Once the owner agrees, commit and push, then deploy to Vercel.
-5. Check the deployed site on the laptop that will be used to present.
+1. Done: the owner ran it locally and asked for one change.
+2. Done: the panel now shows each service today and in one app, and what a real version needs.
+2a. Done, not yet reviewed: the demo was rebuilt as a four-act story. It starts from four separate mobile apps that share only a login, and Style is now a module instead of a website.
+3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
+4. Done: the demo was pushed and pull request 1 was raised. Next, the owner reviews and merges it.
+5. Once the owner agrees, deploy to Vercel.
+6. Check the deployed site on the laptop that will be used to present.
+
+### How changes reach `main`
+
+- `main` is protected. Every change goes through a pull request, including the owner's.
+- No approval is needed, because GitHub doesn't let the owner approve their own pull request.
+- Comment threads must be resolved before merging. Force-pushing to `main` and deleting it are blocked.
+- A branch is deleted automatically once its pull request is merged.
+- Only the owner merges.
 
 ### Ideas, not agreed
 

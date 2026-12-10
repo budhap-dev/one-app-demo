@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { customers } from '../shared/data.js';
-import { STEPS } from './steps.js';
+import { ACTS, STEPS } from './steps.js';
+import { StoryBody } from './story-panel.jsx';
 
 const SWITCHES = [
-  { key: 'xray', label: 'X-ray view', hint: 'Colour each part by where it comes from' },
-  { key: 'handoff', label: 'Sign-in handoff', hint: 'Stay signed in on the Style website' },
+  { key: 'xray', label: 'X-ray view', hint: 'Colour each part by the app it comes from' },
+  { key: 'sharedSignIn', label: 'Shared sign-in', hint: 'Modules use the shell’s login' },
   { key: 'consent', label: 'Personalisation consent', hint: 'The customer allows tailored picks' },
   { key: 'recommendations', label: 'Recommendation service', hint: 'Turn off to pretend it has failed' },
 ];
@@ -13,7 +14,7 @@ export function Controls({ demo }) {
   const { customerId, switches, flip, restart } = demo;
   return (
     <div className="controls">
-      <h1>One app, every service</h1>
+      <h1>Four apps, one app</h1>
       <p>A demo with made-up shops, customers and prices.</p>
       <fieldset className="people">
         <legend>Customer</legend>
@@ -25,7 +26,7 @@ export function Controls({ demo }) {
         ))}
       </fieldset>
       <fieldset className="switches">
-        <legend>Try changing</legend>
+        <legend>Try changing, in the one app</legend>
         {SWITCHES.map((s) => (
           <label key={s.key}>
             <input type="checkbox" role="switch" checked={switches[s.key]} onChange={() => flip(s.key)} />
@@ -39,10 +40,10 @@ export function Controls({ demo }) {
 }
 
 export function Panel({ demo }) {
-  const { screen, goTo, data, log, pulse } = demo;
-  const index = STEPS.findIndex((s) => s.id === screen.name);
-  const step = STEPS[index];
+  const { step, goTo } = demo;
+  const index = STEPS.indexOf(step);
   const next = STEPS[index + 1];
+  const actIndex = ACTS.findIndex((a) => a.id === step.act);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -55,25 +56,46 @@ export function Panel({ demo }) {
   }, [index, goTo]);
 
   return (
-    <section className="panel" aria-label="Under the hood">
-      <div className="steps">
-        <ol>
-          {STEPS.map((s, i) => (
-            <li key={s.id}>
-              <button aria-current={i === index ? 'step' : undefined} onClick={() => goTo(s.id)}><i>{i + 1}</i><span>{s.label}</span></button>
+    <section className="panel" aria-label="Under the hood" data-act={step.act}>
+      <nav className="steps" aria-label="Story">
+        <ol className="acts">
+          {ACTS.map((a, i) => (
+            <li key={a.id}>
+              <button aria-current={a.id === step.act ? 'step' : undefined} className={i < actIndex ? 'past' : ''} onClick={() => goTo(STEPS.find((s) => s.act === a.id).id)}>
+                <i>{i + 1}</i><span>{a.label}</span>
+              </button>
             </li>
           ))}
         </ol>
-        <button className="next" onClick={() => goTo(next ? next.id : 'home')}>{next ? `Next: ${next.label}` : 'Back to Home'}</button>
+      </nav>
+      <div className="substeps">
+        <ol aria-label={`${ACTS[actIndex].label}: steps`}>
+          {STEPS.filter((s) => s.act === step.act).map((s) => (
+            <li key={s.id}><button aria-current={s === step ? 'step' : undefined} onClick={() => goTo(s.id)}>{s.label}</button></li>
+          ))}
+        </ol>
+        <span className="progress" aria-hidden="true"><i style={{ width: `${((index + 1) / STEPS.length) * 100}%` }} /></span>
+        <button className="next" onClick={() => goTo(next ? next.id : STEPS[0].id)}>{next ? `Next: ${next.label}` : 'Back to the start'}</button>
       </div>
 
-      <div className="intro">
+      <div className="intro" key={step.id}>
+        <p className="kicker">Act {actIndex + 1} · {ACTS[actIndex].label}</p>
         <h2>{step.title}</h2>
         <p>{step.text}</p>
       </div>
 
-      <div className="map-wrap"><Map uses={step.uses} pulse={pulse} recsDown={!demo.switches.recommendations && demo.switches.consent} recsOff={!demo.switches.consent} /></div>
+      <div className="reveal" key={`body-${step.id}`}>
+        {step.act === 'app' ? <AppBody demo={demo} /> : <StoryBody demo={demo} />}
+      </div>
+    </section>
+  );
+}
 
+function AppBody({ demo }) {
+  const { step, data, log, pulse, switches } = demo;
+  return (
+    <>
+      <div className="map-wrap"><Map uses={step.uses} pulse={pulse} recsDown={!switches.recommendations && switches.consent} recsOff={!switches.consent} /></div>
       <div className="detail">
         <div>
           <dl className="built">
@@ -84,9 +106,8 @@ export function Panel({ demo }) {
         </div>
         <Log log={log} />
       </div>
-
       <RealVersion step={step} />
-    </section>
+    </>
   );
 }
 
@@ -94,7 +115,7 @@ function RealVersion({ step }) {
   return (
     <div className="real">
       <div>
-        <h3>Separate today, together in one app</h3>
+        <h3>Four apps today, together in one app</h3>
         <table className="merge">
           <thead><tr><th scope="col">Service</th><th scope="col">Today</th><th scope="col">In one app</th></tr></thead>
           <tbody>
@@ -112,7 +133,7 @@ function RealVersion({ step }) {
   );
 }
 
-function Why({ why, name }) {
+export function Why({ why, name }) {
   if (why.mode === 'no-consent') {
     return <div className="why"><h3>Why {name} sees this</h3><p>{name} hasn’t agreed to tailored picks, so the recommendation service is never called. Everyone sees popular products instead.</p></div>;
   }
@@ -149,7 +170,7 @@ function Log({ log }) {
                 {e.kind === 'call' ? (
                   <><b className="verb">{e.method}</b><span className="path">{e.path}</span><span className={e.status === 200 ? 'status' : 'status bad'}>{e.status}</span><span className="ms">{e.ms} ms</span></>
                 ) : (
-                  <><b className="verb msg">Message</b><span className="path">{e.from} to {e.to}: {e.body.type.replaceAll('-', ' ')}</span></>
+                  <><b className="verb msg">Event</b><span className="path">{e.from} to {e.to}: {e.body.type.replaceAll('-', ' ')}</span></>
                 )}
               </summary>
               {e.kind === 'call' && <><h4>Sent</h4><pre>{JSON.stringify(e.input, null, 2)}</pre></>}
@@ -164,25 +185,25 @@ function Log({ log }) {
 }
 
 const SERVICES = [
-  { id: 'identity', label: 'Sign-in' },
+  { id: 'identity', label: 'Login', layer: 'shell' },
   { id: 'recs', label: 'Recommendations', layer: 'recs' },
-  { id: 'food', label: 'Food' },
-  { id: 'perks', label: 'Perks' },
-  { id: 'till', label: 'Till prices' },
-  { id: 'style', label: 'Style website', layer: 'web' },
+  { id: 'food', label: 'Food service', layer: 'food' },
+  { id: 'style', label: 'Style service', layer: 'style' },
+  { id: 'perks', label: 'Perks service', layer: 'perks' },
+  { id: 'till', label: 'Tills', layer: 'scan' },
 ];
 
 function Map({ uses, pulse, recsDown, recsOff }) {
   const [live, setLive] = useState(null);
   useEffect(() => {
-    if (!pulse) return undefined;
+    if (!pulse || pulse.kind === 'today') return undefined;
     setLive(pulse);
     const timer = setTimeout(() => setLive(null), 1700);
     return () => clearTimeout(timer);
   }, [pulse]);
 
   const lit = new Set(live?.trace || []);
-  if (live?.kind === 'call') lit.add('api');
+  if (live?.kind === 'call') lit.add('api').add('shell');
   const state = (...ids) => {
     if (ids.some((id) => lit.has(id))) return 'lit';
     return ids.some((id) => uses.includes(id)) ? 'used' : '';
@@ -191,33 +212,36 @@ function Map({ uses, pulse, recsDown, recsOff }) {
 
   return (
     <svg className="map" viewBox="0 0 860 300" role="img" aria-label={`This screen uses: ${uses.join(', ')}`}>
+      <defs>
+        <linearGradient id="four" x1="0" x2="1">
+          <stop offset="0" stopColor="#ff5a1f" /><stop offset=".33" stopColor="#d1106c" /><stop offset=".66" stopColor="#7b3fe4" /><stop offset="1" stopColor="#0a74c4" />
+        </linearGradient>
+      </defs>
       <rect className="device" x="4" y="4" width="212" height="292" rx="22" />
-      <text className="device-label" x="24" y="34">Phone app</text>
+      <text className="device-label" x="24" y="34">One app</text>
 
       <path className={`line ${state('api')}`} d="M196 95H318" />
-      <path className={`line bridge ${state('bridge')}`} d="M110 142V190" />
-      <text className={`line-label ${state('bridge')}`} x="122" y="171">messages</text>
+      <path className={`line bridge ${state('bus')}`} d="M110 142V190" />
+      <text className={`line-label ${state('bus')}`} x="122" y="171">events</text>
 
       {SERVICES.map((s, i) => {
         const down = s.id === 'recs' && (recsDown || recsOff);
-        return <path key={s.id} className={`line ${s.id === 'style' ? (lit.has('style') ? 'lit' : uses.includes('style') ? 'used' : '') : state(s.id)} ${down ? 'cut' : ''}`} d={`M468 95C540 95 528 ${y(i)} 600 ${y(i)}`} />;
+        return <path key={s.id} className={`line ${state(s.id)} ${down ? 'cut' : ''}`} d={`M468 95C540 95 528 ${y(i)} 600 ${y(i)}`} />;
       })}
-      <path className={`line web ${state('site')}`} d="M196 237C380 237 420 284 600 278" />
 
-      <g className={`node app ${state('api', 'bridge')}`}>
-        <rect x="24" y="50" width="172" height="92" rx="12" /><text x="110" y="92">App screens</text><text className="sub" x="110" y="114">React Native</text>
+      <g className={`node shell ${state('api', 'bus')}`}>
+        <rect x="24" y="50" width="172" height="92" rx="12" /><text x="110" y="92">Shell</text><text className="sub" x="110" y="114">login · navigation</text>
       </g>
-      <g className={`node web ${state('bridge', 'site')}`}>
-        <rect x="24" y="190" width="172" height="92" rx="12" /><text x="110" y="232">Web view</text><text className="sub" x="110" y="254">shows a website</text>
+      <g className={`node modules ${state('bus', 'modules')}`}>
+        <rect x="24" y="190" width="172" height="92" rx="12" /><text x="110" y="232">Modules</text><text className="sub" x="110" y="254">from the four apps</text>
       </g>
       <g className={`node api ${state('api')}`}>
         <rect x="318" y="50" width="150" height="92" rx="12" /><text x="393" y="92">App API</text><text className="sub" x="393" y="114">one front door</text>
       </g>
       {SERVICES.map((s, i) => {
         const down = s.id === 'recs' && (recsDown || recsOff);
-        const on = s.id === 'style' ? state('style', 'site') : state(s.id);
         return (
-          <g key={s.id} className={`node ${s.layer || 'service'} ${on} ${down ? (recsOff ? 'off' : 'down') : ''}`}>
+          <g key={s.id} className={`node ${s.layer} ${state(s.id)} ${down ? (recsOff ? 'off' : 'down') : ''}`}>
             <rect x="600" y={y(i) - 20} width="256" height="40" rx="9" />
             <text x="728" y={y(i) + 6}>{down ? (recsOff ? 'Recommendations: not called' : 'Recommendations: no answer') : s.label}</text>
           </g>
