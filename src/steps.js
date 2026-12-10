@@ -1,0 +1,98 @@
+// What the panel says about each screen. Edit the wording here.
+export const STEPS = [
+  {
+    id: 'home', label: 'Home',
+    title: 'A home screen chosen for each customer',
+    text: 'One request brings back a plan, products and offers. The app only draws what it receives, so the home screen can change without a new app release.',
+    demo: 'React web app calling a Vercel function',
+    real: 'React Native screens calling one app API, which calls each service',
+    uses: ['api', 'identity', 'recs', 'food', 'style', 'perks'],
+    merge: [
+      { name: 'Food', now: 'Its own app and sign-in. Knows only its own orders and searches.', together: 'Shares orders and searches with one customer profile.' },
+      { name: 'Style', now: 'Its own website and sign-in. Knows only its own orders and saved items.', together: 'Shares orders and saved items with the same profile.' },
+      { name: 'Perks', now: 'Balance and offers are kept in their own place.', together: 'The balance and an offer sit on the home screen.' },
+    ],
+    needs: [
+      'One customer ID that links each person’s Food, Style and Perks accounts',
+      'One app API that gathers what each service knows into one reply',
+      'Consent asked once, and checked before any data is combined',
+      'A fallback for each service, so one failure never breaks the screen',
+    ],
+  },
+  {
+    id: 'plan', label: 'Plan',
+    title: 'Food and clothing in one list',
+    text: 'The customer sees one plan, even though two separate services sell the products. Each product says why it was picked.',
+    demo: 'A simple points score over mock shopping history',
+    real: 'A recommendation service using real history, with the customer’s consent',
+    uses: ['api', 'recs', 'food', 'style'],
+    merge: [
+      { name: 'Food', now: 'Suggests only its own products.', together: 'Its products sit in one plan with Style’s, and go on one list.' },
+      { name: 'Style', now: 'Suggests only its own products.', together: 'Its products sit in the same plan, and open its own pages.' },
+      { name: 'Perks', now: 'Offers are chosen on their own.', together: 'Offers are matched to the customer’s plan.' },
+    ],
+    needs: [
+      'Each service’s shopping history joined under the same customer',
+      'A recommendation service that can explain every pick',
+      'Rules for sensitive guesses, such as a new baby or health',
+      'Sign-off from the data protection team before any profiling starts',
+      'A place where customers can see and turn off tailored picks',
+    ],
+  },
+  {
+    id: 'style', label: 'Style',
+    title: 'An existing website, inside the app',
+    text: 'The app hands the page a one-time ticket, so the customer stays signed in. The page sends a message back when something goes in the bag. Turn off “Sign-in handoff” to see the problem this solves.',
+    demo: 'An iframe that swaps messages with the app',
+    real: 'A React Native WebView, with the ticket exchanged for a web session',
+    uses: ['bridge', 'site', 'api', 'identity'],
+    merge: [
+      { name: 'Style', now: 'A website with its own sign-in. An app can only link out to it.', together: 'Key pages open inside the app, already signed in.' },
+      { name: 'Bag', now: 'Only the website knows what is in it.', together: 'The website tells the app, so the count shows in the app.' },
+      { name: 'Perks', now: 'Offers are kept apart from the website.', together: 'An activated offer shows on the matching product page.' },
+    ],
+    needs: [
+      'The Style website accepts a one-time code and swaps it for a session',
+      'Pages that fit a phone screen, without their own header and menus',
+      'An agreed list of messages between the app and the website',
+      'Both sides check who sent each message before acting on it',
+    ],
+  },
+  {
+    id: 'perks', label: 'Perks',
+    title: 'Loyalty, rebuilt as app screens',
+    text: 'These screens are mostly lists and buttons over a service that already exists, so they are quick to rebuild. An activated perk works in store straight away.',
+    demo: 'A Vercel function that accepts the activation',
+    real: 'React Native screens over the existing loyalty service',
+    uses: ['api', 'identity', 'perks'],
+    merge: [
+      { name: 'Perks', now: 'Runs on its own, with its own sign-in.', together: 'Rebuilt as screens in the one app, over the same loyalty service.' },
+      { name: 'Scan', now: 'Offers and shopping in store are handled apart.', together: 'An offer activated here counts on the next scan.' },
+      { name: 'Style', now: 'Offers and the website are handled apart.', together: 'The same offer shows on the matching product page.' },
+    ],
+    needs: [
+      'An API over the existing loyalty service for balance, offers and activation',
+      'Activations that reach the tills within seconds',
+      'One balance, the same in the app, in store and online',
+    ],
+  },
+  {
+    id: 'scan', label: 'Scan',
+    title: 'Scanning on the phone, pricing on the server',
+    text: 'The phone reads the barcode and the API sends back the price and any perk. The server works out the total again at the end, so the app can never set a price.',
+    demo: 'Tapping an item stands in for the camera',
+    real: 'A React Native camera module, or the existing scanner wrapped as a native module',
+    uses: ['api', 'food', 'till', 'perks'],
+    merge: [
+      { name: 'Scan', now: 'A separate tool from loyalty and from the shopping list.', together: 'Part of the one app. It ticks off the list as you scan.' },
+      { name: 'Food', now: 'The shopping list stays in its own app.', together: 'The list made in Plan comes with you into the store.' },
+      { name: 'Perks', now: 'Money back is handled in its own place.', together: 'Money back is added as soon as you finish.' },
+    ],
+    needs: [
+      'Camera scanning in React Native, or the existing scanner as a native module',
+      'Prices and offers from the server, never from the phone',
+      'A link to the tills, so a scanned trolley can be paid for',
+      'Scanning that copes with weak signal in store',
+    ],
+  },
+];
