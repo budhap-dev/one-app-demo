@@ -1,0 +1,82 @@
+# One app demo
+
+A small web app that tells one story in four acts: four separate shopping apps today, how to bring them together, the one app itself, and how to make it better. A clickable phone sits next to a live view of the design and technology behind it.
+
+Everything is made up: the shops, customers, prices and offers. Nothing is stored and nobody is charged.
+
+## Run it on your computer
+
+You need Node 20.19 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Changes show as soon as you save:
+
+- Changes to styles and screens appear straight away, and the demo keeps its place.
+- Changes to wording in `src/steps.js` reload the page, but it stays on the same step.
+
+Each step has its own address, such as http://localhost:3000/#arch, which is handy for jumping straight to a step.
+
+Other commands:
+
+- `npm test` checks the mock API.
+- `npm run preview` builds the site and serves it as it will be on Vercel.
+
+## Deploy to Vercel
+
+1. Put this folder in a GitHub repository.
+2. In Vercel, choose **Add New**, then **Project**, and import the repository.
+3. Choose **Deploy**. `vercel.json` already holds the build settings: Vite builds the site into `dist/`, and Vercel runs the files in `api/` as functions.
+
+## Show it in ten minutes
+
+Use **Next** or the left and right arrow keys to move through the 13 steps.
+
+| Act | Step | Do this | Say this |
+|---|---|---|---|
+| 1 Today | Four apps | Open Food and add to the list. Open Perks and activate an offer. Then open Style and Scan. | Four apps, one login, and nothing else shared. Watch the problems light up. |
+| 2 Bring them together | Design | Let the four icons merge | Organise around what customers do, not around the four teams. |
+| | Technology | Point at the recommended option | Three apps are React Native and two are web apps in a wrapper, so all four become modules in one React Native shell. Don’t rebuild everything. |
+| | Architecture | Press **Today**, then **One app** | One front door, services unchanged, events instead of wiring. |
+| 3 One app | Home | Switch from Maya to Owen, then back | One request decides the whole home screen. |
+| | Plan | Add the sun cream to the list | Food and Style products in one plan, each with a reason. |
+| | Style | Choose a size and add to bag, then turn off **Shared sign-in** | The Style web app is reused in a web view, signed in through the shell. |
+| | Perks | Activate the sun cream perk | The Perks app’s own screens move in as they are. |
+| | Scan | Scan the sun cream and milk, then finish | The list and the perk follow the customer into the store. |
+| 4 Make it better | Recommendations, Data, Maintainability, Roadmap | Let each step animate | Picks across all shops, one stream of events, teams that ship behind their own flags, and five phases to get there, with a plan for each risk. |
+
+Two strong extras in act 3:
+
+- **X-ray view** colours each part of the phone by the app it comes from.
+- **Recommendation service** pretends that service has failed. Customers see popular products, not an error.
+
+## What is real and what is mocked
+
+| Part | In this demo | In a real app |
+|---|---|---|
+| App screens | React in a browser | A React Native shell. Perks and Scan move in as packages, and the Food and Style web apps open in web views |
+| App API | Vercel functions in `api/` | One API in front of the existing services |
+| Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
+| Style module | A React component inside the phone | The Style web app in a web view in the shell |
+| Shared sign-in | A random token that nothing checks | The shell’s login, swapped by the app API for a token only one service accepts |
+| Scanning | Tapping a product | The Scan app’s own scanner, moved into the shell |
+| Data | `shared/data.js` | The live services |
+
+If the network drops, the app runs the same mock API inside the browser, so the demo keeps going.
+
+## Where things are
+
+| Folder | What it holds |
+|---|---|
+| `api/` | One Vercel function per request |
+| `shared/` | Mock data, the mock API and the illustrations |
+| `src/` | The phone, the panel and the story around them |
+| `index.html` | The page that loads the app |
+| `public/` | Fonts (Fira Sans, under the Open Font License) |
+| `scripts/` | Tests |
+| `vite.config.js` | Build settings, and the mock API for local running |
+
+To change any wording in the story, edit `src/steps.js`.

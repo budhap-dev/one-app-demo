@@ -1,0 +1,453 @@
+// The panel in acts 1, 2 and 4: the story around the one app.
+import { useEffect, useState } from 'react';
+import { APPS, PAINS, BUSINESS_PAINS, DESIGN, TECH, ARCH, RECS, DATA, UPKEEP, ROADMAP, RISKS } from './steps.js';
+import { AppIcon } from './story-phone.jsx';
+import { Why } from './panel.jsx';
+
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const appById = Object.fromEntries(APPS.map((a) => [a.id, a]));
+
+export function StoryBody({ demo }) {
+  const Body = { today: Today, design: Design, tech: Tech, arch: Arch, recs: Recs, data: Data, upkeep: Upkeep, roadmap: Roadmap }[demo.step.id];
+  return <Body demo={demo} />;
+}
+
+/* ---------- Act 1: today ---------- */
+
+function Today({ demo }) {
+  const { today, pulse } = demo;
+  const found = today.pains.length;
+  return (
+    <>
+      <div className="map-wrap"><TodayMap pulse={pulse} pains={today.pains} signIns={today.signedIn.length} /></div>
+      <div className="pains-head">
+        <h3>What the customer runs into</h3>
+        <span className={found === PAINS.length ? 'score all' : 'score'}>{found} of {PAINS.length} found</span>
+      </div>
+      <ul className="pains">
+        {PAINS.map((p, i) => {
+          const on = today.pains.includes(p.id);
+          return (
+            <li key={p.id} className={on ? 'found' : ''} style={{ '--i': i }}>
+              <b>{p.title}</b>
+              <span>{on ? p.text : `Try: ${p.hint}`}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="card-list">
+        <h3>What the business runs into</h3>
+        <ul className="needs">{BUSINESS_PAINS.map((n) => <li key={n}>{n}</li>)}</ul>
+      </div>
+    </>
+  );
+}
+
+/** Four separate stacks, joined only by the shared login. */
+function TodayMap({ pulse, pains, signIns }) {
+  const [live, setLive] = useState(null);
+  useEffect(() => {
+    if (pulse?.kind !== 'today') return undefined;
+    setLive(pulse);
+    const timer = setTimeout(() => setLive(null), 1500);
+    return () => clearTimeout(timer);
+  }, [pulse]);
+  const lit = new Set(live?.trace || []);
+  const x = (i) => 20 + i * 212;
+  const mid = (i) => x(i) + 92;
+
+  return (
+    <svg className="map today-map" viewBox="0 0 860 330" role="img" aria-label="Four apps, each with its own API and data, sharing only a login">
+      {pains.includes('list') && (
+        <g className="break">
+          <path d={`M${mid(0)} 64C${mid(0)} 4 ${mid(3)} 4 ${mid(3)} 64`} />
+          <text x="430" y="24">✕ list</text>
+        </g>
+      )}
+      {pains.includes('perk') && (
+        <g className="break">
+          <path d={`M${mid(1) + 30} 64C${mid(1) + 30} 34 ${mid(2) - 30} 34 ${mid(2) - 30} 64`} />
+          <text x="430" y="50">✕ perk</text>
+        </g>
+      )}
+      {APPS.map((a, i) => (
+        <g key={a.id} className={`silo ${lit.has(a.id) ? 'lit' : ''}`} data-app={a.id} style={{ '--i': i }}>
+          <path className="drop" d={`M${mid(i)} 120V146M${mid(i)} 192V214`} />
+          <path className="login-line" d={`M${x(i) + 14} 120V282`} />
+          <rect className="app-box" x={x(i)} y="64" width="184" height="56" rx="12" />
+          <text className="app-name" x={mid(i)} y="99">{a.name} app</text>
+          <rect className="own" x={x(i) + 24} y="146" width="160" height="46" rx="9" />
+          <text x={mid(i) + 12} y="175">Own API</text>
+          <rect className="own" x={x(i) + 24} y="214" width="160" height="46" rx="9" />
+          <text x={mid(i) + 12} y="243">Own data</text>
+        </g>
+      ))}
+      <g className={`login ${lit.has('identity') ? 'lit' : ''} ${pains.includes('signin') ? 'sore' : ''}`}>
+        <rect x="20" y="282" width="820" height="42" rx="10" />
+        <text x="430" y="309">{signIns > 1 ? `One shared login, entered ${signIns} times` : 'One shared login: the only thing in common'}</text>
+      </g>
+    </svg>
+  );
+}
+
+/* ---------- Act 2: bring them together ---------- */
+
+function Design() {
+  const right = (id) => DESIGN.sections.findIndex((s) => s.id === id);
+  const left = (id) => APPS.findIndex((a) => a.id === id);
+  const yl = (i) => 45 + i * 70;
+  return (
+    <>
+      <div className="map-wrap"><svg className="map design-map" viewBox="0 0 860 290" role="img" aria-label="How today’s four apps feed the parts of the one app">
+        {DESIGN.links.map(([from, to], k) => {
+          const a = left(from); const b = right(to);
+          const yr = yl(b) + (a - 1.5) * 7;
+          return <path key={k} className="link" data-app={from} pathLength="1" style={{ '--i': k }} d={`M222 ${yl(a)}C420 ${yl(a)} 420 ${yr} 598 ${yr}`} />;
+        })}
+        {APPS.map((a, i) => (
+          <g key={a.id} className="chip" data-app={a.id} style={{ '--i': i }}>
+            <rect x="20" y={yl(i) - 25} width="200" height="50" rx="12" />
+            <text x="120" y={yl(i) + 6}>{a.name} app</text>
+          </g>
+        ))}
+        <text className="col-label" x="120" y="14">Today</text>
+        <text className="col-label" x="720" y="14">Tabs in the one app</text>
+        {DESIGN.sections.map((s, i) => (
+          <g key={s.id} className={`section-box ${i === 0 ? 'hero' : ''}`} style={{ '--i': i + 4 }}>
+            <rect x="600" y={yl(i) - 25} width="240" height="50" rx="12" />
+            <text x="720" y={yl(i) + 6}>{s.label}</text>
+          </g>
+        ))}
+      </svg></div>
+      <p className="aside design-note">{DESIGN.note}</p>
+      <ul className="cards">
+        {DESIGN.principles.map((p, i) => <li key={p.title} style={{ '--i': i }}><b>{p.title}</b><span>{p.text}</span></li>)}
+      </ul>
+    </>
+  );
+}
+
+function Tech({ demo }) {
+  return (
+    <>
+      <ul className="options">
+        {TECH.options.map((o, i) => (
+          <li key={o.id} className={o.pick ? 'chosen' : ''} style={{ '--i': i }}>
+            {o.pick && <span className="ribbon">Recommended</span>}
+            <b>{o.title}</b>
+            <span>{o.text}</span>
+            <span className="good">+ {o.good}</span>
+            <span className="bad">− {o.bad}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="card-list">
+        <h3>What happens to each app</h3>
+        <table className="merge modules-table">
+          <thead><tr><th scope="col">App</th><th scope="col">Today</th><th scope="col">Becomes</th><th scope="col">Reused</th><th scope="col">Rebuilt</th></tr></thead>
+          <tbody>
+            {TECH.modules.map((m) => (
+              <tr key={m.app}>
+                <th scope="row"><span className="dot" data-app={m.app} />{appById[m.app].name}</th>
+                <td data-label="Today">{m.today}</td><td data-label="Becomes"><b>{m.becomes}</b></td><td data-label="Reused">{m.reused}</td><td data-label="Rebuilt">{m.rebuilt}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="aside">{TECH.stack}</p>
+      </div>
+      <div className="card-list">
+        <h3>What makes it work</h3>
+        <ul className="cards">
+          {TECH.work.map((w, i) => <li key={w.title} style={{ '--i': i }}><b>{w.title}</b><span>{w.text}</span></li>)}
+        </ul>
+      </div>
+      <div className="card-list">
+        <h3>One login, one shell</h3>
+        <ol className="flow">
+          {TECH.login.map((l, i) => <li key={l.who} style={{ '--i': i }}><b>{l.who}</b><span>{l.text}</span></li>)}
+        </ol>
+        <p className="aside">In the one app, turn off <b>Shared sign-in</b> on the Style step to see what happens without this. {demo.switches.sharedSignIn ? 'It is on now.' : 'It is off now.'}</p>
+      </div>
+    </>
+  );
+}
+
+function Arch() {
+  const [view, setView] = useState(calm() ? 'one' : 'today');
+  useEffect(() => {
+    if (calm()) return undefined;
+    const timer = setTimeout(() => setView('one'), 1400);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <>
+      <div className="toggle" role="group" aria-label="Show the architecture">
+        <button aria-pressed={view === 'today'} onClick={() => setView('today')}>Today</button>
+        <button aria-pressed={view === 'one'} onClick={() => setView('one')}>One app</button>
+      </div>
+      <div className="map-wrap">{view === 'today' ? <ArchToday /> : <ArchOne />}</div>
+      <ul className="cards">
+        {ARCH.map((p, i) => <li key={p.title} style={{ '--i': i }}><b>{p.title}</b><span>{p.text}</span></li>)}
+      </ul>
+    </>
+  );
+}
+
+function ArchToday() {
+  const x = (i) => 20 + i * 212;
+  return (
+    <svg className="map arch" viewBox="0 0 860 400" role="img" aria-label="Today: four apps, each with its own API and data, and a shared login">
+      {APPS.map((a, i) => (
+        <g key={a.id} className="pop" data-app={a.id} style={{ '--i': i }}>
+          <path className="wire" d={`M${x(i) + 92} 116V160M${x(i) + 92} 206V250`} />
+          <path className="wire dashed" d={`M${x(i) + 10} 116V330`} />
+          <rect className="fill" x={x(i)} y="60" width="184" height="56" rx="12" />
+          <text className="on" x={x(i) + 92} y="95">{a.name} app</text>
+          <rect className="outline" x={x(i) + 20} y="160" width="164" height="46" rx="9" />
+          <text x={x(i) + 102} y="189">{a.name} API</text>
+          <rect className="outline" x={x(i) + 20} y="250" width="164" height="46" rx="9" />
+          <text x={x(i) + 102} y="279">{a.name} data</text>
+        </g>
+      ))}
+      <g className="pop" style={{ '--i': 4 }}>
+        <rect className="login-bar" x="20" y="330" width="820" height="44" rx="10" />
+        <text className="on light" x="430" y="358">One shared login</text>
+      </g>
+      <text className="arch-note" x="430" y="30">4 apps · 4 APIs · 4 data stores · 4 release schedules</text>
+    </svg>
+  );
+}
+
+const ARCH_SERVICES = [
+  { id: 'login', label: 'Login', app: 'shell' }, { id: 'recs', label: 'Picks', app: 'recs' },
+  { id: 'food', label: 'Food', app: 'food' }, { id: 'style', label: 'Style', app: 'style' },
+  { id: 'perks', label: 'Perks', app: 'perks' }, { id: 'tills', label: 'Tills', app: 'scan' },
+];
+
+function ArchOne() {
+  const sx = (i) => 20 + i * 138;
+  return (
+    <svg className="map arch" viewBox="0 0 860 400" role="img" aria-label="One app: a shell with four modules, one app API, the existing services, an event stream and a data platform">
+      <g className="pop" style={{ '--i': 0 }}>
+        <rect className="one-app" x="20" y="14" width="820" height="80" rx="16" />
+        <text className="on light big start" x="40" y="62">One app</text>
+        {APPS.map((a, i) => (
+          <g key={a.id} data-app={a.id}>
+            <rect className="fill" x={190 + i * 160} y="30" width="146" height="48" rx="10" />
+            <text className="on" x={263 + i * 160} y="60">{a.name}</text>
+          </g>
+        ))}
+      </g>
+      <path className="wire flow" d="M430 94V130" />
+      <g className="pop" style={{ '--i': 1 }}>
+        <rect className="api-box" x="290" y="130" width="280" height="52" rx="12" />
+        <text x="430" y="162">App API · one front door</text>
+      </g>
+      {ARCH_SERVICES.map((s, i) => (
+        <g key={s.id} className="pop" data-app={s.app} style={{ '--i': 2 + i * 0.5 }}>
+          <path className="wire flow" d={`M430 182C430 210 ${sx(i) + 62} 200 ${sx(i) + 62} 228`} />
+          <rect className="fill" x={sx(i)} y="228" width="124" height="44" rx="9" />
+          <text className="on" x={sx(i) + 62} y="256">{s.label}</text>
+          <path className="wire thin" d={`M${sx(i) + 62} 272V300`} />
+        </g>
+      ))}
+      <g className="pop" style={{ '--i': 6 }}>
+        <rect className="stream" x="20" y="300" width="820" height="34" rx="17" />
+        <text x="430" y="322">Event stream: perk activated, item scanned, added to bag…</text>
+        <path className="wire flow" d="M430 334V352" />
+        <rect className="platform" x="250" y="352" width="360" height="40" rx="10" />
+        <text className="on light" x="430" y="377">Data platform → picks and analysis</text>
+      </g>
+    </svg>
+  );
+}
+
+/* ---------- Act 4: make it better ---------- */
+
+function Recs({ demo }) {
+  const { data } = demo;
+  return (
+    <>
+      <ol className="ladder">
+        {RECS.ladder.map((r, i) => (
+          <li key={r.title} className={r.tag === 'This demo' ? 'here' : ''} style={{ '--i': i, '--h': `${40 + i * 20}%` }}>
+            <span className="rung" />
+            {r.tag && <em>{r.tag}</em>}
+            <b>{i + 1}. {r.title}</b>
+            <span>{r.text}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="detail">
+        <div>{data && <Why why={data.why} name={data.customer.firstName} />}</div>
+        <div className="card-list">
+          <h3>Guardrails</h3>
+          <ul className="needs">{RECS.guardrails.map((g) => <li key={g}>{g}</li>)}</ul>
+        </div>
+      </div>
+    </>
+  );
+}
+
+const PSEUDONYM = { maya: 'c-4f2a', owen: 'c-91d3', leila: 'c-07be' };
+const EVENT_NAMES = { '/api/home': 'home_viewed', '/api/token': 'module_signed_in', '/api/offer': 'perk_activated', '/api/scan': 'item_scanned', '/api/finish': 'shop_finished' };
+
+function Data({ demo }) {
+  const events = demo.log
+    .filter((e) => (e.kind === 'call' && e.status === 200) || (e.kind === 'event' && e.body.type === 'added-to-bag'))
+    .slice(0, 5)
+    .map((e) => ({
+      id: e.id,
+      event: e.kind === 'call' ? EVENT_NAMES[e.path] : 'added_to_bag',
+      module: e.kind === 'event' ? 'style' : { '/api/scan': 'scan', '/api/finish': 'scan', '/api/offer': 'perks', '/api/token': 'style' }[e.path] || 'shell',
+    }));
+  return (
+    <>
+      <div className="map-wrap"><EventFlow /></div>
+      <div className="measures">
+        {DATA.measures.map((m, i) => <Measure key={m.label} m={m} i={i} />)}
+      </div>
+      <p className="aside note">Example targets, to show the kind of measure. Not real figures.</p>
+      <div className="detail">
+        <div className="card-list">
+          <h3>Questions we can answer for the first time</h3>
+          <ul className="needs">{DATA.questions.map((q) => <li key={q}>{q}</li>)}</ul>
+        </div>
+        <div className="card-list">
+          <h3>Events from this demo, in one format</h3>
+          <p className="aside lead">Each event carries a coded customer ID, never a name.</p>
+          {events.length === 0 ? <p className="aside">Walk through the one app to see its events here.</p> : (
+            <ul className="events">
+              {events.map((e) => (
+                <li key={e.id}><code>{`{ event: "${e.event}", module: "${e.module}", customer: "${PSEUDONYM[demo.customerId]}", consent: ${demo.switches.consent} }`}</code></li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Measure({ m, i }) {
+  const [value, setValue] = useState(calm() ? m.to : m.from);
+  useEffect(() => {
+    if (calm()) return undefined;
+    let raf;
+    let start;
+    const tick = (t) => {
+      start ??= t + i * 150;
+      const p = Math.max(0, Math.min(1, (t - start) / 1400));
+      setValue(m.from + (m.to - m.from) * (1 - (1 - p) ** 3));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [m, i]);
+  const fill = m.unit === '%' ? value : (value / m.from) * 100;
+  return (
+    <div className="measure" style={{ '--i': i }}>
+      <span className="m-label">{m.label}</span>
+      <em className="m-example">Example</em>
+      <b>{Math.round(value)}{m.unit}</b>
+      <span className="m-from">from {m.from}{m.unit}</span>
+      <span className="m-bar"><i style={{ width: `${fill}%` }} /></span>
+    </div>
+  );
+}
+
+function EventFlow() {
+  const moving = !calm();
+  const y = (i) => 40 + i * 58;
+  const outs = [{ label: 'Picks', y: 60 }, { label: 'Dashboards', y: 130 }, { label: 'A/B tests', y: 200 }];
+  return (
+    <svg className="map flow-map" viewBox="0 0 860 260" role="img" aria-label="Events from the four modules flow into one stream and one data platform, which feeds picks, dashboards and tests">
+      {APPS.map((a, i) => {
+        const d = `M180 ${y(i)}C260 ${y(i)} 250 130 330 130`;
+        return (
+          <g key={a.id} data-app={a.id}>
+            <path className="wire" d={d} />
+            <rect className="fill" x="20" y={y(i) - 20} width="160" height="40" rx="10" />
+            <text className="on" x="100" y={y(i) + 6}>{a.name} module</text>
+            {moving && [0, 1].map((k) => (
+              <circle key={k} r="7" className="dot-move">
+                <animateMotion dur="2.2s" begin={`${i * 0.4 + k * 1.1}s`} repeatCount="indefinite" path={d} />
+              </circle>
+            ))}
+          </g>
+        );
+      })}
+      <rect className="stream-box" x="330" y="100" width="170" height="60" rx="12" />
+      <text className="on light" x="415" y="136">Event stream</text>
+      <path className="wire" d="M500 130H560" />
+      <rect className="platform-box" x="560" y="100" width="150" height="60" rx="12" />
+      <text x="635" y="136">Data platform</text>
+      {outs.map((o, k) => {
+        const d = `M710 130C740 130 730 ${o.y} 760 ${o.y}`;
+        return (
+          <g key={o.label}>
+            <path className="wire" d={d} />
+            <rect className="out-box" x="760" y={o.y - 20} width="94" height="40" rx="9" />
+            <text className="small-text" x="807" y={o.y + 5}>{o.label}</text>
+            {moving && <circle r="6" className="dot-out"><animateMotion dur="1.6s" begin={`${k * 0.5}s`} repeatCount="indefinite" path={d} /></circle>}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function Upkeep() {
+  return (
+    <>
+      <div className="teams">
+        <div className="platform-team">
+          <b>Platform team</b>
+          <span>Shell · login · design system · app API · event stream · release tools</span>
+        </div>
+        <div className="team-row">
+          {APPS.map((a, i) => (
+            <div key={a.id} className="team" data-app={a.id} style={{ '--i': i }}>
+              <AppIcon app={a} />
+              <b>{a.name} team</b>
+              <span>{a.name} module + {a.name === 'Scan' ? 'tills' : `${a.name} service`}</span>
+              <small>Ships behind its own flags</small>
+            </div>
+          ))}
+        </div>
+      </div>
+      <ul className="cards">
+        {UPKEEP.practices.map((p, i) => <li key={p.title} style={{ '--i': i }}><b>{p.title}</b><span>{p.text}</span></li>)}
+      </ul>
+    </>
+  );
+}
+
+function Roadmap() {
+  return (
+    <>
+      <ol className="roadmap">
+        {ROADMAP.map((r, i) => (
+          <li key={r.title} style={{ '--i': i }}>
+            <i>{i + 1}</i>
+            <b>{r.title}</b>
+            <span>{r.text}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="card-list">
+        <h3>Risks, and the plan for each</h3>
+        <ul className="risks">
+          {RISKS.map((r, i) => <li key={r.risk} style={{ '--i': i }}><b>{r.risk}</b><span>{r.plan}</span></li>)}
+        </ul>
+      </div>
+      <div className="finale">
+        <p>Four apps become one</p>
+        <ul>
+          {['One download', 'One login', 'One list', 'One balance', 'One view of the customer'].map((x, i) => <li key={x} style={{ '--i': i }}>{x}</li>)}
+        </ul>
+      </div>
+    </>
+  );
+}
