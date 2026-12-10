@@ -95,7 +95,7 @@ function Home({ demo }) {
           ))}
         </div>
       </From>
-      <From layer="perks" label="Perks · reused" className="section">
+      <From layer="perks" label="Perks · React Native package" className="section">
         <h2>Your perks</h2>
         <Ticket offer={data.offers[0]} demo={demo} />
       </From>
@@ -118,7 +118,7 @@ function Plan({ demo }) {
           const bagged = journey.bag.includes(p.id);
           return (
             <li key={p.id}>
-              <From layer={p.store} label={p.store === 'food' ? 'Food module' : 'Opens the Style module'} className="pick">
+              <From layer={p.store} label={p.store === 'food' ? 'Food · web app in a web view' : 'Opens the Style web view'} className="pick">
                 <Art className="tile" svg={productSvg(p.id)} />
                 <div>
                   <span className="name">{p.name}</span>
@@ -190,7 +190,7 @@ function Style({ demo }) {
         <strong>Style</strong>
         <span className={journey.bag.length ? 'bag full' : 'bag'}>{journey.bag.length ? `Bag: ${journey.bag.length}` : 'Bag'}</span>
       </From>
-      <From layer="style" label="Style module · reused" className="style-module">
+      <From layer="style" label="Style · web app in a web view" className="style-module">
         {!who && <p className="loading">Getting a token from the shell…</p>}
         {who?.wall && (
           <section className="wall">
@@ -229,7 +229,7 @@ function Perks({ demo }) {
   const { data, journey } = demo;
   return (
     <>
-      <From layer="perks" label="Perks · reused screens" className="perks-top">
+      <From layer="perks" label="Perks · React Native package" className="perks-top">
         <h1>Perks</h1>
         <p className="big-balance">{money(journey.balance ?? 0)}</p>
         <p>to spend on your next shop</p>
@@ -276,7 +276,7 @@ function Scan({ demo }) {
 
   return (
     <>
-      <From layer="scan" label="Scan · existing scanner, reused" className={`finder ${busy ? 'busy' : ''}`}>
+      <From layer="scan" label="Scan · package, with its own scanner" className={`finder ${busy ? 'busy' : ''}`}>
         {busy ? <Art className="finder-art" svg={productSvg(busy)} /> : last ? <Art className="finder-art" svg={productSvg(last.id)} /> : null}
         <span className="beam" />
         <p aria-live="polite">{busy ? 'Scanning…' : last ? `${last.name}, ${money(last.price)}` : 'Tap an item below to scan it'}</p>

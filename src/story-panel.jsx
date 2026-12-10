@@ -75,7 +75,8 @@ function TodayMap({ pulse, pains, signIns }) {
           <path className="drop" d={`M${mid(i)} 120V146M${mid(i)} 192V214`} />
           <path className="login-line" d={`M${x(i) + 14} 120V282`} />
           <rect className="app-box" x={x(i)} y="64" width="184" height="56" rx="12" />
-          <text className="app-name" x={mid(i)} y="99">{a.name} app</text>
+          <text className="app-name" x={mid(i)} y="88">{a.name} app</text>
+          <text className="app-built" x={mid(i)} y="109">{a.built}</text>
           <rect className="own" x={x(i) + 24} y="146" width="160" height="46" rx="9" />
           <text x={mid(i) + 12} y="175">Own API</text>
           <rect className="own" x={x(i) + 24} y="214" width="160" height="46" rx="9" />
@@ -127,9 +128,74 @@ function Design() {
   );
 }
 
+/** Four store files become one: the pieces move from their own apps into the shell. */
+function Builds() {
+  const [view, setView] = useState(calm() ? 'one' : 'today');
+  useEffect(() => {
+    if (calm()) return undefined;
+    const timer = setTimeout(() => setView('one'), 1600);
+    return () => clearTimeout(timer);
+  }, []);
+  const one = view === 'one';
+  const { apps, today, note } = TECH.builds;
+  const card = (i) => 20 + i * 212;
+  const slot = (i) => 40 + i * 205.33;
+  const at = (x, y) => ({ transform: `translate(${x}px, ${y}px)` });
+
+  return (
+    <>
+      <div className="toggle" role="group" aria-label="Show the builds">
+        <button aria-pressed={!one} onClick={() => setView('today')}>Four store files</button>
+        <button aria-pressed={one} onClick={() => setView('one')}>One app</button>
+      </div>
+      <div className="map-wrap">
+        <svg className={`map builds ${one ? 'is-one' : 'is-today'}`} viewBox="0 0 860 300" role="img"
+          aria-label={one
+            ? 'One app with one APK and one IPA: the Food and Style web apps in web views, Perks and Scan as packages, all on one React Native shell. The Flutter wrapper is replaced.'
+            : 'Today: four apps, each with its own APK, IPA and app ID. Food is a web app in a Flutter wrapper, Style a web app in a React Native wrapper, Perks and Scan are React Native.'}>
+          <g className="one-frame">
+            <rect className="one-box" x="20" y="10" width="820" height="280" rx="18" />
+            <text className="one-title" x="40" y="44">{TECH.builds.one.title}</text>
+            <rect className="shell-bar" x="40" y="190" width="780" height="48" rx="10" />
+            <text className="shell-name" x="60" y="220">{TECH.builds.one.shell}</text>
+            <text className="shell-text" x="800" y="220">{TECH.builds.one.shellText}</text>
+            <text className="one-foot gone" x="40" y="272">{TECH.builds.one.replaced}</text>
+            <text className="one-foot" x="820" y="272">{TECH.builds.one.id}</text>
+          </g>
+          {apps.map((a, i) => (
+            <g key={a.app} className="file" data-app={a.app}>
+              <rect x={card(i)} y="10" width="184" height="280" rx="16" />
+              <text className="file-name" x={card(i) + 92} y="40">{appById[a.app].name} app</text>
+              <text className="file-sub" x={card(i) + 92} y="60">{today.file}</text>
+              <g style={at(card(i) + 10, 232)}><rect className="id" width="164" height="40" rx="9" /><text x="82" y="26">{today.id}</text></g>
+            </g>
+          ))}
+          {apps.map((a, i) => (
+            <g key={a.app} data-app={a.app}>
+              <g className={`piece runtime ${a.app === 'food' ? 'replaced' : ''}`} style={{ ...at(one ? slot(i) : card(i) + 10, one ? 190 : 166), '--i': i }}>
+                <rect width="164" height="50" rx="10" /><text x="82" y="31">{a.runtime}</text>
+              </g>
+              <g className="piece main" style={{ ...at(one ? slot(i) : card(i) + 10, one ? 64 : 78), '--i': i }}>
+                <rect width="164" height="76" rx="12" />
+                <text className="p-name" x="82" y="33">{a.main}</text>
+                <text className="p-sub" x="82" y="55">{a.sub}</text>
+              </g>
+              <g className="becomes" style={{ ...at(slot(i), 148), '--i': i }}>
+                <rect width="164" height="28" rx="14" /><text x="82" y="19">{a.becomes}</text>
+              </g>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <p className="aside note">{note}</p>
+    </>
+  );
+}
+
 function Tech({ demo }) {
   return (
     <>
+      <Builds />
       <ul className="options">
         {TECH.options.map((o, i) => (
           <li key={o.id} className={o.pick ? 'chosen' : ''} style={{ '--i': i }}>

@@ -2,10 +2,10 @@
 
 /** The four mobile apps that exist today. */
 export const APPS = [
-  { id: 'food', name: 'Food', what: 'Grocery shopping and lists', icon: 'M3 9h18l-2.2 11H5.2zM7.5 9 12 3.5 16.5 9M9 13v3.5M15 13v3.5' },
-  { id: 'style', name: 'Style', what: 'Clothing and home', icon: 'M12 7a2.5 2.5 0 1 1 2.5-2.5M12 7v3l9 6.5V19H3v-2.5L12 10' },
-  { id: 'perks', name: 'Perks', what: 'Loyalty balance and offers', icon: 'M3 8h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM12 8v11' },
-  { id: 'scan', name: 'Scan', what: 'Scan as you shop in store', icon: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6M12 9v6M16 9v6' },
+  { id: 'food', name: 'Food', built: 'Flutter + web app', what: 'Grocery shopping and lists', icon: 'M3 9h18l-2.2 11H5.2zM7.5 9 12 3.5 16.5 9M9 13v3.5M15 13v3.5' },
+  { id: 'style', name: 'Style', built: 'React Native + web app', what: 'Clothing and home', icon: 'M12 7a2.5 2.5 0 1 1 2.5-2.5M12 7v3l9 6.5V19H3v-2.5L12 10' },
+  { id: 'perks', name: 'Perks', built: 'React Native', what: 'Loyalty balance and offers', icon: 'M3 8h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM12 8v11' },
+  { id: 'scan', name: 'Scan', built: 'React Native', what: 'Scan as you shop in store', icon: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6M12 9v6M16 9v6' },
 ];
 
 export const ACTS = [
@@ -62,6 +62,24 @@ export const TECH = {
     { app: 'perks', today: 'React Native', becomes: 'Package', reused: 'Its screens, and the loyalty service behind them', rebuilt: 'Its own login and navigation' },
     { app: 'scan', today: 'React Native', becomes: 'Package', reused: 'Its screens, the scanner and the link to the tills', rebuilt: 'Its own list, replaced by the one shared list' },
   ],
+  /** The Technology diagram: four store files become one. */
+  builds: {
+    apps: [
+      { app: 'food', main: 'Food web app', sub: 'React', runtime: 'Flutter wrapper', becomes: 'Web view' },
+      { app: 'style', main: 'Style web app', sub: 'React', runtime: 'React Native wrapper', becomes: 'Web view' },
+      { app: 'perks', main: 'Perks screens', sub: 'React Native', runtime: 'React Native app', becomes: 'Package' },
+      { app: 'scan', main: 'Scan screens', sub: 'and its scanner', runtime: 'React Native app', becomes: 'Package' },
+    ],
+    today: { file: 'Its own APK and IPA', id: 'Own app ID' },
+    one: {
+      title: 'One app: one APK, one IPA',
+      shell: 'React Native shell',
+      shellText: 'One login · messages · navigation · analytics · push',
+      replaced: '✕ Flutter wrapper replaced',
+      id: 'Busiest app’s ID kept · the other three point here, then retire',
+    },
+    note: 'The store files can’t be merged, but the code can. Each app takes its own route into one build.',
+  },
   stack: 'Three of the four apps are React Native already, so the shell is React Native too. Food’s Flutter wrapper only shows a web page, so it is replaced rather than carried along: a second runtime would make the app bigger for no gain.',
   work: [
     { title: 'One session in every web view', text: 'The shell passes the customer’s session into the Food and Style web views, and each web app skips its own login.' },
