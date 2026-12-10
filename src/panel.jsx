@@ -10,9 +10,9 @@ const SWITCHES = [
   { key: 'recommendations', label: 'Recommendation service', hint: 'Turn off to pretend it has failed' },
 ];
 
-const THEMES = [{ id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }, { id: 'auto', label: 'Auto' }];
+export const THEMES = [{ id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }, { id: 'auto', label: 'Auto' }];
 
-export function Controls({ demo, theme }) {
+export function Controls({ demo, theme, onPresent }) {
   const { customerId, switches, flip, restart } = demo;
   return (
     <div className="controls">
@@ -43,6 +43,7 @@ export function Controls({ demo, theme }) {
         ))}
       </fieldset>
       <button className="restart" onClick={() => restart()}>Start again</button>
+      {onPresent && <button className="present-again" onClick={onPresent}>Back to the presentation</button>}
     </div>
   );
 }

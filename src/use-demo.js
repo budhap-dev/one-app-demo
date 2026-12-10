@@ -10,15 +10,16 @@ const OPENING_PAIN = { food: 'picks', style: 'perk', scan: 'list' };
 // The address keeps the current step, such as #plan, so a reload or a shared link opens it.
 const stepInAddress = () => {
   const id = location.hash.slice(1);
-  return STEPS.some((s) => s.id === id) ? id : 'today';
+  return STEPS.some((s) => s.id === id) ? id : null;
 };
 const withPain = (t, pain) => (pain && !t.pains.includes(pain) ? { ...t, pains: [...t.pains, pain] } : t);
 
 /** All of the demo's state, and every action the app can take. */
-export function useDemo() {
+// syncAddress is off while presenting, when the address holds the presentation's place instead.
+export function useDemo({ syncAddress = true } = {}) {
   const [customerId, setCustomerId] = useState('maya');
   const [switches, setSwitches] = useState({ xray: false, sharedSignIn: true, consent: true, recommendations: true });
-  const [screen, setScreen] = useState(() => ({ name: stepInAddress() }));
+  const [screen, setScreen] = useState(() => ({ name: stepInAddress() || 'today' }));
   const [data, setData] = useState(null);
   const [journey, setJourney] = useState(freshJourney);
   const [today, setToday] = useState(freshToday);
@@ -55,9 +56,12 @@ export function useDemo() {
     return () => { stale = true; };
   }, [customerId, consent, recommendations, run, record]);
 
-  useEffect(() => { history.replaceState(null, '', `#${screen.name}`); }, [screen.name]);
+  useEffect(() => { if (syncAddress) history.replaceState(null, '', `#${screen.name}`); }, [screen.name, syncAddress]);
   useEffect(() => {
-    const onHash = () => setScreen((s) => (s.name === stepInAddress() ? s : { name: stepInAddress() }));
+    const onHash = () => {
+      const name = stepInAddress();
+      if (name) setScreen((s) => (s.name === name ? s : { name }));
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);

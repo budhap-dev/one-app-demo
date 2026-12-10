@@ -44,7 +44,7 @@ function Today({ demo }) {
 }
 
 /** Four separate stacks, joined only by the shared login. */
-function TodayMap({ pulse, pains, signIns }) {
+export function TodayMap({ pulse, pains, signIns }) {
   const [live, setLive] = useState(null);
   useEffect(() => {
     if (pulse?.kind !== 'today') return undefined;
@@ -74,7 +74,7 @@ function TodayMap({ pulse, pains, signIns }) {
         <g key={a.id} className={`silo ${lit.has(a.id) ? 'lit' : ''}`} data-app={a.id} style={{ '--i': i }}>
           <path className="drop" d={`M${mid(i)} 120V146M${mid(i)} 192V214`} />
           <path className="login-line" d={`M${x(i) + 14} 120V282`} />
-          <rect className="app-box" x={x(i)} y="64" width="184" height="56" rx="12" />
+          <rect className="app-box" data-mark={`app-${a.id}`} x={x(i)} y="64" width="184" height="56" rx="12" />
           <text className="app-name" x={mid(i)} y="88">{a.name} app</text>
           <text className="app-built" x={mid(i)} y="109">{a.built}</text>
           <rect className="own" x={x(i) + 24} y="146" width="160" height="46" rx="9" />
@@ -83,7 +83,7 @@ function TodayMap({ pulse, pains, signIns }) {
           <text x={mid(i) + 12} y="243">Own data</text>
         </g>
       ))}
-      <g className={`login ${lit.has('identity') ? 'lit' : ''} ${pains.includes('signin') ? 'sore' : ''}`}>
+      <g className={`login ${lit.has('identity') ? 'lit' : ''} ${pains.includes('signin') ? 'sore' : ''}`} data-mark="login">
         <rect x="20" y="282" width="820" height="42" rx="10" />
         <text x="430" y="309">{signIns > 1 ? `One shared login, entered ${signIns} times` : 'One shared login: the only thing in common'}</text>
       </g>
@@ -129,7 +129,7 @@ function Design() {
 }
 
 /** Four store files become one: the pieces move from their own apps into the shell. */
-function Builds() {
+export function Builds({ bare = false }) {
   const [view, setView] = useState(calm() ? 'one' : 'today');
   useEffect(() => {
     if (calm()) return undefined;
@@ -144,10 +144,10 @@ function Builds() {
 
   return (
     <>
-      <div className="toggle" role="group" aria-label="Show the builds">
+      {!bare && <div className="toggle" role="group" aria-label="Show the builds">
         <button aria-pressed={!one} onClick={() => setView('today')}>Four store files</button>
         <button aria-pressed={one} onClick={() => setView('one')}>One app</button>
-      </div>
+      </div>}
       <div className="map-wrap">
         <svg className={`map builds ${one ? 'is-one' : 'is-today'}`} viewBox="0 0 860 300" role="img"
           aria-label={one
@@ -156,10 +156,10 @@ function Builds() {
           <g className="one-frame">
             <rect className="one-box" x="20" y="10" width="820" height="280" rx="18" />
             <text className="one-title" x="40" y="44">{TECH.builds.one.title}</text>
-            <rect className="shell-bar" x="40" y="190" width="780" height="48" rx="10" />
+            <rect className="shell-bar" data-mark="builds-shell" x="40" y="190" width="780" height="48" rx="10" />
             <text className="shell-name" x="60" y="220">{TECH.builds.one.shell}</text>
             <text className="shell-text" x="800" y="220">{TECH.builds.one.shellText}</text>
-            <text className="one-foot gone" x="40" y="272">{TECH.builds.one.replaced}</text>
+            <text className="one-foot gone" data-mark="builds-flutter" x="40" y="272">{TECH.builds.one.replaced}</text>
             <text className="one-foot" x="820" y="272">{TECH.builds.one.id}</text>
           </g>
           {apps.map((a, i) => (
@@ -187,7 +187,7 @@ function Builds() {
           ))}
         </svg>
       </div>
-      <p className="aside note">{note}</p>
+      {!bare && <p className="aside note">{note}</p>}
     </>
   );
 }
@@ -291,7 +291,7 @@ const ARCH_SERVICES = [
   { id: 'perks', label: 'Perks', app: 'perks' }, { id: 'tills', label: 'Tills', app: 'scan' },
 ];
 
-function ArchOne() {
+export function ArchOne() {
   const sx = (i) => 20 + i * 138;
   return (
     <svg className="map arch" viewBox="0 0 860 400" role="img" aria-label="One app: a shell with four modules, one app API, the existing services, an event stream and a data platform">
@@ -307,7 +307,7 @@ function ArchOne() {
       </g>
       <path className="wire flow" d="M430 94V130" />
       <g className="pop" style={{ '--i': 1 }}>
-        <rect className="api-box" x="290" y="130" width="280" height="52" rx="12" />
+        <rect className="api-box" data-mark="api" x="290" y="130" width="280" height="52" rx="12" />
         <text x="430" y="162">App API · one front door</text>
       </g>
       {ARCH_SERVICES.map((s, i) => (
@@ -423,7 +423,7 @@ function Measure({ m, i }) {
   );
 }
 
-function EventFlow() {
+export function EventFlow() {
   const moving = !calm();
   const y = (i) => 40 + i * 58;
   const outs = [{ label: 'Picks', y: 60 }, { label: 'Dashboards', y: 130 }, { label: 'A/B tests', y: 200 }];
@@ -447,7 +447,7 @@ function EventFlow() {
       <rect className="stream-box" x="330" y="100" width="170" height="60" rx="12" />
       <text className="on light" x="415" y="136">Event stream</text>
       <path className="wire" d="M500 130H560" />
-      <rect className="platform-box" x="560" y="100" width="150" height="60" rx="12" />
+      <rect className="platform-box" data-mark="platform" x="560" y="100" width="150" height="60" rx="12" />
       <text x="635" y="136">Data platform</text>
       {outs.map((o, k) => {
         const d = `M710 130C740 130 730 ${o.y} 760 ${o.y}`;

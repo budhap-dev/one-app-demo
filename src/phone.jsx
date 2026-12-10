@@ -55,10 +55,10 @@ export function Phone({ demo }) {
   );
 }
 
-function Ticket({ offer, demo }) {
+function Ticket({ offer, demo, mark }) {
   const on = demo.journey.active.includes(offer.id);
   return (
-    <article className={`ticket ${on ? 'on' : ''}`}>
+    <article className={`ticket ${on ? 'on' : ''}`} data-mark={mark}>
       <strong className="ticket-price">{perkAmount(offer.back)}</strong>
       <span className="ticket-text">{offer.title}</span>
       <button onClick={() => demo.activate(offer.id)} disabled={on}>{on ? 'Activated' : 'Activate'}</button>
@@ -74,11 +74,11 @@ function Home({ demo }) {
     <>
       <From layer="shell" label="Shell · new" className="top">
         <span className="wordmark">Pellow</span>
-        <button className="balance" onClick={() => goTo('perks')}>{money(journey.balance ?? 0)} perks</button>
+        <button className="balance" data-mark="balance" onClick={() => goTo('perks')}>{money(journey.balance ?? 0)} perks</button>
         <h1>Hello {data.customer.firstName}</h1>
       </From>
       <From layer={tailored ? 'recs' : 'shell'} label={tailored ? 'Recommendations' : 'Popular picks, not tailored'}>
-        <button className="hero" onClick={() => goTo('plan')}>
+        <button className="hero" data-mark="hero" onClick={() => goTo('plan')}>
           <Art className="hero-art" svg={planSvg(data.plan.id)} />
           <span className="hero-text"><strong>{data.plan.title}</strong><span>See all {data.products.length} picks</span></span>
         </button>
@@ -113,7 +113,7 @@ function Plan({ demo }) {
         <h1>{data.plan.title}</h1>
       </From>
       <ul className="picks">
-        {data.products.map((p) => {
+        {data.products.map((p, i) => {
           const listed = journey.list.includes(p.id);
           const bagged = journey.bag.includes(p.id);
           return (
@@ -122,7 +122,7 @@ function Plan({ demo }) {
                 <Art className="tile" svg={productSvg(p.id)} />
                 <div>
                   <span className="name">{p.name}</span>
-                  <span className="reason">{p.reason}</span>
+                  <span className="reason" data-mark={i === 0 ? 'reason' : undefined}>{p.reason}</span>
                   <span className="pick-foot">
                     <b>{money(p.price)}</b>
                     {p.store === 'food'
@@ -203,7 +203,7 @@ function Style({ demo }) {
         )}
         {who && !who.wall && (
           <>
-            <p className="who">{who.firstName ? `Signed in as ${who.firstName}, through the shell` : 'Signed in'}</p>
+            <p className="who" data-mark="signed-in">{who.firstName ? `Signed in as ${who.firstName}, through the shell` : 'Signed in'}</p>
             <Art className="photo" svg={productSvg(productId)} />
             <section className="product-page">
               <h1>{product.name}</h1>
@@ -236,7 +236,7 @@ function Perks({ demo }) {
       </From>
       <From layer="perks" label="Perks · loyalty service" className="section">
         <h2>Ready to activate</h2>
-        {data.offers.map((o) => <Ticket key={o.id} offer={o} demo={demo} />)}
+        {data.offers.map((o, i) => <Ticket key={o.id} offer={o} demo={demo} mark={i === 0 ? 'activate' : undefined} />)}
         <p className="hint">Activate before you shop. Money back lands here when you finish.</p>
       </From>
     </>
@@ -281,7 +281,7 @@ function Scan({ demo }) {
         <span className="beam" />
         <p aria-live="polite">{busy ? 'Scanning…' : last ? `${last.name}, ${money(last.price)}` : 'Tap an item below to scan it'}</p>
       </From>
-      <div className="aisle" aria-label="Items on the shelf">
+      <div className="aisle" data-mark="aisle" aria-label="Items on the shelf">
         {shelf.map((id) => (
           <button key={id} onClick={() => tap(id)} disabled={!!busy} aria-label={`Scan ${products[id].name}`}>
             <Art svg={productSvg(id)} />

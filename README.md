@@ -1,6 +1,6 @@
 # One app demo
 
-A small web app that tells one story in four acts: four separate shopping apps today, how to bring them together, the one app itself, and how to make it better. A clickable phone sits next to a live view of the design and technology behind it.
+A small web app that tells one story in four acts: four separate shopping apps today, how to bring them together, the one app itself, and how to make it better. On a laptop it opens as a presentation, one point at a time, with hand-drawn marks on what matters. **Explore** opens the full page: a clickable phone next to a live view of the design and technology behind it.
 
 Everything is made up: the shops, customers, prices and offers. Nothing is stored and nobody is charged.
 
@@ -18,7 +18,7 @@ Open http://localhost:3000. Changes show as soon as you save:
 - Changes to styles and screens appear straight away, and the demo keeps its place.
 - Changes to wording in `src/steps.js` reload the page, but it stays on the same step.
 
-Each step has its own address, such as http://localhost:3000/#arch, which is handy for jumping straight to a step.
+Each beat and step has its own address, such as http://localhost:3000/#present/12 or http://localhost:3000/#arch, which is handy for jumping straight to one.
 
 Other commands:
 
@@ -31,7 +31,25 @@ Other commands:
 2. In Vercel, choose **Add New**, then **Project**, and import the repository.
 3. Choose **Deploy**. `vercel.json` already holds the build settings: Vite builds the site into `dist/`, and Vercel runs the files in `api/` as functions.
 
-## Show it in ten minutes
+## Present it
+
+Open the site on the laptop and press **F** for full screen. There are 26 beats in four acts. Each one shows a single point, then circles, underlines and notes draw onto what matters, so wait a moment before moving on.
+
+| Key | Does |
+|---|---|
+| Right arrow, Page Down or Space | Next beat. A clicker usually sends Page Down |
+| Left arrow or Page Up | Back |
+| Home, End | First or last beat |
+| F | Full screen |
+| E | Explore, on the matching step |
+
+In act 3 the phone is live: tap it while you talk. Use **Light**, **Dark** or **Auto** at the top to match the room. Dark suits a dim room or a projector.
+
+To take questions, press **Explore** on the last beat. **Back to the presentation** returns to where you were.
+
+To change what a beat says or where its marks go, edit `src/beats.js`.
+
+## Explore it in ten minutes
 
 Use **Next** or the left and right arrow keys to move through the 13 steps.
 
@@ -48,7 +66,7 @@ Use **Next** or the left and right arrow keys to move through the 13 steps.
 | | Scan | Scan the sun cream and milk, then finish | The list and the perk follow the customer into the store. |
 | 4 Make it better | Recommendations, Data, Maintainability, Roadmap | Let each step animate | Picks across all shops, one stream of events, teams that ship behind their own flags, and five phases to get there, with a plan for each risk. |
 
-Use **Light**, **Dark** or **Auto** at the top of the controls to match the room. Dark suits a dim room or a projector.
+The theme buttons are at the top of the controls too.
 
 Two strong extras in act 3:
 
@@ -77,8 +95,8 @@ If the network drops, the app runs the same mock API inside the browser, so the 
 | `shared/` | Mock data, the mock API and the illustrations |
 | `src/` | The phone, the panel and the story around them |
 | `index.html` | The page that loads the app |
-| `public/` | Fonts (Fira Sans, under the Open Font License) |
+| `public/` | Fonts (Fira Sans, and Caveat for the marker notes, both under the Open Font License) |
 | `scripts/` | Tests |
 | `vite.config.js` | Build settings, and the mock API for local running |
 
-To change any wording in the story, edit `src/steps.js`.
+To change any wording in Explore, edit `src/steps.js`. For the presentation, edit `src/beats.js`.

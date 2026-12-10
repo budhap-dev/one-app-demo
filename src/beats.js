@@ -1,0 +1,213 @@
+// The presentation, one focused point ("beat") at a time. All of its wording is here.
+//
+// layout: title, act, phone, visual or finale.
+// visual: which picture the beat shows (see VISUALS in present.jsx).
+// phone:  the screen the live phone shows, for phone beats.
+// step:   the matching step in Explore, opened by the Explore button.
+// marks:  marker circles, underlines and arrows, drawn in order once the beat has settled.
+//         target is an element's data-mark. note is handwritten next to it, on side, nudged by dx and dy.
+// wait:   how long to let the beat animate before marking it, in milliseconds.
+// {name} is replaced by the current customer's first name.
+
+export const PRESENT_ACTS = [
+  { id: 'intro', label: 'Start' },
+  { id: 'today', label: 'Today' },
+  { id: 'merge', label: 'Bring them together' },
+  { id: 'app', label: 'One app' },
+  { id: 'better', label: 'Make it better' },
+];
+
+export const BEATS = [
+  {
+    id: 'title', act: 'intro', layout: 'title', visual: 'merge-icons', step: 'today', wait: 2300,
+    kicker: 'A demo with made-up shops, customers and prices',
+    title: ['Four apps,', 'one app'],
+    text: 'How Food, Style, Perks and Scan become one app that customers love, and that our teams can keep building.',
+    marks: [{ target: 'title-one', shape: 'underline' }, { target: 'one-tile', shape: 'circle', note: 'where we’re\ngoing', side: 'left' }],
+  },
+
+  // Act 1: today
+  {
+    id: 'act-today', act: 'today', layout: 'act', number: '01', step: 'today',
+    title: 'Today', text: 'Four apps that share only a login. Let’s look through a customer’s eyes first.',
+  },
+  {
+    id: 'four-apps', act: 'today', layout: 'phone', phone: 'today', step: 'today', wait: 900,
+    kicker: 'Today',
+    title: '{name} has four of our apps on her phone',
+    points: ['Food, for groceries and lists', 'Style, for clothes and home', 'Perks, for her balance and offers', 'Scan, for shopping in store'],
+    marks: [{ target: 'sb-foot', shape: 'circle', note: '4 apps to find\nand keep updated', side: 'right' }],
+  },
+  {
+    id: 'sign-in', act: 'today', layout: 'visual', visual: 'signins', step: 'today', wait: 1100,
+    kicker: 'Today',
+    title: 'One login, typed in four times',
+    text: 'Each app asks for the same email and password, then keeps its own session.',
+    marks: [
+      { target: 'si-0', shape: 'circle' },
+      { target: 'si-1', shape: 'circle' },
+      { target: 'si-2', shape: 'circle' },
+      { target: 'si-3', shape: 'circle', note: 'same login, 4 times!', side: 'bottom', dx: -90 },
+    ],
+  },
+  {
+    id: 'pains', act: 'today', layout: 'visual', visual: 'pains', step: 'today', wait: 1000,
+    kicker: 'Today',
+    title: 'Each app only knows about itself',
+    text: 'So the customer does the joining up, and often gives up.',
+    marks: [{ target: 'pain-list', shape: 'circle', note: 'the list never reaches the store', side: 'bottom' }],
+  },
+  {
+    id: 'stacks', act: 'today', layout: 'visual', visual: 'today-map', step: 'today', wait: 900,
+    kicker: 'Behind the scenes',
+    title: 'Four separate stacks',
+    text: 'Different technology, different APIs, different data. A shared login is all they have in common.',
+    marks: [
+      { target: 'login', shape: 'circle', note: 'the only shared part', side: 'bottom' },
+      { target: 'app-food', shape: 'none', note: 'Flutter around a web app', side: 'top', dx: -40 },
+    ],
+  },
+  {
+    id: 'business', act: 'today', layout: 'visual', visual: 'business', step: 'today', wait: 1000,
+    kicker: 'For the business',
+    title: 'Everything happens four times',
+    text: 'Four of everything to build, run and pay for, and still no single view of the customer.',
+    marks: [{ target: 'x4', shape: 'underline', note: '4× the cost', side: 'right' }],
+  },
+
+  // Act 2: bring them together
+  {
+    id: 'act-merge', act: 'merge', layout: 'act', number: '02', step: 'design',
+    title: 'Bring them together', text: 'One app, built from the four we already have.',
+  },
+  {
+    id: 'design', act: 'merge', layout: 'phone', phone: 'design', step: 'design', wait: 3300,
+    kicker: 'Design',
+    title: 'Design around moments, not teams',
+    points: ['Home and the plan: picks from every shop', 'Style, Perks and Scan keep their own tabs', 'Food runs through Home, the plan and the list'],
+    marks: [{ target: 'design-plan', shape: 'circle', note: 'one plan,\nevery shop', side: 'right' }],
+  },
+  {
+    id: 'options', act: 'merge', layout: 'visual', visual: 'options', step: 'tech', wait: 900,
+    kicker: 'Technology',
+    title: 'Don’t rebuild. Reuse.',
+    text: 'Three ways to get to one app. The middle one keeps what already works.',
+    marks: [{ target: 'option-pick', shape: 'circle', note: 'reuse most of the code', side: 'bottom' }],
+  },
+  {
+    id: 'builds', act: 'merge', layout: 'visual', visual: 'builds', step: 'tech', wait: 3400,
+    kicker: 'Technology',
+    title: 'Four store files can’t be merged. The code can.',
+    text: 'Each app takes its own route into one build, with one app ID in the stores.',
+    marks: [
+      { target: 'builds-shell', shape: 'none', note: 'one React Native\nshell for all four', side: 'right' },
+      { target: 'builds-flutter', shape: 'circle', note: 'replaced, not carried along', side: 'bottom', dx: 120 },
+    ],
+  },
+  {
+    id: 'login', act: 'merge', layout: 'visual', visual: 'login', step: 'tech', wait: 1200,
+    kicker: 'Technology',
+    title: 'Sign in once. Every part knows it’s you.',
+    text: 'The shell keeps one secure token, and hands each part the access it needs.',
+    marks: [{ target: 'login-module', shape: 'circle', note: 'no second login, ever', side: 'bottom' }],
+  },
+  {
+    id: 'arch', act: 'merge', layout: 'visual', visual: 'arch', step: 'arch', wait: 1400,
+    kicker: 'Architecture',
+    title: 'One front door for every screen',
+    text: 'The app talks to one app API. The services behind it stay where they are.',
+    marks: [{ target: 'api', shape: 'circle', note: 'one request per screen', side: 'right' }],
+  },
+
+  // Act 3: the one app, live
+  {
+    id: 'act-app', act: 'app', layout: 'act', number: '03', step: 'home',
+    title: 'One app', text: 'Live from here on. Everything on the phone can be tapped.',
+  },
+  {
+    id: 'home', act: 'app', layout: 'phone', phone: 'home', step: 'home', wait: 900,
+    kicker: 'Home',
+    title: 'A home screen chosen for {name}',
+    points: ['Her plan, picked from all four shops', 'Her Perks balance, always in view', 'One request builds the whole screen'],
+    marks: [
+      { target: 'hero', shape: 'circle', note: 'picked\nfor her', side: 'right', dy: 30 },
+      { target: 'balance', shape: 'circle', note: 'from Perks', side: 'right' },
+    ],
+  },
+  {
+    id: 'plan', act: 'app', layout: 'phone', phone: 'plan', step: 'plan', wait: 900,
+    kicker: 'Plan',
+    title: 'Food and Style, in one plan',
+    points: ['Every pick says why it was chosen', 'Food items go on one shared list', 'Style items open the Style shop'],
+    marks: [{ target: 'reason', shape: 'underline', note: 'why it was picked', side: 'right' }],
+  },
+  {
+    id: 'style', act: 'app', layout: 'phone', phone: 'style', step: 'style', wait: 1300,
+    kicker: 'Style',
+    title: 'The Style shop, already signed in',
+    points: ['The same Style web app as today, in a web view', 'The shell hands over the session', 'Her saved size is already chosen'],
+    marks: [{ target: 'signed-in', shape: 'circle', note: 'no second login', side: 'right' }],
+  },
+  {
+    id: 'perks', act: 'app', layout: 'phone', phone: 'perks', step: 'perks', wait: 900,
+    kicker: 'Perks',
+    title: 'Activate a perk once. It works everywhere.',
+    points: ['It shows on the matching Style product', 'It counts at the till on the next scan', 'Money back lands as soon as she finishes'],
+    marks: [{ target: 'activate', shape: 'circle', note: 'tap Activate', side: 'right' }],
+  },
+  {
+    id: 'scan', act: 'app', layout: 'phone', phone: 'scan', step: 'scan', wait: 900,
+    kicker: 'Scan',
+    title: 'The list comes into the store',
+    points: ['Scan ticks off the list made at home', 'Perks apply as she scans', 'The server sets every price, never the phone'],
+    marks: [{ target: 'aisle', shape: 'circle', note: 'tap to scan', side: 'right' }],
+  },
+
+  // Act 4: make it better
+  {
+    id: 'act-better', act: 'better', layout: 'act', number: '04', step: 'recs',
+    title: 'Make it better', text: 'One app is where the real value starts.',
+  },
+  {
+    id: 'recs', act: 'better', layout: 'visual', visual: 'ladder', step: 'recs', wait: 1200,
+    kicker: 'Recommendations',
+    title: 'Picks that see the whole customer',
+    text: 'One customer ID across every shop, used with consent. Start simple, and add more as it proves itself.',
+    marks: [{ target: 'rung-here', shape: 'circle', note: 'from one shop to all shops', side: 'bottom' }],
+  },
+  {
+    id: 'data', act: 'better', layout: 'visual', visual: 'data', step: 'data', wait: 1700,
+    kicker: 'Data',
+    title: 'One stream of events, one view of the customer',
+    text: 'Every part of the app sends the same kind of event, so journeys across shops can be seen for the first time.',
+    marks: [{ target: 'platform', shape: 'circle', note: 'all data in one place', side: 'top' }],
+  },
+  {
+    id: 'teams', act: 'better', layout: 'visual', visual: 'teams', step: 'upkeep', wait: 1200,
+    kicker: 'Maintainability',
+    title: 'Four teams, one app, no traffic jams',
+    text: 'A platform team owns the shell. Each service team keeps its own part and ships it on its own.',
+    marks: [{ target: 'team-flags', shape: 'underline', note: 'ships on its own schedule', side: 'bottom' }],
+  },
+  {
+    id: 'roadmap', act: 'better', layout: 'visual', visual: 'roadmap', step: 'roadmap', wait: 1800,
+    kicker: 'Roadmap',
+    title: 'Get there one step at a time',
+    text: 'Each phase ships something customers can use. The old apps keep working until the last one.',
+    marks: [{ target: 'phase-1', shape: 'underline', note: 'start here', side: 'bottom' }],
+  },
+  {
+    id: 'risks', act: 'better', layout: 'visual', visual: 'risks', step: 'roadmap', wait: 1000,
+    kicker: 'Roadmap',
+    title: 'The risks are known, and each has a plan',
+    text: 'None of them is new. Each has been solved before, with tools we can use from day one.',
+    marks: [{ target: 'risk-0', shape: 'circle', note: 'the one to watch', side: 'bottom' }],
+  },
+  {
+    id: 'finale', act: 'better', layout: 'finale', step: 'roadmap', wait: 1600,
+    title: 'Four apps become one',
+    chips: ['One download', 'One login', 'One list', 'One balance', 'One view of the customer'],
+    text: 'Questions? Open Explore to try every part of it.',
+    marks: [{ target: 'chip-last', shape: 'circle', note: 'the real prize', side: 'right' }],
+  },
+];

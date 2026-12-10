@@ -622,3 +622,4 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
+.present-again { align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 18px; font-weight: 700; font-size: 14px; background: var(--primary); color: var(--primary-on); }
