@@ -35,7 +35,7 @@ export const BEATS = [
     id: 'four-apps', act: 'today', layout: 'phone', phone: 'today', step: 'today', wait: 900,
     kicker: 'Today',
     title: '{name} has four of our apps on her phone',
-    points: ['Food, for groceries and lists', 'Style, for clothes and home', 'Perks, for her balance and offers', 'Scan, for shopping in store'],
+    points: ['Food, for grocery orders online', 'Style, for clothes and home', 'Perks, for her balance and offers', 'Scan, for shopping in store'],
     marks: [{ target: 'sb-foot', shape: 'circle', note: '4 apps to find\nand keep updated', side: 'right' }],
   },
   {
@@ -55,7 +55,7 @@ export const BEATS = [
     kicker: 'Today',
     title: 'Each app only knows about itself',
     text: 'So the customer does the joining up, and often gives up.',
-    marks: [{ target: 'pain-list', shape: 'circle', note: 'the list never reaches the store', side: 'bottom' }],
+    marks: [{ target: 'pain-list', shape: 'circle', note: 'her usual shop never reaches the store', side: 'bottom' }],
   },
   {
     id: 'stacks', act: 'today', layout: 'visual', visual: 'today-map', step: 'today', wait: 900,
@@ -63,8 +63,9 @@ export const BEATS = [
     title: 'Four separate stacks',
     text: 'Different technology, different APIs, different data. A shared login is all they have in common.',
     marks: [
+      { target: 'pair-web', shape: 'brace', note: 'web apps inside a wrapper' },
+      { target: 'pair-native', shape: 'brace', note: 'React Native, all the way' },
       { target: 'login', shape: 'circle', note: 'the only shared part', side: 'bottom' },
-      { target: 'app-food', shape: 'none', note: 'Flutter around a web app', side: 'top', dx: -40 },
     ],
   },
   {
@@ -83,9 +84,12 @@ export const BEATS = [
   {
     id: 'design', act: 'merge', layout: 'phone', phone: 'design', step: 'design', wait: 3300,
     kicker: 'Design',
-    title: 'Design around moments, not teams',
+    title: 'Design around *moments*, not teams',
     points: ['Home and the plan: picks from every shop', 'Style, Perks and Scan keep their own tabs', 'Food runs through Home, the plan and the list'],
-    marks: [{ target: 'design-plan', shape: 'circle', note: 'one plan,\nevery shop', side: 'right' }],
+    marks: [
+      { target: 'design-plan', shape: 'circle', note: 'one plan,\nevery shop', side: 'right' },
+      { target: 'design-tabs', shape: 'circle', note: 'a tab for each app.\nFood lives in Home', side: 'right', dy: -10 },
+    ],
   },
   {
     id: 'options', act: 'merge', layout: 'visual', visual: 'options', step: 'tech', wait: 900,
@@ -187,7 +191,19 @@ export const BEATS = [
     kicker: 'Maintainability',
     title: 'Four teams, one app, no traffic jams',
     text: 'A platform team owns the shell. Each service team keeps its own part and ships it on its own.',
-    marks: [{ target: 'team-flags', shape: 'underline', note: 'ships on its own schedule', side: 'bottom' }],
+    marks: [
+      { target: 'team-row', shape: 'underline', note: 'each team ships on its own schedule', side: 'bottom' },
+    ],
+  },
+  {
+    id: 'roles', act: 'better', layout: 'visual', visual: 'roles', step: 'upkeep', wait: 1200,
+    kicker: 'Ways of working',
+    title: 'Business, dev and QA keep their own pace',
+    text: 'Each shop keeps its own people. They meet only where the app is shared, on a steady rhythm.',
+    marks: [
+      { target: 'rhythm-0', shape: 'underline', note: 'no app store wait', side: 'bottom', dy: -24 },
+      { target: 'rhythm-1', shape: 'underline', note: 'one release train for all', side: 'bottom', dy: -24 },
+    ],
   },
   {
     id: 'roadmap', act: 'better', layout: 'visual', visual: 'roadmap', step: 'roadmap', wait: 1800,

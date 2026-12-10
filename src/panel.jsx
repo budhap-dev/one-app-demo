@@ -19,7 +19,7 @@ export function Controls({ demo, theme, onPresent }) {
       <div className="brand-row">
         <span className="mark" aria-hidden="true" />
         <div className="toggle theme" role="group" aria-label="Theme">
-          {THEMES.map((t) => <button key={t.id} aria-pressed={theme.choice === t.id} onClick={() => theme.setChoice(t.id)}>{t.label}</button>)}
+          {THEMES.map((t) => <button key={t.id} aria-pressed={theme.choice === t.id} onClick={(e) => theme.setChoice(t.id, e)}>{t.label}</button>)}
         </div>
       </div>
       <h1>Four apps, one app</h1>

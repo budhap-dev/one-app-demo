@@ -51,6 +51,14 @@ function underline(r, rnd) {
   return { d: smooth(pts) };
 }
 
+/** A curly bracket over the box, with its point in the middle, for a note about a group. */
+function brace(r, rnd) {
+  const y = r.y - 12; const cx = r.x + r.w / 2; const j = () => (rnd() - 0.5) * 3;
+  const left = [[r.x + 4, y + 2], [r.x + 18, y - 9 + j()], [cx - 26, y - 11 + j()], [cx - 6, y - 15], [cx, y - 24]];
+  const right = [[cx + 6, y - 15], [cx + 26, y - 11 + j()], [r.x + r.w - 18, y - 9 + j()], [r.x + r.w - 4, y + 2]];
+  return { d: `${smooth(left)}${smooth([[cx, y - 24], ...right]).replace(/^M[^C]*/, '')}`, peak: y - 24 };
+}
+
 function arrow(from, to, rnd) {
   const mx = (from[0] + to[0]) / 2; const my = (from[1] + to[1]) / 2;
   const dx = to[0] - from[0]; const dy = to[1] - from[1];
@@ -65,12 +73,19 @@ function arrow(from, to, rnd) {
 function layout(mark, r, size, ns) {
   const LINE = ns * 1.05;
   const rnd = seeded(mark.target + (mark.note || ''));
-  const shape = mark.shape === 'circle' ? loop(r, rnd) : mark.shape === 'underline' ? underline(r, rnd) : null;
+  const shape = mark.shape === 'circle' ? loop(r, rnd)
+    : mark.shape === 'underline' ? underline(r, rnd)
+      : mark.shape === 'brace' ? brace(r, rnd) : null;
   if (!mark.note) return { shape };
 
   const lines = mark.note.split('\n');
   const textW = Math.max(...lines.map((l) => l.length)) * ns * 0.42;
   const textH = lines.length * LINE;
+  // A brace carries its note on its point, with no arrow.
+  if (mark.shape === 'brace') {
+    const x = Math.min(Math.max(r.x + r.w / 2 - textW / 2, 12), size.w - textW - 12);
+    return { shape, note: { x, y: shape.peak - 10 - textH, lines, ns } };
+  }
   const cx = r.x + r.w / 2; const cy = r.y + r.h / 2;
   const padX = mark.shape === 'circle' ? shape.rx - r.w / 2 + 4 : 10;
   const padY = mark.shape === 'circle' ? shape.ry - r.h / 2 + 4 : mark.shape === 'underline' ? 16 : 10;

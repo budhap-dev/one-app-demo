@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { products, offers } from '../shared/data.js';
 import { productSvg, planSvg } from '../shared/art.js';
 import { money, perkAmount } from './use-demo.js';
-import { TodayPhone, MergePhone } from './story-phone.jsx';
+import { TodayPhone, MergePhone, TABS } from './story-phone.jsx';
 
 const Art = ({ svg, className }) => <div className={className} dangerouslySetInnerHTML={{ __html: svg }} />;
 
@@ -11,12 +11,6 @@ const From = ({ layer, label, className = '', children }) => (
   <div className={`from ${className}`} data-layer={layer} data-label={label}>{children}</div>
 );
 
-const TABS = [
-  { id: 'home', label: 'Home', icon: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z' },
-  { id: 'style', label: 'Style', icon: 'M12 7a2.5 2.5 0 1 1 2.5-2.5M12 7v3l9 6.5V19H3v-2.5L12 10' },
-  { id: 'perks', label: 'Perks', icon: 'M3 8h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM12 8v11' },
-  { id: 'scan', label: 'Scan', icon: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6M12 9v6M16 9v6' },
-];
 
 const SCREENS = { home: Home, plan: Plan, style: Style, perks: Perks, scan: Scan };
 
