@@ -428,6 +428,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .options .chosen > b { color: var(--lemon); } .options .chosen .good { color: #9ec0ff; } .options .chosen .bad { color: #ffab94; }
 .ribbon { position: absolute; top: -12px; right: 14px; background: var(--lemon); color: var(--aubergine); font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 10px; animation: pop .5s .6s both; }
 .modules-table tbody th { width: 90px; white-space: nowrap; }
+.modules-table td[data-label=Becomes] { white-space: nowrap; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); margin-right: 7px; }
 .aside { font-size: 14px; color: var(--aubergine-mid); margin-top: 10px; } .aside.note { font-size: 13px; margin-top: -10px; }
 .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; counter-reset: flow; }

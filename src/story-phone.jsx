@@ -186,7 +186,7 @@ function DesignPhone({ name }) {
   );
 }
 
-const STACK_BADGE = { food: 'Reused', style: 'Reused', perks: 'Rebuilt', scan: 'Wrapped' };
+const STACK_BADGE = { food: 'Web view', style: 'Web view', perks: 'Package', scan: 'Package' };
 
 function StackPhone({ withApi }) {
   return (

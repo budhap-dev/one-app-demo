@@ -95,7 +95,7 @@ function Home({ demo }) {
           ))}
         </div>
       </From>
-      <From layer="perks" label="Perks · rebuilt" className="section">
+      <From layer="perks" label="Perks · reused" className="section">
         <h2>Your perks</h2>
         <Ticket offer={data.offers[0]} demo={demo} />
       </From>
@@ -229,7 +229,7 @@ function Perks({ demo }) {
   const { data, journey } = demo;
   return (
     <>
-      <From layer="perks" label="Perks · rebuilt screens" className="perks-top">
+      <From layer="perks" label="Perks · reused screens" className="perks-top">
         <h1>Perks</h1>
         <p className="big-balance">{money(journey.balance ?? 0)}</p>
         <p>to spend on your next shop</p>
@@ -276,7 +276,7 @@ function Scan({ demo }) {
 
   return (
     <>
-      <From layer="scan" label="Scan · existing scanner, wrapped" className={`finder ${busy ? 'busy' : ''}`}>
+      <From layer="scan" label="Scan · existing scanner, reused" className={`finder ${busy ? 'busy' : ''}`}>
         {busy ? <Art className="finder-art" svg={productSvg(busy)} /> : last ? <Art className="finder-art" svg={productSvg(last.id)} /> : null}
         <span className="beam" />
         <p aria-live="polite">{busy ? 'Scanning…' : last ? `${last.name}, ${money(last.price)}` : 'Tap an item below to scan it'}</p>

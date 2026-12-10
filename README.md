@@ -39,12 +39,12 @@ Use **Next** or the left and right arrow keys to move through the 13 steps.
 |---|---|---|---|
 | 1 Today | Four apps | Open Food and add to the list. Open Perks and activate an offer. Then open Style and Scan. | Four apps, one login, and nothing else shared. Watch the problems light up. |
 | 2 Bring them together | Design | Let the four icons merge | Organise around what customers do, not around the four teams. |
-| | Technology | Point at the recommended option | Keep the four apps as modules in one shell. Don’t rebuild everything. |
+| | Technology | Point at the recommended option | Three apps are React Native and two are web apps in a wrapper, so all four become modules in one React Native shell. Don’t rebuild everything. |
 | | Architecture | Press **Today**, then **One app** | One front door, services unchanged, events instead of wiring. |
 | 3 One app | Home | Switch from Maya to Owen, then back | One request decides the whole home screen. |
 | | Plan | Add the sun cream to the list | Food and Style products in one plan, each with a reason. |
-| | Style | Choose a size and add to bag, then turn off **Shared sign-in** | The Style app is reused as a module, signed in through the shell. |
-| | Perks | Activate the sun cream perk | Loyalty screens are quick to rebuild. |
+| | Style | Choose a size and add to bag, then turn off **Shared sign-in** | The Style web app is reused in a web view, signed in through the shell. |
+| | Perks | Activate the sun cream perk | The Perks app’s own screens move in as they are. |
 | | Scan | Scan the sun cream and milk, then finish | The list and the perk follow the customer into the store. |
 | 4 Make it better | Recommendations, Data, Maintainability, Roadmap | Let each step animate | Picks across all shops, one stream of events, teams that ship behind their own flags, and five phases to get there, with a plan for each risk. |
 
@@ -57,12 +57,12 @@ Two strong extras in act 3:
 
 | Part | In this demo | In a real app |
 |---|---|---|
-| App screens | React in a browser | React Native |
+| App screens | React in a browser | A React Native shell. Perks and Scan move in as packages, and the Food and Style web apps open in web views |
 | App API | Vercel functions in `api/` | One API in front of the existing services |
 | Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
-| Style module | A React component inside the phone | The Style app’s screens as a module in the shell |
+| Style module | A React component inside the phone | The Style web app in a web view in the shell |
 | Shared sign-in | A random token that nothing checks | The shell’s login, swapped by the app API for a token only one service accepts |
-| Scanning | Tapping a product | The Scan app’s scanner, wrapped as a native module |
+| Scanning | Tapping a product | The Scan app’s own scanner, moved into the shell |
 | Data | `shared/data.js` | The live services |
 
 If the network drops, the app runs the same mock API inside the browser, so the demo keeps going.

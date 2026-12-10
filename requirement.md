@@ -20,6 +20,15 @@ The owner is taking part in a hackathon about joining several shopping services 
 
 **Starting point, set by the owner:** today there are four separate mobile apps: Food, Style, Perks and Scan. Each is hosted and released separately. Only the login is shared: one login works in all four. Food and Style also have websites, but those are out of scope. Only the mobile apps are being merged.
 
+**How the real apps are built, confirmed by the owner on 10 December 2026:** all four are built in house, the company has their source code, and they call several vendors' APIs.
+
+| App | Built with | In the one app |
+|---|---|---|
+| Food | A Flutter app whose main screen is a web view showing the Food web app, written in React | A web view in the shell, showing the same web app. The Flutter wrapper is replaced, not embedded. |
+| Style | A React Native app whose main screen is a web view showing the Style web app, written in React | A web view in the shell, showing the same web app |
+| Perks | React Native | A package in the shell, with its own screens |
+| Scan | React Native | A package in the shell, with its own screens and scanner |
+
 The demo tells this as a story in four acts, with two things side by side:
 
 - **How it behaves:** a phone that people can click through.
@@ -62,7 +71,7 @@ Everything in this section is built, unless section 9 says otherwise.
 | Act | Steps | Phone | Panel |
 |---|---|---|---|
 | 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, two lists that never meet. What the business runs into. |
-| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. Three ways to build it, with “One shell, four modules” recommended. What happens to each app. How one login works. An architecture diagram that animates from today to one app. |
+| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. Three ways to build it, with “One shell, four modules” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
 | 3 One app | Home, Plan, Style, Perks, Scan | The one app, as described below | As described below |
 | 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four module teams. Five phases, and five risks with a plan for each. |
 
@@ -108,12 +117,12 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 
 | Layer | In this demo | In a real app |
 |---|---|---|
-| App screens | React 19 in the browser | A React Native shell with four modules |
+| App screens | React 19 in the browser | A React Native shell. Perks and Scan move in as packages, and the Food and Style web apps open in web views |
 | App API | Vercel functions in `api/` | One API in front of the existing services |
 | Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
-| Style module | A React component inside the phone | The Style app's screens as a module in the shell |
+| Style module | A React component inside the phone | The Style web app in a web view in the shell |
 | Shared sign-in | A random token that nothing checks | The shell's login, swapped by the app API for a token only one service accepts |
-| Scanning | Tapping a product | The Scan app's scanner, wrapped as a native module |
+| Scanning | Tapping a product | The Scan app's own scanner, moved into the shell |
 
 - **Build:** Vite, into `dist/`, with `@vitejs/plugin-react` for hot reload. There is no app framework. The owner asked for Vite on 10 December 2026.
 - **Packages:** `react` and `react-dom`, plus `vite` and `@vitejs/plugin-react` for development. Ask before adding another.
@@ -200,7 +209,7 @@ These were design choices, so the owner can change them.
 - An offer on a Style product shows on its page but never adds to the balance, because Style has no checkout.
 - After finishing a shop, Scan stays on the "All done" screen until you choose Start again.
 - In X-ray view, the top label partly covers the Perks balance on Home.
-- The tech stack of the four real apps is unknown. Technology says how option B works for React Native and for native apps.
+- Not known yet: which React Native version Style, Perks and Scan each use, and what Food's Flutter wrapper does besides showing the web page. Both decide how much work the merge is.
 - In act 4 the phone shows Home only.
 - The measures in Data are example targets, not real figures.
 
@@ -212,6 +221,7 @@ The story relies on these. The owner confirmed them on 10 December 2026.
 - Perks is fully separate: no other app shows its offers.
 - Scan has its own built-in shopping list, separate from the one in Food.
 - Each app suggests only its own products today.
+- The apps are built as section 2 says, and the company has all their source code.
 
 ### Deliberately left out
 
@@ -222,6 +232,7 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 1. Done: the owner ran it locally and asked for one change.
 2. Done: the panel now shows each service today and in one app, and what a real version needs.
 2a. Done, not yet reviewed: the demo was rebuilt as a four-act story. It starts from four separate mobile apps that share only a login, and Style is now a module instead of a website.
+2b. Done, not yet reviewed: Technology now uses the real apps' stacks. Perks and Scan are no longer shown as rebuilt or wrapped: they move in as packages, and Food and Style open in web views. The Style, Perks, Scan and Roadmap steps, the X-ray labels and the README were changed to match.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
 4. Done: the demo was pushed and pull request 1 was raised. Next, the owner reviews and merges it.
 5. Once the owner agrees, deploy to Vercel.

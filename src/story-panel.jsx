@@ -144,17 +144,23 @@ function Tech({ demo }) {
       <div className="card-list">
         <h3>What happens to each app</h3>
         <table className="merge modules-table">
-          <thead><tr><th scope="col">App</th><th scope="col">Becomes</th><th scope="col">Reused</th><th scope="col">Rebuilt</th></tr></thead>
+          <thead><tr><th scope="col">App</th><th scope="col">Today</th><th scope="col">Becomes</th><th scope="col">Reused</th><th scope="col">Rebuilt</th></tr></thead>
           <tbody>
             {TECH.modules.map((m) => (
               <tr key={m.app}>
                 <th scope="row"><span className="dot" data-app={m.app} />{appById[m.app].name}</th>
-                <td data-label="Becomes"><b>{m.becomes}</b></td><td data-label="Reused">{m.reused}</td><td data-label="Rebuilt">{m.rebuilt}</td>
+                <td data-label="Today">{m.today}</td><td data-label="Becomes"><b>{m.becomes}</b></td><td data-label="Reused">{m.reused}</td><td data-label="Rebuilt">{m.rebuilt}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="aside">{TECH.stack}</p>
+      </div>
+      <div className="card-list">
+        <h3>What makes it work</h3>
+        <ul className="cards">
+          {TECH.work.map((w, i) => <li key={w.title} style={{ '--i': i }}><b>{w.title}</b><span>{w.text}</span></li>)}
+        </ul>
       </div>
       <div className="card-list">
         <h3>One login, one shell</h3>

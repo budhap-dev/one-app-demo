@@ -57,16 +57,24 @@ export const TECH = {
     { id: 'c', title: 'Mini-apps loaded later', text: 'The shell downloads each team’s module on its own.', good: 'Teams release on their own', bad: 'The most complex. App store rules limit it.' },
   ],
   modules: [
-    { app: 'food', becomes: 'Module', reused: 'Search, list, basket and checkout', rebuilt: 'Its own login and navigation' },
-    { app: 'style', becomes: 'Module', reused: 'Product pages, sizes, basket and checkout', rebuilt: 'Its own login and navigation' },
-    { app: 'perks', becomes: 'Rebuilt screens', reused: 'The loyalty service behind it', rebuilt: 'The screens, which are mostly lists and buttons' },
-    { app: 'scan', becomes: 'Native module', reused: 'The scanner, its list screen and the link to the tills', rebuilt: 'Its own list store, replaced by the one shared list' },
+    { app: 'food', today: 'Flutter, showing the Food web app', becomes: 'Web view', reused: 'The Food web app: search, list, basket and checkout', rebuilt: 'The Flutter wrapper, as a React Native screen, and its own login' },
+    { app: 'style', today: 'React Native, showing the Style web app', becomes: 'Web view', reused: 'The Style web app: product pages, sizes, basket and checkout', rebuilt: 'Its own login and navigation' },
+    { app: 'perks', today: 'React Native', becomes: 'Package', reused: 'Its screens, and the loyalty service behind them', rebuilt: 'Its own login and navigation' },
+    { app: 'scan', today: 'React Native', becomes: 'Package', reused: 'Its screens, the scanner and the link to the tills', rebuilt: 'Its own list, replaced by the one shared list' },
   ],
-  stack: 'If today’s apps use React Native, each becomes a package in one repository. If they are native, the shell hosts their screens as native modules. Either way the customer sees one app.',
+  stack: 'Three of the four apps are React Native already, so the shell is React Native too. Food’s Flutter wrapper only shows a web page, so it is replaced rather than carried along: a second runtime would make the app bigger for no gain.',
+  work: [
+    { title: 'One session in every web view', text: 'The shell passes the customer’s session into the Food and Style web views, and each web app skips its own login.' },
+    { title: 'One set of messages', text: 'Both web apps talk to the shell the same way: get the session, add to the list, open a screen, record an event. An adapter covers Food’s old Flutter messages until the web app is updated.' },
+    { title: 'One list', text: 'The shopping list moves to one service behind the app API. The Food web app and Scan both use it.' },
+    { title: 'One React Native version', text: 'Style, Perks and Scan move to the same React Native version and the same libraries first.' },
+    { title: 'Back goes back', text: 'The shell’s tabs, the Android back button and each web app’s own history work together, so back never throws a customer out.' },
+    { title: 'Keep the busiest app', text: 'The app with the most customers becomes the one app, keeping its installs and ratings. Even Food can: the stores check the app ID and signing key, not how the app is built.' },
+  ],
   login: [
     { who: 'Customer', text: 'Signs in once, with the login they already have' },
     { who: 'Shell', text: 'Keeps one token in the phone’s secure storage' },
-    { who: 'Module', text: 'Asks the shell for a token for its own service. It never shows a login.' },
+    { who: 'Module', text: 'Asks the shell for a token for its own service. Food and Style get theirs passed into their web view. No module shows a login.' },
     { who: 'App API', text: 'Swaps the shell’s token for one that only that service accepts' },
   ],
 };
@@ -122,9 +130,9 @@ export const UPKEEP = {
 };
 
 export const ROADMAP = [
-  { title: 'Shell and login', text: 'The shell, the design system and one login, with Perks rebuilt inside it.' },
-  { title: 'Scan and the list', text: 'The scanner as a native module, and one list from home to store.' },
-  { title: 'Food and Style move in', text: 'Both apps become modules, using the shell’s login and events.' },
+  { title: 'Shell and login', text: 'The React Native shell, the design system and one login, with Perks moved inside it.' },
+  { title: 'Scan and the list', text: 'Scan moves in with its scanner, and one list from home to store.' },
+  { title: 'Food and Style move in', text: 'Both web apps open in web views, using the shell’s session and messages. Food’s Flutter wrapper is retired.' },
   { title: 'Picks for everyone', text: 'The shared profile, consent and recommendations on Home.' },
   { title: 'Retire the old apps', text: 'The four apps point to the new one, then close.' },
 ];
@@ -152,7 +160,7 @@ export const STEPS = [
   {
     id: 'tech', act: 'merge', label: 'Technology',
     title: 'One shell, four modules',
-    text: 'Don’t throw away four working apps. Turn each one into a module inside one shell app. The shell does once what all four need: login, navigation, design system, networking and analytics.',
+    text: 'Don’t throw away four working apps. Three are already React Native, and Food and Style are web apps inside a wrapper. So each becomes a module inside one React Native shell, which does once what all four need: login, navigation, design system, networking and analytics.',
   },
   {
     id: 'arch', act: 'merge', label: 'Architecture',
@@ -203,7 +211,7 @@ export const STEPS = [
     title: 'The Style app, reused as a module',
     text: 'This is the Style app’s own product page, running inside the one app. It gets its sign-in from the shell, and tells the shell when something goes in the bag. Turn off “Shared sign-in” to see what happens if the apps are just bundled together.',
     demo: 'A React component that gets a token from the mock API',
-    real: 'The Style app’s screens as a module in the React Native shell, using the shell’s login and events',
+    real: 'The Style web app in a web view in the React Native shell, given the shell’s session and talking to it through one set of messages',
     uses: ['bus', 'modules', 'api', 'identity'],
     merge: [
       { name: 'Style', now: 'Its own app. Uses the shared login, but keeps its own session.', together: 'Its screens run inside the one app, already signed in.' },
@@ -211,21 +219,21 @@ export const STEPS = [
       { name: 'Perks', now: 'Offers are kept apart from the Style app.', together: 'An activated offer shows on the matching product page.' },
     ],
     needs: [
-      'The Style app split into a module, without its own login and navigation',
+      'The Style web app shown in the shell’s web view, without its own login and navigation',
       'The shell’s design system used, so its pages look like the rest of the app',
-      'An agreed list of events between each module and the shell',
+      'One agreed set of messages between the web apps and the shell',
       'Tokens that only the Style service accepts, given out by the app API',
     ],
   },
   {
     id: 'perks', act: 'app', label: 'Perks',
-    title: 'Loyalty, rebuilt as app screens',
-    text: 'These screens are mostly lists and buttons over a service that already exists, so they are quick to rebuild in the shell. An activated perk works in store straight away.',
+    title: 'Loyalty, moved into the one app',
+    text: 'The Perks app is already React Native, so its screens move into the shell as they are, over the same loyalty service. An activated perk works in store straight away.',
     demo: 'A Vercel function that accepts the activation',
-    real: 'React Native screens over the existing loyalty service',
+    real: 'The Perks app’s own React Native screens, as a package in the shell, over the existing loyalty service',
     uses: ['api', 'identity', 'perks'],
     merge: [
-      { name: 'Perks', now: 'Its own app, opened only to check the balance.', together: 'Rebuilt as screens in the one app, over the same loyalty service.' },
+      { name: 'Perks', now: 'Its own app, opened only to check the balance.', together: 'Its screens move into the one app, over the same loyalty service.' },
       { name: 'Scan', now: 'Offers and shopping in store are handled apart.', together: 'An offer activated here counts on the next scan.' },
       { name: 'Style', now: 'Offers and the Style app are handled apart.', together: 'The same offer shows on the matching product page.' },
     ],
@@ -240,7 +248,7 @@ export const STEPS = [
     title: 'Scanning on the phone, pricing on the server',
     text: 'The list made at home comes into the store. The phone reads the barcode and the API sends back the price and any perk. The server works out the total again at the end, so the app can never set a price.',
     demo: 'Tapping an item stands in for the camera',
-    real: 'The Scan app’s scanner, wrapped as a native module in the shell',
+    real: 'The Scan app’s own React Native screens and scanner, as a package in the shell',
     uses: ['api', 'food', 'till', 'perks'],
     merge: [
       { name: 'Scan', now: 'A separate app with its own list, not linked to Food’s list or to Perks.', together: 'Part of the one app. It ticks off the list as you scan.' },
@@ -248,7 +256,7 @@ export const STEPS = [
       { name: 'Perks', now: 'Money back is shown in its own app.', together: 'Money back is added as soon as you finish.' },
     ],
     needs: [
-      'The existing scanner wrapped as a native module',
+      'The existing scanner moved in, with its licence moved to the one app’s ID',
       'Prices and offers from the server, never from the phone',
       'A link to the tills, so a scanned trolley can be paid for',
       'Scanning that copes with weak signal in store',
