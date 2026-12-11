@@ -530,6 +530,51 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .builds.is-one .becomes { transition-delay: calc(.9s + var(--i) * 110ms); }
 .builds.is-one .one-frame { transition-delay: .2s; }
 
+/* Technology: repos, the one binary, and the shell SDK */
+.code { margin: 0; padding: 10px 12px; border-radius: 10px; background: #1d0f26; color: #efe6f5; font: 12px/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }
+.repos { display: grid; gap: 12px; }
+.repo-teams { display: grid; gap: 8px; }
+.repo-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--soft); border-left: 6px solid var(--brand); font-size: 13px; animation: rise .45s both; animation-delay: calc(.3s + var(--i) * 110ms); }
+.repo-name { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.repo-name svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--brand); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.repo-row code, .repo-shell-head code, .ct-sdk code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.repo-ships { display: grid; gap: 1px; } .repo-ships small { color: var(--muted); font-size: 12px; } .repo-ships code { font-weight: 700; }
+.repo-row em { font-style: normal; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
+.repo-row.url em { border: 1.5px dashed var(--muted); color: var(--muted); }
+.repo-row.package em { background: var(--ink); color: var(--lemon); }
+.repo-shell { display: grid; gap: 8px; align-content: start; padding: 12px 14px; border-radius: 16px; background: var(--ink); color: #fff; animation: rise .5s both; animation-delay: .75s; }
+.repo-shell-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .repo-shell-head code { color: var(--lemon); font-weight: 800; font-size: 16px; } .repo-shell-head span { font-size: 12px; opacity: .8; }
+.repo-shell .code { background: rgba(0, 0, 0, .28); }
+.repo-steps { display: flex; flex-wrap: wrap; gap: 5px; counter-reset: rs; }
+.repo-steps li { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 10px; background: rgba(255, 255, 255, .14); animation: pop .4s both; animation-delay: calc(1s + var(--i) * 110ms); }
+.repo-steps li:not(:last-child)::after { content: ' →'; opacity: .6; }
+.repo-out { display: flex; gap: 6px; } .repo-out b { flex: 1; text-align: center; padding: 6px 8px; border-radius: 10px; background: var(--lemon); color: #2b1238; font-size: 13px; animation: pop .45s both; animation-delay: 1.6s; }
+.binary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.binary h4 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+.binary ol, .binary ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px; }
+.binary li { display: grid; gap: 2px; align-content: start; padding: 9px 12px; border-radius: 10px; font-size: 13px; animation: rise .45s both; animation-delay: calc(.3s + var(--i) * 120ms); }
+.binary li b { font-size: 15px; }
+.bin-inside { grid-column: 1 / -1; padding: 12px; border-radius: 16px; background: var(--ink); color: #fff; } .bin-inside h4 { color: var(--lemon); }
+.bin-inside li { background: rgba(255, 255, 255, .1); border-top: 4px solid var(--lemon); }
+.bin-outside, .bin-gone { padding: 12px; border-radius: 16px; border: 2px dashed var(--line); }
+.bin-outside li { background: var(--soft); }
+.bin-gone li b { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 2px; } .bin-gone li { color: var(--muted); }
+/* In Explore the SDK sits above its two callers; the presentation puts it between them. */
+.contract { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; align-items: start; }
+.contract .ct-sdk { grid-column: 1 / -1; order: -1; }
+.contract .ct-sdk ul { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.contract h4 { font-size: 15px; font-weight: 800; } .contract p { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+.ct-side { padding: 12px; border-radius: 16px; background: var(--soft); border-top: 5px solid var(--brand, var(--primary)); animation: rise .45s both; }
+.ct-native { --brand: var(--perks); animation-delay: .3s; } .ct-web { --brand: var(--style); animation-delay: .5s; }
+.ct-sdk { position: relative; padding: 12px; border-radius: 16px; background: var(--lemon); color: #2b1238; box-shadow: 0 0 0 3px #2b1238; animation: pop .5s .9s both; }
+.ct-sdk p { color: #2b1238; opacity: .8; }
+.ct-sdk ul { display: grid; gap: 6px; } .ct-sdk li { display: grid; gap: 1px; padding: 6px 9px; border-radius: 9px; background: rgba(255, 255, 255, .55); font-size: 12px; animation: rise .35s both; animation-delay: calc(1.1s + var(--i) * 90ms); }
+.ct-sdk li code { font-size: 13px; font-weight: 800; }
+/* Arrows from each side into the SDK, in the presentation */
+.b-visual .ct-sdk::before, .b-visual .ct-sdk::after { content: '→'; position: absolute; top: 42%; font-size: 22px; font-weight: 800; color: var(--text); }
+.b-visual .ct-sdk::before { left: -24px; } .b-visual .ct-sdk::after { content: '←'; right: -24px; }
+.mobile .binary { grid-template-columns: 1fr; }
+
 /* The theme switch, at the foot of the controls */
 /* The logo mark and the theme switch, at the top of the controls */
 .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: -6px; }

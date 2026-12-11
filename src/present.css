@@ -128,6 +128,23 @@
 .f-chips li:last-child { background: var(--lemon); color: #2b1238; }
 .p-cta { min-height: 56px; padding: 0 28px; border-radius: 14px; background: var(--primary); color: var(--primary-on); font-size: 19px; font-weight: 800; }
 
+/* Technology: repos, the one binary, and the shell SDK, at presentation size. They scale with the screen's height, to fit a 1280 by 720 projector. */
+.b-visual .code { font-size: clamp(12px, 1.75vh, 15px); line-height: 1.5; padding: clamp(8px, 1.3vh, 12px) 14px; }
+.b-visual .repos { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; }
+.b-visual .repo-teams { gap: clamp(8px, 1.3vh, 12px); align-content: start; }
+.b-visual .repo-row { padding: clamp(8px, 1.5vh, 14px) 16px; font-size: 16px; } .b-visual .repo-name { font-size: 18px; } .b-visual .repo-name svg { width: 28px; height: 28px; }
+.b-visual .repo-ships small { font-size: 14px; } .b-visual .repo-ships code { font-size: 16px; } .b-visual .repo-row em { font-size: 12px; }
+.b-visual .repo-shell { padding: clamp(10px, 1.7vh, 16px) 18px; gap: clamp(6px, 1.1vh, 10px); } .b-visual .repo-shell-head code { font-size: 20px; } .b-visual .repo-shell-head span { font-size: 14px; }
+.b-visual .repo-steps li { font-size: clamp(12px, 1.6vh, 14px); } .b-visual .repo-out b { font-size: 16px; padding: clamp(5px, .9vh, 8px); }
+.b-visual .binary { gap: clamp(10px, 1.6vh, 16px) 22px; } .b-visual .binary h4 { font-size: clamp(15px, 2vh, 18px); margin-bottom: clamp(6px, 1vh, 10px); }
+.b-visual .binary ol, .b-visual .binary ul { gap: 10px; } .b-visual .bin-inside ol { grid-template-columns: repeat(4, 1fr); }
+.b-visual .binary li { font-size: clamp(13px, 1.75vh, 15px); padding: clamp(7px, 1.2vh, 11px) 14px; } .b-visual .binary li b { font-size: clamp(15px, 2.1vh, 18px); }
+.b-visual .bin-inside, .b-visual .bin-outside, .b-visual .bin-gone { padding: clamp(10px, 1.5vh, 14px) 16px; }
+.b-visual .contract { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr); gap: 30px; } .b-visual .contract .ct-sdk { grid-column: auto; order: 0; } .b-visual .ct-sdk ul { grid-template-columns: 1fr; } .b-visual .contract h4 { font-size: clamp(16px, 2.2vh, 19px); } .b-visual .contract p { font-size: clamp(13px, 1.8vh, 15px); margin-bottom: clamp(5px, 1vh, 8px); }
+.b-visual .ct-side, .b-visual .ct-sdk { padding: clamp(10px, 1.5vh, 14px) 14px; }
+.b-visual .ct-sdk ul { gap: clamp(4px, .6vh, 6px); } .b-visual .ct-sdk li { font-size: clamp(12px, 1.6vh, 14px); padding: clamp(3px, .6vh, 6px) 10px; } .b-visual .ct-sdk li code { font-size: clamp(13px, 1.8vh, 15px); }
+@media (max-width: 859px) { .b-visual .repos, .b-visual .binary, .b-visual .contract, .b-visual .bin-inside ol { grid-template-columns: 1fr; } .b-visual .contract .ct-sdk { order: -1; } .b-visual .ct-sdk::before, .b-visual .ct-sdk::after { display: none; } }
+
 /* ---------- Footer ---------- */
 .p-foot { display: flex; align-items: center; gap: 18px; padding: 10px 36px 18px; }
 .p-arrow { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 20px; font-weight: 800; background: var(--soft); transition: background .2s, opacity .2s; }
