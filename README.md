@@ -33,7 +33,7 @@ Other commands:
 
 ## Present it
 
-Open the site on the laptop and press **F** for full screen. There are 27 beats in four acts. Each one shows a single point, then circles, underlines and notes draw onto what matters, so wait a moment before moving on.
+Open the site on the laptop and press **F** for full screen. There are 30 beats in four acts. Each one shows a single point, then circles, underlines and notes draw onto what matters, so wait a moment before moving on.
 
 | Key | Does |
 |---|---|

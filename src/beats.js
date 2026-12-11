@@ -99,7 +99,7 @@ export const BEATS = [
     marks: [{ target: 'option-pick', shape: 'circle', note: 'reuse most of the code', side: 'bottom' }],
   },
   {
-    id: 'builds', act: 'merge', layout: 'visual', visual: 'builds', step: 'tech', wait: 3400,
+    id: 'builds', act: 'merge', layout: 'visual', visual: 'builds', step: 'tech', wait: 6800, // BUILDS_HOLD, then ~1.8s to merge
     kicker: 'Technology',
     title: 'Four store files can’t be merged. The code can.',
     text: 'Each app takes its own route into one build, with one app ID in the stores.',
@@ -107,6 +107,30 @@ export const BEATS = [
       { target: 'builds-shell', shape: 'none', note: 'one React Native\nshell for all four', side: 'right' },
       { target: 'builds-flutter', shape: 'circle', note: 'replaced, not carried along', side: 'bottom', dx: 120 },
     ],
+  },
+  {
+    id: 'repos', act: 'merge', layout: 'visual', visual: 'repos', step: 'tech', wait: 1600,
+    kicker: 'Technology',
+    title: 'Every team keeps its *repo*',
+    text: 'Perks and Scan publish versioned packages. Food and Style keep deploying their web apps. A new shell repo pins them and builds the app.',
+    marks: [
+      { target: 'repo-out', shape: 'circle', note: 'one build, one signing key', side: 'bottom' },
+      { target: 'repo-scan', shape: 'none', note: 'pinned versions, not copied code', side: 'bottom' },
+    ],
+  },
+  {
+    id: 'binary', act: 'merge', layout: 'visual', visual: 'binary', step: 'tech', wait: 1500,
+    kicker: 'Technology',
+    title: 'Inside the one APK and IPA',
+    text: 'Native code and the shell’s JavaScript go into the build. The web apps stay on the web, so they still ship without a store release.',
+    marks: [{ target: 'bin-outside', shape: 'underline', note: 'ships any day, no store release', side: 'bottom' }],
+  },
+  {
+    id: 'contract', act: 'merge', layout: 'visual', visual: 'contract', step: 'tech', wait: 1500,
+    kicker: 'Technology',
+    title: 'One SDK, two ways in',
+    text: 'The shell offers a small set of calls. Perks and Scan make them directly. Food and Style make the same calls from their web view.',
+    marks: [{ target: 'ct-sdk', shape: 'underline', note: 'the only thing every team shares', side: 'bottom' }],
   },
   {
     id: 'login', act: 'merge', layout: 'visual', visual: 'login', step: 'tech', wait: 1200,

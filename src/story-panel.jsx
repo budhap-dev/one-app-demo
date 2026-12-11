@@ -132,11 +132,14 @@ function Design() {
 }
 
 /** Four store files become one: the pieces move from their own apps into the shell. */
+// How long the four store files stay up before they merge, long enough to read them.
+export const BUILDS_HOLD = 5000;
+
 export function Builds({ bare = false }) {
   const [view, setView] = useState(calm() ? 'one' : 'today');
   useEffect(() => {
     if (calm()) return undefined;
-    const timer = setTimeout(() => setView('one'), 1600);
+    const timer = setTimeout(() => setView('one'), BUILDS_HOLD);
     return () => clearTimeout(timer);
   }, []);
   const one = view === 'one';
@@ -195,6 +198,71 @@ export function Builds({ bare = false }) {
   );
 }
 
+const Code = ({ lines }) => <pre className="code"><code>{lines.join('\n')}</code></pre>;
+
+/** Every team keeps its repo. The shell repo pulls their output into one build. */
+export function Repos() {
+  const { teams, how, shell } = TECH.repos;
+  return (
+    <div className="repos">
+      <ol className="repo-teams">
+        {teams.map((t, i) => (
+          <li key={t.app} className={`repo-row ${t.how}`} data-app={t.app} style={{ '--i': i }} data-mark={`repo-${t.app}`}>
+            <span className="repo-name"><AppIcon app={appById[t.app]} /><code>{t.repo}</code></span>
+            <span className="repo-ships"><small>{t.ships}</small><code>{t.out}</code></span>
+            <em>{how[t.how]}</em>
+          </li>
+        ))}
+      </ol>
+      <div className="repo-shell" style={{ '--i': 4 }}>
+        <p className="repo-shell-head"><code>{shell.repo}</code><span>{shell.owner}</span></p>
+        <Code lines={shell.code} />
+        <ol className="repo-steps">{shell.steps.map((s, i) => <li key={s} style={{ '--i': i }}>{s}</li>)}</ol>
+        <p className="repo-out" data-mark="repo-out">{shell.out.map((o) => <b key={o}>{o}</b>)}</p>
+      </div>
+    </div>
+  );
+}
+
+/** What goes into the one APK and IPA, what is loaded at run time, and what is left out. */
+export function Binary() {
+  const { inside, outside, gone } = TECH.binary;
+  const list = (items, offset) => items.map((b, i) => <li key={b.title} style={{ '--i': i + offset }}><b>{b.title}</b><span>{b.text}</span></li>);
+  return (
+    <div className="binary">
+      <div className="bin-inside" data-mark="bin-inside">
+        <h4>In the one APK and IPA</h4>
+        <ol>{list(inside, 0)}</ol>
+      </div>
+      <div className="bin-outside" data-mark="bin-outside"><h4>Loaded at run time</h4><ul>{list(outside, 4)}</ul></div>
+      <div className="bin-gone"><h4>Left out</h4><ul>{list(gone, 6)}</ul></div>
+    </div>
+  );
+}
+
+/** One SDK for the shell, called directly by packages and through messages by web views. */
+export function Contract() {
+  const { calls, native, web } = TECH.contract;
+  const side = (s, k) => (
+    <div className={`ct-side ct-${k}`} data-mark={`ct-${k}`}>
+      <h4>{s.title}</h4>
+      <p>{s.text}</p>
+      <Code lines={s.code} />
+    </div>
+  );
+  return (
+    <div className="contract">
+      {side(native, 'native')}
+      <div className="ct-sdk" data-mark="ct-sdk">
+        <h4><code>@shop/shell-sdk</code></h4>
+        <p>What the shell offers every part</p>
+        <ul>{calls.map((c, i) => <li key={c.call} style={{ '--i': i }}><code>{c.call}</code><span>{c.text}</span></li>)}</ul>
+      </div>
+      {side(web, 'web')}
+    </div>
+  );
+}
+
 function Tech({ demo }) {
   return (
     <>
@@ -224,6 +292,20 @@ function Tech({ demo }) {
           </tbody>
         </table>
         <p className="aside">{TECH.stack}</p>
+      </div>
+      <div className="card-list">
+        <h3>Every team keeps its repo</h3>
+        <Repos />
+        <p className="aside">{TECH.repos.note}</p>
+      </div>
+      <div className="card-list">
+        <h3>Inside the one APK and IPA</h3>
+        <Binary />
+      </div>
+      <div className="card-list">
+        <h3>How the shell talks to each part</h3>
+        <Contract />
+        <p className="aside">{TECH.contract.note}</p>
       </div>
       <div className="card-list">
         <h3>What makes it work</h3>

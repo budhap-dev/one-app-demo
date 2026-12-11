@@ -53,7 +53,7 @@ export const DESIGN = {
 export const TECH = {
   options: [
     { id: 'a', title: 'Rebuild everything', text: 'Write one new app, then retire the four.', good: 'Cleanest code, one way of working', bad: 'Slowest and riskiest. Throws away working code.' },
-    { id: 'b', title: 'One shell, four modules', text: 'Each app becomes a module inside one shell app, in one repository.', good: 'Reuses most of the code. Each team keeps its module.', bad: 'Shared parts must be agreed and kept in step.', pick: true },
+    { id: 'b', title: 'One shell, four modules', text: 'Each app becomes a module inside one shell app. Every team keeps its own repo.', good: 'Reuses most of the code. Each team keeps its module.', bad: 'Shared parts must be agreed and kept in step.', pick: true },
     { id: 'c', title: 'Mini-apps loaded later', text: 'The shell downloads each team’s module on its own.', good: 'Teams release on their own', bad: 'The most complex. App store rules limit it.' },
   ],
   modules: [
@@ -95,6 +95,95 @@ export const TECH = {
     { who: 'Module', text: 'Asks the shell for a token for its own service. Food and Style get theirs passed into their web view. No module shows a login.' },
     { who: 'App API', text: 'Swaps the shell’s token for one that only that service accepts' },
   ],
+  /** Every team keeps its repo: what each one ships, and how the shell repo builds the one app. */
+  repos: {
+    teams: [
+      { app: 'food', repo: 'food-web', ships: 'Web app, deployed as today', out: 'food.shop.example', how: 'url' },
+      { app: 'style', repo: 'style-web', ships: 'Web app, deployed as today', out: 'style.shop.example', how: 'url' },
+      { app: 'perks', repo: 'perks-app', ships: 'Package, on the private npm registry', out: '@shop/perks 2.4.0', how: 'package' },
+      { app: 'scan', repo: 'scan-app', ships: 'Package, on the private npm registry', out: '@shop/scan 1.9.0', how: 'package' },
+    ],
+    how: { url: 'Loaded at run time', package: 'Built in' },
+    shell: {
+      repo: 'shell-app',
+      owner: 'Platform team',
+      code: [
+        '"dependencies": {',
+        '  "@shop/shell-sdk": "1.6.0",',
+        '  "@shop/perks": "2.4.0",',
+        '  "@shop/scan": "1.9.0"',
+        '}',
+        '// web parts: remote config',
+        'food:  https://food.shop.example',
+        'style: https://style.shop.example',
+      ],
+      steps: ['Install the pinned packages', 'Bundle the JavaScript (Hermes)', 'Gradle → one .aab', 'Xcode → one .ipa', 'Sign with the kept app’s keys'],
+      out: ['Google Play', 'App Store'],
+    },
+    note: 'A new package version opens a pull request in shell-app (Renovate), so the platform team sees exactly what changes in each release. Packages that are linked locally (yalc or npm link) can be tried in the shell before they are published.',
+  },
+  /** What goes into the one binary, and what doesn't. */
+  binary: {
+    inside: [
+      { title: 'One JavaScript bundle', text: 'The shell, @shop/perks and @shop/scan, compiled together with Hermes' },
+      { title: 'Native modules', text: 'Scan’s camera and barcode reader, web view, secure storage, push. Packages declare them as peer dependencies; autolinking adds them' },
+      { title: 'One React Native', text: 'Every package builds against the shell’s version, so each native library is in the app once' },
+      { title: 'One native project', text: 'One AndroidManifest and Info.plist: merged permissions and all four apps’ deep links. One app ID, one signing key' },
+    ],
+    outside: [
+      { title: 'Food and Style web apps', text: 'From their own URLs, in a web view. They ship whenever their teams like' },
+      { title: 'Content and prices', text: 'Every screen’s data comes from the app API' },
+    ],
+    gone: [
+      { title: 'The Flutter engine', text: 'Food’s wrapper only showed a web page' },
+      { title: 'Three app IDs', text: 'Their last update points customers to the one app' },
+    ],
+  },
+  /** How the shell and its parts talk: one SDK, called directly or through the web view. */
+  contract: {
+    calls: [
+      { call: 'token(service)', text: 'A token for one service' },
+      { call: 'open(route, params)', text: 'Go to any screen, in any part' },
+      { call: 'list.add(item)', text: 'Add to the one shared list' },
+      { call: 'perks.active()', text: 'The perks she has turned on' },
+      { call: 'track(event, props)', text: 'One event stream' },
+    ],
+    native: {
+      title: 'Perks and Scan: packages',
+      text: 'Called directly, in the same JavaScript runtime',
+      code: [
+        '// perks-app/src/index.ts',
+        'export default definePart({',
+        '  id: \'perks\',',
+        '  tab: { title: \'Perks\', icon },',
+        '  screens: { PerksHome, PerkDetail },',
+        '});',
+        '',
+        '// inside a Perks screen',
+        'const shell = useShell();',
+        'await shell.token(\'loyalty\');',
+        'shell.open(\'style/product\', { sku });',
+      ],
+    },
+    web: {
+      title: 'Food and Style: web views',
+      text: 'The same calls, sent as messages across the web view',
+      code: [
+        '// shell-app: the Style tab',
+        '<WebView',
+        '  source={{ uri: STYLE_URL }}',
+        '  injectedJavaScriptBeforeContentLoaded={',
+        '    withSession(token)}',
+        '  onMessage={bridge.handle} />',
+        '',
+        '// style-web: the web build of the SDK',
+        'import { shell } from \'@shop/shell-sdk/web\';',
+        'await shell.list.add({ sku, size });',
+        '// → postMessage → shell → reply',
+      ],
+    },
+    note: 'The SDK is versioned. Each package names the SDK versions it works with as a peer dependency, so a mismatch fails the install, not the app. An adapter turns Food’s old Flutter messages into SDK calls until its web app is updated.',
+  },
 };
 
 export const ARCH = [
