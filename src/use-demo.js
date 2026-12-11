@@ -3,6 +3,7 @@ import { products } from '../shared/data.js';
 import { request } from './api.js';
 import { APP_SCREENS, STEPS, stepFor } from './steps.js';
 
+export const DEFAULT_SWITCHES = { xray: false, sharedSignIn: true, consent: true, recommendations: true };
 const freshJourney = { list: [], bag: [], active: [], trolley: [], done: null, balance: null };
 // Act 1: the four separate apps, each with its own state.
 const freshToday = { open: null, signedIn: [], list: [], active: [], pains: [] };
@@ -18,7 +19,7 @@ const withPain = (t, pain) => (pain && !t.pains.includes(pain) ? { ...t, pains: 
 // syncAddress is off while presenting, when the address holds the presentation's place instead.
 export function useDemo({ syncAddress = true } = {}) {
   const [customerId, setCustomerId] = useState('maya');
-  const [switches, setSwitches] = useState({ xray: false, sharedSignIn: true, consent: true, recommendations: true });
+  const [switches, setSwitches] = useState(DEFAULT_SWITCHES);
   const [screen, setScreen] = useState(() => ({ name: stepInAddress() || 'today' }));
   const [data, setData] = useState(null);
   const [journey, setJourney] = useState(freshJourney);

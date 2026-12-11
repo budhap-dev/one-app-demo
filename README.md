@@ -69,7 +69,7 @@ Use **Next** or the left and right arrow keys to move through the 13 steps.
 
 The theme buttons are at the top of the controls too.
 
-Two strong extras in act 3:
+Two strong extras in act 3. Each switch shows only on the steps where it changes something:
 
 - **X-ray view** colours each part of the phone by the app it comes from.
 - **Recommendation service** pretends that service has failed. Customers see popular products, not an error.

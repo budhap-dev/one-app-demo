@@ -113,10 +113,11 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | Control | It must |
 |---|---|
 | Customer | Switch customer and reset the journey. Maya gets the sun plan, Owen school, and Leila baby. |
-| X-ray view | Colour and label each part of the phone by the app it comes from, and say how it gets there: new in the shell, a website in a web view, or a React Native package. |
-| Shared sign-in | Turn the Style module's use of the shell's login on or off. |
-| Personalisation consent | When off, never call recommendations. Show popular products instead. |
-| Recommendation service | When off, act as if it has failed. Show popular products, and never an error. |
+| Switches | Show each switch only on the steps where flipping it changes what is seen, under "Try changing, on this screen". A switch that was changed stays in view while the one app is shown, so its effect is never hidden. In acts 1 and 2 none show. |
+| X-ray view | Colour and label each part of the phone by the app it comes from, and say how it gets there: new in the shell, a website in a web view, or a React Native package. Shown in act 3 and on Maintainability. |
+| Shared sign-in | Turn the Food and Style websites' use of the shell's login on or off. Shown on Food and Style. |
+| Personalisation consent | When off, never call recommendations. Show popular products instead. Shown on Home, Plan, Recommendations and Data. |
+| Recommendation service | When off, act as if it has failed. Show popular products, and never an error. Shown on Home, Plan and Recommendations. |
 | Start again | Reset the journey and the four apps in act 1, for the current customer. The switches stay as they are. |
 | Theme | Light, Dark or Auto, which follows the computer. It sits at the top of the controls, and the choice is kept between visits. The new theme grows as a circle from the button pressed, except with reduced motion. The phone's screens look the same in both themes. |
 
@@ -272,6 +273,7 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 2e. Done, not yet reviewed, after the owner's review on 10 December 2026: Food is shown as online orders with past orders, not a shopping list. The stacks beat notes all four apps, the design phone shows real tabs, "moments" is highlighted, all four teams are underlined, a new beat and Explore section show how business, development and QA work, and the theme change is animated.
 2f. Done, not yet reviewed, after the owner asked on 11 December 2026 for the packaging to be clear: the Technology diagram now shows, stage by stage, what is kept and removed from each app, how the shell is built, how each part plugs in, and the one app in the stores. On the same day the owner chose to keep Style's React Native app as a package, like Perks and Scan, so only Food's Flutter app is removed. Technology, the Style step and beat, X-ray labels, the roadmap and the hackathon plan were changed to match.
 2g. Done, not yet reviewed, after the owner asked on 11 December 2026 for the live demo to match the new approach: act 3 now shows both ways of plugging in. Food products open Food's website in the shell's web view (a new Food screen, Explore step and beat), signed in by the shell, and adding to the list there sends the shell a message. The Explore map now shows the packages and the web view apart. Everywhere else, "module" was changed to say what each app becomes: the Food website or a package (the options, sign-in, data, teams, roles and risks), and the data step's events now name the app each one came from.
+2h. Done, not yet reviewed, after the owner asked on 11 December 2026: the switches in Explore show only on the steps where they change something, and none show in acts 1 and 2. A changed switch stays in view in the one app.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
 4. Done: pull request 1 was merged into `main` on 10 December 2026.
 5. Done: the owner asked for it, and `main` was deployed to https://one-app-demo.vercel.app on 11 December 2026. On the same day the Vercel project was connected to the GitHub repository, so every merge to `main` now deploys to production, and every pull request gets its own preview link.
