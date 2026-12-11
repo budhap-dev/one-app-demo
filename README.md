@@ -42,6 +42,7 @@ Open the site on the laptop and press **F** for full screen. There are 35 beats 
 | Home, End | First or last beat |
 | F | Full screen |
 | E | Explore, on the matching step |
+| R | Draw this beat's marks again |
 
 In act 3 the phone is live: tap it while you talk. Use **Light**, **Dark** or **Auto** at the top to match the room. Dark suits a dim room or a projector.
 

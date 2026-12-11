@@ -124,6 +124,19 @@ function layout(mark, r, size, ns) {
   return { shape, arrow: arrow(spot.from, spot.to, rnd), note: { x: spot.x, y: spot.y, lines, anchor: 'start', ns } };
 }
 
+/** The animations that draw a mark, and the highlighter swipe on a title word. */
+const DRAWING = new Set(['mk-draw', 'mk-write', 'swipe', 'ink']);
+
+/**
+ * Draws the marks on a beat again, in the same order and places, for when the presenter
+ * points back at them. They draw once by themselves and never loop.
+ */
+export function replayMarks(root) {
+  root?.getAnimations({ subtree: true })
+    .filter((a) => DRAWING.has(a.animationName))
+    .forEach((a) => { a.cancel(); a.play(); });
+}
+
 /** Draws the beat's marks once it has settled, then keeps them on their targets. */
 export function Marks({ marks = [], root, wait = 900 }) {
   const [placed, setPlaced] = useState(null);
