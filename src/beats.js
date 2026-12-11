@@ -254,6 +254,25 @@ export const BEATS = [
     marks: [{ target: 'risk-0', shape: 'circle', note: 'the one to watch', side: 'bottom' }],
   },
   {
+    id: 'hackathon', act: 'better', layout: 'visual', visual: 'hackathon', step: 'roadmap', wait: 1600,
+    kicker: 'Hackathon',
+    title: 'Two days to *prove* it',
+    text: 'A thin slice of the one app, on real phones, built from the code we already have. Enough to find out what is easy and what is hard.',
+    marks: [
+      { target: 'hk-demo-3', shape: 'circle', note: 'the moment that sells it', side: 'top' },
+      { target: 'hk-skip', shape: 'underline', note: 'day 3 and later', side: 'bottom', dy: -20 },
+    ],
+  },
+  {
+    id: 'hackathon-plan', act: 'better', layout: 'visual', visual: 'hackathon-plan', step: 'roadmap', wait: 1600,
+    kicker: 'Hackathon',
+    title: 'Four squads, four half-days',
+    text: 'Each squad works in its own repo, as it would for real. By the end we know the hard parts, and have code that carries into phase 1.',
+    marks: [
+      { target: 'hp-learn', shape: 'underline', note: 'this shapes the roadmap', side: 'bottom', dy: -34 },
+    ],
+  },
+  {
     id: 'finale', act: 'better', layout: 'finale', step: 'roadmap', wait: 1600,
     title: 'Four apps become one',
     chips: ['One download', 'One login', 'One list', 'One balance', 'One view of the customer'],

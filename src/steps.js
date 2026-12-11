@@ -289,6 +289,33 @@ export const RISKS = [
   { risk: 'Customers lose trust', plan: 'Consent asked once, data protection sign-off before any profiling, and picks that explain themselves.' },
 ];
 
+/** A two-day hackathon that proves the approach on real phones. Shown on the Roadmap step. */
+export const HACKATHON = {
+  demo: [
+    { title: 'Install one build', text: 'On an Android phone and an iPhone' },
+    { title: 'Sign in once', text: 'With the login customers already have' },
+    { title: 'Activate a perk', text: 'In the real Perks screens, now a package' },
+    { title: 'Open Style', text: 'Its web app, already signed in, the perk on the product' },
+    { title: 'Add to the list', text: 'One shared list, through the shell SDK' },
+  ],
+  build: ['A React Native shell with tabs and one login', 'Perks screens as @shop/perks, from their own repo', 'The Style web app in a web view, given the session', 'Shell SDK v0: token, open, list.add', 'One Android and one iOS build, from CI'],
+  skip: ['Food and Scan: they follow the same two routes', 'The app API: the shell calls the services directly', 'Store release and moving the app ID', 'Design polish and recommendations'],
+  slots: ['Day 1 morning', 'Day 1 afternoon', 'Day 2 morning', 'Day 2 afternoon'],
+  squads: [
+    { id: 'shell', who: 'Platform', from: 'The shell', app: 'shell', cells: ['React Native app, tabs, sign-in', 'Secure token store, SDK v0', 'Shared list, links between parts', 'Join it up, rehearse the demo'] },
+    { id: 'perks', who: 'Perks', from: 'Perks team', app: 'perks', cells: ['Turn perks-app into a package', 'Load it in the shell, drop its login', 'Activate a perk, send the event', 'Fix what broke, log the effort'] },
+    { id: 'style', who: 'Style', from: 'Style team', app: 'style', cells: ['Web view tab, session before load', 'Web build of the SDK, skip its login', 'Perk on the product, add to list', 'Back button and history'] },
+    { id: 'build', who: 'Build and QA', from: 'QA and DevOps', app: null, cells: ['CI: one .aab and one .ipa', 'Test builds on real phones', 'Run the journey on both platforms', 'Measure size and start-up'] },
+  ],
+  learn: [
+    { title: 'Session handoff', text: 'Does Style skip its login on both?' },
+    { title: 'Packaging', text: 'How long to turn an app into a package?' },
+    { title: 'Cost', text: 'The size and start-up time the shell adds' },
+    { title: 'Clashes', text: 'Native libraries that don’t fit together' },
+  ],
+  note: 'About ten people: two or three from each of Platform, Perks, Style, and QA and DevOps. Everything is built in branches of the real repos, so the useful parts carry straight into phase 1 of the roadmap.',
+};
+
 export const STEPS = [
   {
     id: 'today', act: 'today', label: 'Four apps',
