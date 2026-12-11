@@ -100,13 +100,37 @@ const ALL_BEATS = [
     marks: [{ target: 'option-pick', shape: 'circle', note: 'reuse most of the code', side: 'bottom' }],
   },
   {
-    id: 'builds', act: 'merge', layout: 'visual', visual: 'builds', step: 'tech', wait: 6800, // BUILDS_HOLD, then ~1.8s to merge
-    kicker: 'Technology',
-    title: 'Four store files can’t be merged. The code can.',
-    text: 'Each app takes its own route into one build, with one app ID in the stores.',
+    id: 'strip', act: 'merge', layout: 'visual', visual: 'build-strip', step: 'tech', wait: 3500, // shows today for 2.2s, then strips
+    kicker: 'Technology · 1 of 4',
+    title: 'Keep what customers use. *Remove* the rest.',
+    text: 'Food’s and Style’s apps only frame their websites, so those apps go and the websites stay. Perks and Scan keep their screens and lose their own login.',
+    marks: [{ target: 'sb-wraps-web', shape: 'underline', note: 'both apps go: only their websites stay', side: 'bottom' }],
+  },
+  {
+    id: 'shell', act: 'merge', layout: 'visual', visual: 'build-shell', step: 'tech', wait: 2900,
+    kicker: 'Technology · 2 of 4',
+    title: 'Build one new *shell*',
+    text: 'A new React Native app, owned by a platform team. It holds what every part shares, and has a tab ready for each part.',
+    marks: [{ target: 'sb-chips', shape: 'underline', note: 'built once, shared by all four', side: 'bottom' }],
+  },
+  {
+    id: 'plug', act: 'merge', layout: 'visual', visual: 'build-plug', step: 'tech', wait: 2800,
+    kicker: 'Technology · 3 of 4',
+    title: 'Plug them in, *two ways*',
+    text: 'Perks and Scan are built in as packages. Food and Style load their websites into a web view, so they still ship without a store release.',
     marks: [
-      { target: 'builds-shell', shape: 'none', note: 'one React Native\nshell for all four', side: 'right' },
-      { target: 'builds-flutter', shape: 'circle', note: 'replaced, not carried along', side: 'bottom', dx: 120 },
+      { target: 'sb-web-food', shape: 'circle', note: 'its own URL, at run time', side: 'bottom' },
+      { target: 'sb-keep-perks', shape: 'circle', note: 'an npm package, built in', side: 'bottom' },
+    ],
+  },
+  {
+    id: 'ship', act: 'merge', layout: 'visual', visual: 'build-ship', step: 'tech', wait: 2400,
+    kicker: 'Technology · 4 of 4',
+    title: 'One app in the *stores*',
+    text: 'The shell builds one APK and one IPA under the busiest app’s ID. The other three apps send customers to it in a last update, then close.',
+    marks: [
+      { target: 'sb-ship-2', shape: 'circle', note: 'customers just update', side: 'bottom', dx: -150 },
+      { target: 'sb-ship-3', shape: 'underline', note: 'then close', side: 'bottom' },
     ],
   },
   {

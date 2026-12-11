@@ -33,7 +33,7 @@ Other commands:
 
 ## Present it
 
-Open the site on the laptop and press **F** for full screen. There are 31 beats in four acts. Each one shows a single point, then circles, underlines and notes draw onto what matters, so wait a moment before moving on.
+Open the site on the laptop and press **F** for full screen. There are 34 beats in four acts. Each one shows a single point, then circles, underlines and notes draw onto what matters, so wait a moment before moving on.
 
 | Key | Does |
 |---|---|
@@ -57,7 +57,7 @@ Use **Next** or the left and right arrow keys to move through the 13 steps.
 |---|---|---|---|
 | 1 Today | Four apps | Open Food and add to the basket. Open Perks and activate an offer. Then open Style and Scan. | Four apps, one login, and nothing else shared. Watch the problems light up. |
 | 2 Bring them together | Design | Let the four icons merge | Organise around what customers do, not around the four teams. |
-| | Technology | Let the diagram play, then press **Four store files** and **One app** to replay it. Point at the recommended option | Three apps are React Native, and Food and Style show their websites in a web view, so all four become modules in one React Native shell. Don’t rebuild everything. |
+| | Technology | Let the diagram play its five stages: keep and remove, build the shell, plug them in, ship. Press a stage to go back to it. Point at the recommended option | Keep what customers use and remove the apps around it: Food’s Flutter app and Style’s React Native app go, their websites stay. A new React Native shell holds what all four share. Perks and Scan are built in as packages, and Food and Style load into web views. |
 | | Architecture | Press **Today**, then **One app** | One front door, services unchanged, events instead of wiring. |
 | 3 One app | Home | Switch from Maya to Owen, then back | One request decides the whole home screen. |
 | | Plan | Add the sun cream to the list | Food and Style products in one plan, each with a reason. |

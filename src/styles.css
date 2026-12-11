@@ -489,7 +489,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .toggle button { min-height: 36px; padding: 0 18px; border-radius: 18px; font-weight: 700; font-size: 14px; transition: background .2s, color .2s; }
 .toggle [aria-pressed=true] { background: var(--primary); color: var(--primary-hi); }
 .arch text { text-anchor: middle; } .arch text.start { text-anchor: start; }
-.map.arch, .map.today-map, .map.design-map, .map.builds { max-height: 420px; }
+.map.arch, .map.today-map, .map.design-map { max-height: 420px; }
 [data-theme=dark] .map [data-app=shell] { --brand: #d9c8e6; --brand-on: #2b1238; } .arch .on { fill: var(--brand-on, #fff); font-weight: 800; } .arch .on.light { fill: var(--lemon); } .arch .big { font-size: 26px; }
 .arch .pop { animation: rise .5s both; animation-delay: calc(var(--i) * 120ms); }
 .arch .fill { fill: var(--brand); } .arch .outline { fill: var(--bg); stroke: var(--brand); stroke-width: 2.5; }
@@ -501,34 +501,77 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .arch .stream { fill: var(--soft); stroke: var(--text); stroke-width: 2; stroke-dasharray: 6 4; } .arch .stream + text { font-size: 14px; }
 .arch .platform { fill: var(--aubergine-mid); }
 
-/* Technology: four store files become one */
-.builds text { text-anchor: middle; }
-.builds .file rect { fill: var(--bg); stroke: var(--brand); stroke-width: 2.5; }
-.builds .file .file-name { font-weight: 800; fill: var(--text); }
-.builds .file .file-sub { font-size: 14px; fill: var(--muted); }
-.builds .file .id { fill: var(--soft); stroke: var(--line); stroke-width: 1.5; }
-.builds .file .id + text { font-size: 14px; fill: var(--muted); }
-.builds .file, .builds .one-frame, .builds .becomes { transition: opacity .6s; }
-.builds .one-box { fill: var(--ink); stroke: var(--rule); stroke-width: 1; }
-.builds .one-title { text-anchor: start; font-size: 18px; font-weight: 800; fill: var(--lemon); }
-.builds .shell-bar { fill: var(--lemon); }
-.builds .shell-name { text-anchor: start; font-weight: 800; fill: #2b1238; }
-.builds .shell-text { text-anchor: end; font-size: 15px; fill: #2b1238; }
-.builds .one-foot { text-anchor: end; font-size: 14px; fill: #e6dcef; }
-.builds .one-foot.gone { text-anchor: start; fill: #ffab94; font-weight: 700; }
-.builds .piece { transition: transform .9s cubic-bezier(.6, 0, .2, 1), opacity .5s; transition-delay: calc(var(--i) * 110ms); }
-.builds .main rect { fill: var(--brand); }
-.builds .main text { fill: var(--brand-on); }
-.builds .main .p-name { font-weight: 800; } .builds .main .p-sub { font-size: 14px; font-weight: 500; }
-.builds .runtime rect { fill: var(--soft); stroke: var(--brand); stroke-width: 2; stroke-dasharray: 5 4; }
-.builds .runtime text { font-size: 15px; font-weight: 700; fill: var(--text); }
-.builds .becomes rect { fill: rgba(255, 255, 255, .14); }
-.builds .becomes text { font-size: 14px; font-weight: 800; fill: #fff; }
-.builds.is-today .one-frame, .builds.is-today .becomes { opacity: 0; }
-.builds.is-one .file { opacity: 0; }
-.builds.is-one .runtime { opacity: 0; transition-delay: calc(.35s + var(--i) * 110ms); }
-.builds.is-one .becomes { transition-delay: calc(.9s + var(--i) * 110ms); }
-.builds.is-one .one-frame { transition-delay: .2s; }
+/* Technology: how the one app is made, in five stages. Each stage reached adds a class, r1 to r4. */
+.map.sb { max-height: 460px; }
+.sb .sb-hit { fill: none; }
+.sb text { text-anchor: middle; }
+.sb .card, .sb .wrap, .sb .tag, .sb .shell, .sb .webview, .sb .band, .sb .link, .sb .k-sub { transition: opacity .6s, transform .8s cubic-bezier(.6, 0, .2, 1); }
+.sb .frame { fill: var(--bg); stroke: var(--brand); stroke-width: 2.5; }
+.sb .card-name { font-size: 16px; font-weight: 800; }
+.sb .id { fill: var(--soft); stroke: var(--line); stroke-width: 1.5; }
+.sb .id-text { font-size: 13px; fill: var(--muted); }
+.sb .wrap .box { fill: var(--soft); stroke: var(--brand); stroke-width: 2; stroke-dasharray: 5 4; transition: stroke .4s, fill .4s; }
+.sb .w-name { font-size: 15px; font-weight: 700; transition: fill .4s; }
+.sb .w-sub { font-size: 12px; fill: var(--muted); }
+.sb .strike { stroke: var(--bad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s; }
+.sb .tag { opacity: 0; }
+.sb .tag text { font-size: 12px; font-weight: 800; }
+.sb .tag.kept rect { fill: var(--lemon); } .sb .tag.kept text { fill: #2b1238; }
+.sb .tag.cut rect { fill: #c8370f; } .sb .tag.cut text { fill: #fff; }
+.sb .keep { transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.sb .keep rect { fill: var(--brand); } .sb .keep text { fill: var(--brand-on); }
+.sb .k-name { font-size: 17px; font-weight: 800; }
+.sb .k-sub { font-size: 13px; } .sb .k-sub.b { opacity: 0; font-weight: 700; }
+.sb .shell { opacity: 0; }
+.sb .shell-frame { fill: var(--ink); stroke: var(--rule); stroke-width: 1; transition: stroke .5s, stroke-width .5s; }
+.sb .shell-name { text-anchor: end; font-size: 14px; fill: #e6dcef; } .sb .shell-name .nm { font-size: 19px; font-weight: 800; fill: var(--lemon); }
+.sb .slot rect { fill: none; stroke: rgba(255, 255, 255, .4); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.sb .slot text { font-size: 14px; font-weight: 700; fill: rgba(255, 255, 255, .65); }
+.sb .chip { transform-box: fill-box; transform-origin: center; }
+.sb .chip rect { fill: rgba(255, 255, 255, .13); } .sb .chip text { font-size: 14px; font-weight: 700; fill: #fff; }
+.sb .chip.sdk rect { fill: var(--lemon); } .sb .chip.sdk text { fill: #2b1238; font-weight: 800; }
+.sb .webview { opacity: 0; }
+.sb .wv { fill: #fff; stroke: var(--brand); stroke-width: 2.5; } .sb .wv-bar { fill: var(--brand); }
+.sb .wv-url { font-size: 11px; font-weight: 700; fill: var(--brand-on); }
+.sb .wv-name { font-size: 16px; font-weight: 800; fill: #2b1238; } .sb .wv-sub { font-size: 12px; fill: #5d4a69; }
+.sb .band, .sb .link { opacity: 0; }
+.sb .band rect { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.sb .band text, .sb .link text { text-anchor: start; font-size: 12px; font-weight: 700; fill: var(--muted); }
+.sb .link line { stroke: var(--text); stroke-width: 2; stroke-dasharray: 6 5; animation: flow .9s linear infinite; }
+.sb .msg { fill: var(--lemon); stroke: #2b1238; stroke-width: 1.5; opacity: 0; }
+.sb .ship-item { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.sb .ship-item rect { fill: var(--lemon); } .sb .ship-item text { font-size: 14px; font-weight: 800; fill: #2b1238; }
+.sb .ship-item.gone rect { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 6 4; } .sb .ship-item.gone text { fill: var(--bad); }
+/* 2. Keep and remove: what customers use is tagged kept, and the app around it is struck out */
+.sb.r1 .tag { opacity: 1; transition-delay: calc(.4s + var(--i) * 120ms); }
+.sb.r1 .wrap { transform: translateY(6px); }
+.sb.r1 .wrap .box { fill: transparent; stroke: var(--bad); }
+.sb.r1 .w-name { fill: var(--muted); }
+.sb.r1 .strike { stroke-dashoffset: 0; transition-delay: calc(.2s + var(--i) * 120ms); }
+/* 3. Build the shell: the old apps fall away, the shell appears, then what it shares */
+.sb.r2 .card, .sb.r2 .wrap, .sb.r2 .tag { opacity: 0; transition-delay: 0s; }
+.sb.r2 .wrap { transform: translateY(44px); }
+.sb.r2 .shell { opacity: 1; transition-delay: .35s; }
+.sb.r2 .chip { animation: pop .45s both; animation-delay: calc(.8s + var(--i) * 120ms); }
+/* 4. Plug them in: packages move into their tabs, websites load into web views */
+.sb.r3 .keep.package { transform: translateY(134px); transition-delay: calc((var(--i) - 2) * 150ms); }
+.sb.r3 .k-sub.a { opacity: 0; } .sb.r3 .k-sub.b { opacity: 1; transition-delay: .7s; }
+.sb.r3 .webview { opacity: 1; transition-delay: .5s; }
+.sb.r3 .band, .sb.r3 .link { opacity: 1; transition-delay: .9s; }
+.sb.r3 .msg { animation: sb-msg 2.4s ease-in-out infinite; animation-delay: calc(1.2s + var(--i) * .8s); }
+@keyframes sb-msg { 0% { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateY(60px); opacity: 0; } }
+/* 5. Ship one app */
+.sb.r4 .shell-frame { stroke: var(--lemon); stroke-width: 3; }
+.sb.r4 .ship-item { opacity: 1; animation: pop .45s both; animation-delay: calc(.2s + var(--i) * 140ms); }
+/* In Explore: the stages, to replay or pick one */
+.sb-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sb-steps { display: flex; flex-wrap: wrap; gap: 4px; }
+.sb-steps button { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px 0 4px; border-radius: 17px; font-size: 13px; font-weight: 700; background: var(--soft); color: var(--muted); transition: background .2s, color .2s; }
+.sb-steps i { font-style: normal; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); font-size: 12px; }
+.sb-steps .sb-past { color: var(--text); }
+.sb-steps [aria-current] { background: var(--primary); color: var(--primary-on); } .sb-steps [aria-current] i { background: var(--primary-hi); color: var(--primary); }
+.sb-replay { min-height: 34px; padding: 0 14px; border-radius: 17px; font-size: 13px; font-weight: 700; border: 1.5px solid var(--line); }
+.sb-caption { min-height: 4.4em; margin-top: 4px; } .sb-caption b { color: var(--text); }
 
 /* Technology: repos, the one binary, and the shell SDK */
 .code { margin: 0; padding: 10px 12px; border-radius: 10px; background: #1d0f26; color: #efe6f5; font: 12px/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }

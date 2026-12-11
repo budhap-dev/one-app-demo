@@ -131,69 +131,138 @@ function Design() {
   );
 }
 
-/** Four store files become one: the pieces move from their own apps into the shell. */
-// How long the four store files stay up before they merge, long enough to read them.
-export const BUILDS_HOLD = 5000;
+/**
+ * How the one app is made, in five stages: today's four apps, what is kept and removed, the new shell,
+ * how each part plugs in, and one app in the stores. Each stage reached adds a class, r1 to r4, and the
+ * CSS animates the change. In the presentation a beat plays one stage, from `from` to `to`. In Explore
+ * it plays all five in turn, and any stage can be chosen.
+ */
+const STAGES = TECH.build.stages;
+const stageAt = (id) => Math.max(0, STAGES.findIndex((s) => s.id === id));
+const SB_COL = (i) => 17 + i * 234; // each app's column
+const SB_W = 224;
 
-export function Builds({ bare = false }) {
-  const [view, setView] = useState(calm() ? 'one' : 'today');
+export function ShellBuild({ from, to, hold = 600 }) {
+  const explore = to === undefined;
+  const end = explore ? STAGES.length - 1 : stageAt(to);
+  const [stage, setStage] = useState(() => (calm() ? end : explore ? 0 : stageAt(from)));
+  const [playing, setPlaying] = useState(!calm());
   useEffect(() => {
-    if (calm()) return undefined;
-    const timer = setTimeout(() => setView('one'), BUILDS_HOLD);
+    if (!playing || stage >= end) return undefined;
+    const wait = !explore ? hold : stage === 0 ? 2400 : 3600;
+    const timer = setTimeout(() => setStage((n) => n + 1), wait);
     return () => clearTimeout(timer);
-  }, []);
-  const one = view === 'one';
-  const { apps, today, note } = TECH.builds;
-  const card = (i) => 20 + i * 212;
-  const slot = (i) => 40 + i * 205.33;
-  const at = (x, y) => ({ transform: `translate(${x}px, ${y}px)` });
+  }, [playing, stage, end, explore, hold]);
+
+  const { apps, shell, ship } = TECH.build;
+  const X = SB_COL; const W = SB_W;
+  const now = STAGES[stage];
+  const reached = STAGES.slice(1, stage + 1).map((_, i) => `r${i + 1}`).join(' ');
 
   return (
     <>
-      {!bare && <div className="toggle" role="group" aria-label="Show the builds">
-        <button aria-pressed={!one} onClick={() => setView('today')}>Four store files</button>
-        <button aria-pressed={one} onClick={() => setView('one')}>One app</button>
-      </div>}
+      {explore && (
+        <div className="sb-controls">
+          <ol className="sb-steps" aria-label="Stages">
+            {STAGES.map((s, i) => (
+              <li key={s.id}>
+                <button aria-current={i === stage ? 'step' : undefined} className={i < stage ? 'sb-past' : ''}
+                  onClick={() => { setPlaying(false); setStage(i); }}><i>{i + 1}</i>{s.label}</button>
+              </li>
+            ))}
+          </ol>
+          <button className="sb-replay" onClick={() => { setStage(0); setPlaying(true); }}>Play again</button>
+        </div>
+      )}
       <div className="map-wrap">
-        <svg className={`map builds ${one ? 'is-one' : 'is-today'}`} viewBox="0 0 860 300" role="img"
-          aria-label={one
-            ? 'One app with one APK and one IPA: the Food and Style websites in web views, Perks and Scan as packages, all on one React Native shell. Food’s Flutter app is replaced.'
-            : 'Today: four apps, each with its own APK, IPA and app ID. Food is a Flutter app and Style a React Native app, each showing its website in a web view. Perks and Scan are React Native.'}>
-          <g className="one-frame">
-            <rect className="one-box" x="20" y="10" width="820" height="280" rx="18" />
-            <text className="one-title" x="40" y="44">{TECH.builds.one.title}</text>
-            <rect className="shell-bar" data-mark="builds-shell" x="40" y="190" width="780" height="48" rx="10" />
-            <text className="shell-name" x="60" y="220">{TECH.builds.one.shell}</text>
-            <text className="shell-text" x="800" y="220">{TECH.builds.one.shellText}</text>
-            <text className="one-foot gone" data-mark="builds-flutter" x="40" y="272">{TECH.builds.one.replaced}</text>
-            <text className="one-foot" x="820" y="272">{TECH.builds.one.id}</text>
-          </g>
+        <svg className={`map sb ${reached}`} viewBox="0 0 960 350" role="img" aria-label={`${now.label}. ${now.text}`}>
+          {/* Today: each app, with its own frame and app ID */}
           {apps.map((a, i) => (
-            <g key={a.app} className="file" data-app={a.app}>
-              <rect x={card(i)} y="10" width="184" height="280" rx="16" />
-              <text className="file-name" x={card(i) + 92} y="40">{appById[a.app].name} app</text>
-              <text className="file-sub" x={card(i) + 92} y="60">{today.file}</text>
-              <g style={at(card(i) + 10, 232)}><rect className="id" width="164" height="40" rx="9" /><text x="82" y="26">{today.id}</text></g>
+            <g key={a.app} className="card" data-app={a.app}>
+              <rect className="frame" x={X(i)} y="4" width={W} height="206" rx="16" />
+              <text className="card-name" x={X(i) + W / 2} y="23">{appById[a.app].name} app</text>
+              <rect className="id" x={X(i) + 6} y="168" width={W - 12} height="34" rx="9" />
+              <text className="id-text" x={X(i) + W / 2} y="190">{TECH.build.today}</text>
             </g>
           ))}
+          {/* The app around what customers use: struck out, then removed */}
           {apps.map((a, i) => (
-            <g key={a.app} data-app={a.app}>
-              <g className={`piece runtime ${a.app === 'food' ? 'replaced' : ''}`} style={{ ...at(one ? slot(i) : card(i) + 10, one ? 190 : 166), '--i': i }}>
-                <rect width="164" height="50" rx="10" /><text x="82" y="31">{a.runtime}</text>
+            <g key={a.app} className="wrap" data-app={a.app} data-mark={`sb-wrap-${a.app}`} style={{ '--i': i }}>
+              <rect className="box" x={X(i) + 6} y="108" width={W - 12} height="50" rx="10" />
+              <text className="w-name" x={X(i) + W / 2} y="129">{a.wrap}</text>
+              <text className="w-sub" x={X(i) + W / 2} y="147">{a.wrapSub}</text>
+              <line className="strike" x1={X(i) + 20} y1="124" x2={X(i) + W - 20} y2="124" pathLength="1" />
+              <g className="tag cut"><rect x={X(i) + W - 100} y="97" width="94" height="21" rx="10.5" /><text x={X(i) + W - 53} y="112">✕ Removed</text></g>
+            </g>
+          ))}
+
+          {/* Where the marker points at both apps that only frame a website */}
+          <rect className="sb-hit" x={X(0) + 6} y="108" width={X(1) + W - 6 - (X(0) + 6)} height="56" data-mark="sb-wraps-web" />
+
+          {/* The new shell: a tab for each part, and what every part shares */}
+          <g className="shell">
+            <rect className="shell-frame" x="6" y="122" width="948" height="176" rx="18" />
+            <text className="shell-name" x="940" y="146" data-mark="sb-shell"><tspan className="nm">{shell.name}</tspan>{`  ${shell.about}`}</text>
+            {apps.map((a, i) => (
+              <g key={a.app} className="slot">
+                <rect x={X(i)} y="158" width={W} height="80" rx="12" />
+                <text x={X(i) + W / 2} y="203">{appById[a.app].name} tab</text>
               </g>
-              <g className="piece main" style={{ ...at(one ? slot(i) : card(i) + 10, one ? 64 : 78), '--i': i }}>
-                <rect width="164" height="76" rx="12" />
-                <text className="p-name" x="82" y="33">{a.main}</text>
-                <text className="p-sub" x="82" y="55">{a.sub}</text>
+            ))}
+            {apps.map((a, i) => a.how === 'web' && (
+              <g key={a.app} className="webview" data-app={a.app} data-mark={`sb-web-${a.app}`}>
+                <rect className="wv" x={X(i)} y="158" width={W} height="80" rx="12" />
+                <rect className="wv-bar" x={X(i)} y="158" width={W} height="20" rx="12" />
+                <rect className="wv-bar" x={X(i)} y="168" width={W} height="10" />
+                <text className="wv-url" x={X(i) + W / 2} y="172">{a.url}</text>
+                <text className="wv-name" x={X(i) + W / 2} y="205">{a.keep}</text>
+                <text className="wv-sub" x={X(i) + W / 2} y="225">{TECH.build.webview}</text>
               </g>
-              <g className="becomes" style={{ ...at(slot(i), 148), '--i': i }}>
-                <rect width="164" height="28" rx="14" /><text x="82" y="19">{a.becomes}</text>
-              </g>
+            ))}
+            <g className="chips" data-mark="sb-chips">
+              {shell.parts.map((p, k) => (
+                <g key={p} className={`chip ${p.includes('sdk') ? 'sdk' : ''}`} style={{ '--i': k }}>
+                  <rect x={17 + k * 187.25} y="250" width="177" height="38" rx="10" />
+                  <text x={17 + k * 187.25 + 88.5} y="274">{p}</text>
+                </g>
+              ))}
+            </g>
+          </g>
+
+          {/* Food and Style stay on the web, and load into their web views */}
+          <g className="band" data-mark="sb-band">
+            <rect x="11" y="5" width="470" height="99" rx="14" />
+            <text x="24" y="22">{TECH.build.web}</text>
+          </g>
+          {apps.map((a, i) => a.how === 'web' && (
+            <g key={a.app} className="link" style={{ '--i': i }}>
+              <line x1={X(i) + 36} y1="98" x2={X(i) + 36} y2="158" />
+              <circle className="msg" cx={X(i) + 36} cy="98" r="4.5" />
+              <text x={X(i) + 46} y="117">{TECH.build.runtime}</text>
+            </g>
+          ))}
+
+          {/* What customers use: kept. Perks and Scan move into their tabs as packages */}
+          {apps.map((a, i) => (
+            <g key={a.app} className={`keep ${a.how}`} data-app={a.app} data-mark={`sb-keep-${a.app}`} style={{ '--i': i }}>
+              <rect x={X(i) + 6} y="30" width={W - 12} height="68" rx="12" />
+              <text className="k-name" x={X(i) + W / 2} y="59">{a.keep}</text>
+              <text className="k-sub a" x={X(i) + W / 2} y="81">{a.keepSub}</text>
+              <text className="k-sub b" x={X(i) + W / 2} y="81">{a.how === 'web' ? a.url : `${a.pkg} · ${TECH.build.builtIn}`}</text>
+              <g className="tag kept"><rect x={X(i) + W - 72} y="20" width="66" height="21" rx="10.5" /><text x={X(i) + W - 39} y="35">✓ Kept</text></g>
+            </g>
+          ))}
+
+          {/* One app in the stores */}
+          {ship.map((s, k) => (
+            <g key={s.text} className={`ship-item ${s.gone ? 'gone' : ''}`} style={{ '--i': k }} data-mark={`sb-ship-${k}`}>
+              <rect x={X(k)} y="308" width={W} height="36" rx="10" />
+              <text x={X(k) + W / 2} y="331">{s.text}</text>
             </g>
           ))}
         </svg>
       </div>
-      {!bare && <p className="aside note">{note}</p>}
+      {explore && <p className="aside sb-caption" aria-live="polite"><b>{stage + 1}. {now.label}.</b> {now.text}</p>}
     </>
   );
 }
@@ -266,7 +335,7 @@ export function Contract() {
 function Tech({ demo }) {
   return (
     <>
-      <Builds />
+      <ShellBuild />
       <ul className="options">
         {TECH.options.map((o, i) => (
           <li key={o.id} className={o.pick ? 'chosen' : ''} style={{ '--i': i }}>
@@ -281,12 +350,12 @@ function Tech({ demo }) {
       <div className="card-list">
         <h3>What happens to each app</h3>
         <table className="merge modules-table">
-          <thead><tr><th scope="col">App</th><th scope="col">Today</th><th scope="col">Becomes</th><th scope="col">Reused</th><th scope="col">Rebuilt</th></tr></thead>
+          <thead><tr><th scope="col">App</th><th scope="col">Today</th><th scope="col">Becomes</th><th scope="col">Reused</th><th scope="col">Removed</th></tr></thead>
           <tbody>
             {TECH.modules.map((m) => (
               <tr key={m.app}>
                 <th scope="row"><span className="dot" data-app={m.app} />{appById[m.app].name}</th>
-                <td data-label="Today">{m.today}</td><td data-label="Becomes"><b>{m.becomes}</b></td><td data-label="Reused">{m.reused}</td><td data-label="Rebuilt">{m.rebuilt}</td>
+                <td data-label="Today">{m.today}</td><td data-label="Becomes"><b>{m.becomes}</b></td><td data-label="Reused">{m.reused}</td><td data-label="Removed">{m.removed}</td>
               </tr>
             ))}
           </tbody>

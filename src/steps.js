@@ -57,30 +57,40 @@ export const TECH = {
     { id: 'c', title: 'Mini-apps loaded later', text: 'The shell downloads each team’s module on its own.', good: 'Teams release on their own', bad: 'The most complex. App store rules limit it.' },
   ],
   modules: [
-    { app: 'food', today: 'Flutter app, showing the Food website', becomes: 'Web view', reused: 'The Food website: search, past orders, basket and checkout', rebuilt: 'Its Flutter app, as a React Native screen, and its own login' },
-    { app: 'style', today: 'React Native app, showing the Style website', becomes: 'Web view', reused: 'The Style website: product pages, sizes, basket and checkout', rebuilt: 'Its own login and navigation' },
-    { app: 'perks', today: 'React Native', becomes: 'Package', reused: 'Its screens, and the loyalty service behind them', rebuilt: 'Its own login and navigation' },
-    { app: 'scan', today: 'React Native', becomes: 'Package', reused: 'Its screens, the scanner and the link to the tills', rebuilt: 'Its own list, replaced by the one shared list' },
+    { app: 'food', today: 'Flutter app, showing the Food website', becomes: 'Web view', reused: 'The Food website: search, past orders, basket and checkout', removed: 'Its Flutter app and its own login' },
+    { app: 'style', today: 'React Native app, showing the Style website', becomes: 'Web view', reused: 'The Style website: product pages, sizes, basket and checkout', removed: 'Its React Native app and its own login' },
+    { app: 'perks', today: 'React Native', becomes: 'Package', reused: 'Its screens, and the loyalty service behind them', removed: 'Its own login and navigation' },
+    { app: 'scan', today: 'React Native', becomes: 'Package', reused: 'Its screens, the scanner and the link to the tills', removed: 'Its own login, and its own list: the one shared list takes over' },
   ],
-  /** The Technology diagram: four store files become one. */
-  builds: {
-    apps: [
-      { app: 'food', main: 'Food website', sub: 'React', runtime: 'Flutter app', becomes: 'Web view' },
-      { app: 'style', main: 'Style website', sub: 'React', runtime: 'React Native app', becomes: 'Web view' },
-      { app: 'perks', main: 'Perks screens', sub: 'React Native', runtime: 'React Native app', becomes: 'Package' },
-      { app: 'scan', main: 'Scan screens', sub: 'and its scanner', runtime: 'React Native app', becomes: 'Package' },
+  /** The Technology diagram, in five stages: what is kept and removed, the new shell, how each part plugs in, and the one app in the stores. */
+  build: {
+    stages: [
+      { id: 'today', label: 'Today', text: 'Four apps, each with its own APK, IPA and app ID. In each, what customers use sits inside an app around it.' },
+      { id: 'strip', label: 'Keep and remove', text: 'Keep what customers use: the Food and Style websites, and the Perks and Scan screens. Remove the apps around them. Food’s Flutter app and Style’s React Native app only frame their websites, so both go completely.' },
+      { id: 'shell', label: 'Build the shell', text: 'A new React Native app, shell-app, owned by a platform team and on Perks’ React Native version. It holds what every part shares, and has a tab ready for each part.' },
+      { id: 'plug', label: 'Plug them in', text: 'Perks and Scan are built in as npm packages. Food and Style stay on the web and load from their own URLs into a web view, signed in by the shell, so they still ship any day.' },
+      { id: 'ship', label: 'Ship one app', text: 'The shell builds one APK and one IPA under the busiest app’s ID, so its customers just update. The other three apps send customers to it in a last update, then close.' },
     ],
-    today: { file: 'Its own APK and IPA', id: 'Own app ID' },
-    one: {
-      title: 'One app: one APK, one IPA',
-      shell: 'React Native shell',
-      shellText: 'One login · messages · navigation · analytics · push',
-      replaced: '✕ Food’s Flutter app replaced',
-      id: 'Busiest app’s ID kept · the other three point here, then retire',
-    },
-    note: 'The store files can’t be merged, but the code can. Each app takes its own route into one build.',
+    apps: [
+      { app: 'food', keep: 'Food website', keepSub: 'React', wrap: 'Flutter app', wrapSub: 'a frame, and its own login', how: 'web', url: 'food.shop.example' },
+      { app: 'style', keep: 'Style website', keepSub: 'React', wrap: 'React Native app', wrapSub: 'a frame, and its own login', how: 'web', url: 'style.shop.example' },
+      { app: 'perks', keep: 'Perks screens', keepSub: 'React Native', wrap: 'The app around them', wrapSub: 'own login and navigation', how: 'package', pkg: '@shop/perks' },
+      { app: 'scan', keep: 'Scan screens', keepSub: 'and its scanner', wrap: 'The app around them', wrapSub: 'own login and own list', how: 'package', pkg: '@shop/scan' },
+    ],
+    today: 'Own app ID and store listing',
+    shell: { name: 'shell-app', about: 'new repo · React Native · platform team', parts: ['One login', 'Tabs and back', '@shop/shell-sdk', 'Design system', 'Analytics · push'] },
+    web: 'Stays on the web: ships any day, no store release',
+    webview: 'in a web view, signed in',
+    runtime: 'loaded at run time',
+    builtIn: 'built in',
+    ship: [
+      { text: 'One .aab → Google Play' },
+      { text: 'One .ipa → App Store' },
+      { text: 'One app ID: the busiest app’s' },
+      { text: '✕ Three app IDs retire', gone: true },
+    ],
   },
-  stack: 'Three of the four apps are React Native already, so the shell is React Native too. Food’s Flutter app mainly shows its website, so it is replaced rather than carried along: a second runtime would make the app bigger for no gain.',
+  stack: 'Three of the four apps are React Native already, so the shell is React Native too. Food’s Flutter app and Style’s React Native app mainly show their websites, so both apps are removed and the websites are kept. Carrying Flutter along would make the app bigger for no gain.',
   work: [
     { title: 'One session in every web view', text: 'The shell passes the customer’s session into the Food and Style web views, and each website skips its own login.' },
     { title: 'One set of messages', text: 'Both websites talk to the shell the same way: get the session, add to the list, open a screen, record an event. An adapter covers Food’s old Flutter messages until the website is updated.' },
@@ -429,8 +439,8 @@ export const STEPS = [
   },
   {
     id: 'style', act: 'app', label: 'Style',
-    title: 'The Style app, reused as a module',
-    text: 'This is the Style app’s own product page, running inside the one app. It gets its sign-in from the shell, and tells the shell when something goes in the bag. Turn off “Shared sign-in” to see what happens if the apps are just bundled together.',
+    title: 'The Style website, reused in a web view',
+    text: 'This is the Style website’s own product page, in a web view inside the one app. It gets its sign-in from the shell, and tells the shell when something goes in the bag. Turn off “Shared sign-in” to see what happens if the apps are just bundled together.',
     demo: 'A React component that gets a token from the mock API',
     real: 'The Style website in a web view in the React Native shell, given the shell’s session and talking to it through one set of messages',
     uses: ['bus', 'modules', 'api', 'identity'],
