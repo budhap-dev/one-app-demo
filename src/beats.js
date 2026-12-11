@@ -230,6 +230,16 @@ export const BEATS = [
     ],
   },
   {
+    id: 'releases', act: 'better', layout: 'visual', visual: 'releases', step: 'upkeep', wait: 1600,
+    kicker: 'Releases',
+    title: 'Three ways to ship, one weekly *train*',
+    text: 'How fast a change reaches customers depends on what it touches. Only native changes wait for the stores.',
+    marks: [
+      { target: 'when-web', shape: 'circle', note: 'no store, no train', side: 'top', dx: 60 },
+      { target: 'train-1', shape: 'underline', note: 'the train never waits for a late team', side: 'bottom', dy: -28 },
+    ],
+  },
+  {
     id: 'roadmap', act: 'better', layout: 'visual', visual: 'roadmap', step: 'roadmap', wait: 1800,
     kicker: 'Roadmap',
     title: 'Get there one step at a time',

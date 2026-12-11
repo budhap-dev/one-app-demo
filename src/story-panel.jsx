@@ -571,6 +571,33 @@ export function Roles() {
   );
 }
 
+/** How a change reaches customers: three lanes by what it touches, and the weekly train for native changes. */
+export function Releases() {
+  const { lanes, train } = UPKEEP.releases;
+  return (
+    <div className="releases">
+      <ol className="rel-lanes">
+        {lanes.map((l, i) => (
+          <li key={l.id} className={`rel-lane ${l.id}`} style={{ '--i': i }} data-mark={`lane-${l.id}`}>
+            <span className="rel-what"><b>{l.what}</b><small>{l.who}</small></span>
+            <span className="rel-path">{l.path.map((p) => <i key={p}>{p}</i>)}</span>
+            <span className="rel-when" data-mark={`when-${l.id}`}><small>Customers have it</small><strong>{l.when}</strong></span>
+            <span className="rel-undo"><small>If it goes wrong</small>{l.undo}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="rel-train">
+        <h4>The weekly train, for native changes</h4>
+        <ol>
+          {train.map((t, i) => (
+            <li key={t.day} style={{ '--i': i }}><b>{t.day}</b><span data-mark={`train-${i}`}>{t.what}</span></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
 function Upkeep() {
   return (
     <>
@@ -593,6 +620,11 @@ function Upkeep() {
       <div className="card-list">
         <h3>Business, dev and QA</h3>
         <Roles />
+      </div>
+      <div className="card-list">
+        <h3>How releases work across teams</h3>
+        <Releases />
+        <p className="aside">{UPKEEP.releases.note}</p>
       </div>
       <ul className="cards">
         {UPKEEP.practices.map((p, i) => <li key={p.title} style={{ '--i': i }}><b>{p.title}</b><span>{p.text}</span></li>)}
