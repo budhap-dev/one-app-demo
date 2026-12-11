@@ -78,10 +78,12 @@ The demo has two modes.
 | Home, End | First or last beat |
 | F | Full screen |
 | E | Explore |
+| R | Draw the beat's marks again |
 
 - The address holds the beat, such as `#present/12`, so a reload or a link returns to it.
 - The wording and marks for every beat are in `src/beats.js`. Marks are scripted. There is no live pen.
 - The marks are redrawn if the window changes size. On a phone only the circles and underlines show, as there is no room for the notes.
+- Marks draw once and do not loop, so they don't pull eyes away from the presenter. R draws them again, in the same order, when the presenter points back at them.
 - With reduced motion, beats change without sliding and the marks appear at once.
 
 ### The story

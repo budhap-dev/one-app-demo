@@ -8,7 +8,7 @@ import { Phone } from './phone.jsx';
 import { AppIcon } from './story-phone.jsx';
 import { TodayMap, ShellBuild, Repos, Binary, Contract, ArchOne, EventFlow, Roles, Releases, Hackathon, HackathonPlan } from './story-panel.jsx';
 import { THEMES } from './panel.jsx';
-import { Marks } from './marks.jsx';
+import { Marks, replayMarks } from './marks.jsx';
 import './present.css';
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,6 +49,7 @@ export function Presentation({ demo, theme, index, setIndex, onExplore }) {
     }
   }, [index, setIndex]);
 
+  const stage = useRef(null);
   useEffect(() => {
     const onKey = (e) => {
       if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest?.('input, select, textarea')) return;
@@ -61,6 +62,7 @@ export function Presentation({ demo, theme, index, setIndex, onExplore }) {
       else if (e.key === 'End') go(BEATS.length - 1);
       else if (e.key === 'e' || e.key === 'E') onExplore(beat.step);
       else if (e.key === 'f' || e.key === 'F') fullscreen();
+      else if (e.key === 'r' || e.key === 'R') replayMarks(stage.current);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -89,7 +91,7 @@ export function Presentation({ demo, theme, index, setIndex, onExplore }) {
         </div>
       </header>
 
-      <main className="p-stage">
+      <main className="p-stage" ref={stage}>
         <Beat beat={beat} demo={demo} name={name} onExplore={onExplore} key={beat.id} />
       </main>
 
