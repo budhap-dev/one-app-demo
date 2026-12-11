@@ -35,8 +35,8 @@ const ALL_BEATS = [
   {
     id: 'four-apps', act: 'today', layout: 'phone', phone: 'today', step: 'today', wait: 900,
     kicker: 'Today',
-    title: '{name} has four of our apps on her phone',
-    points: ['Food, for grocery orders online', 'Style, for clothes and home', 'Perks, for her balance and offers', 'Scan, for shopping in store'],
+    title: '{name} has four of our apps on one phone',
+    points: ['Food, for grocery orders online', 'Style, for clothes and home', 'Perks, for the balance and offers', 'Scan, for shopping in store'],
     marks: [{ target: 'sb-foot', shape: 'circle', note: '4 apps to find\nand keep updated', side: 'right' }],
   },
   {
@@ -56,7 +56,7 @@ const ALL_BEATS = [
     kicker: 'Today',
     title: 'Each app only knows about itself',
     text: 'So the customer does the joining up, and often gives up.',
-    marks: [{ target: 'pain-list', shape: 'circle', note: 'her usual shop never reaches the store', side: 'bottom' }],
+    marks: [{ target: 'pain-list', shape: 'circle', note: 'the usual shop never reaches the store', side: 'bottom' }],
   },
   {
     id: 'stacks', act: 'today', layout: 'visual', visual: 'today-map', step: 'today', wait: 900,
@@ -113,7 +113,7 @@ const ALL_BEATS = [
     id: 'shell', act: 'merge', layout: 'visual', visual: 'build-shell', step: 'tech', wait: 2900,
     kicker: 'Technology · 2 of 4',
     title: 'Build one new *shell*',
-    text: 'A new React Native app, owned by a platform team. It holds what every part shares, and has a tab ready for each part.',
+    text: 'A new React Native app, owned by a platform team. It holds what every part shares, with tabs ready for Style, Perks and Scan.',
     marks: [{ target: 'sb-chips', shape: 'underline', note: 'built once, shared by all four', side: 'bottom' }],
   },
   {
@@ -130,7 +130,7 @@ const ALL_BEATS = [
     id: 'ship', act: 'merge', layout: 'visual', visual: 'build-ship', step: 'tech', wait: 2400,
     kicker: 'Technology · 4 of 4',
     title: 'One app in the *stores*',
-    text: 'The shell builds one APK and one IPA under the busiest app’s ID. The other three apps send customers to it in a last update, then close.',
+    text: 'The shell builds one .aab for Google Play and one .ipa for the App Store, under the busiest app’s ID. The other three apps send customers to it in a last update, then close.',
     marks: [
       { target: 'sb-ship-2', shape: 'circle', note: 'customers just update', side: 'bottom', dx: -150 },
       { target: 'sb-ship-3', shape: 'underline', note: 'then close', side: 'bottom' },
@@ -149,7 +149,7 @@ const ALL_BEATS = [
   {
     id: 'binary', act: 'merge', layout: 'visual', visual: 'binary', step: 'tech', wait: 1500,
     kicker: 'Technology',
-    title: 'Inside the one APK and IPA',
+    title: 'Inside the one app build',
     text: 'Native code and the shell’s JavaScript go into the build. The Food and Style websites stay on the web, so they still ship without a store release.',
     marks: [{ target: 'bin-outside', shape: 'underline', note: 'ships any day, no store release', side: 'bottom' }],
   },
@@ -184,9 +184,9 @@ const ALL_BEATS = [
     id: 'home', act: 'app', layout: 'phone', phone: 'home', step: 'home', wait: 900,
     kicker: 'Home',
     title: 'A home screen chosen for {name}',
-    points: ['Her plan, picked from all four shops', 'Her Perks balance, always in view', 'One request builds the whole screen'],
+    points: ['A plan picked from all four shops', 'The Perks balance, always in view', 'One request builds the whole screen'],
     marks: [
-      { target: 'hero', shape: 'circle', note: 'picked\nfor her', side: 'right', dy: 30 },
+      { target: 'hero', shape: 'circle', note: 'picked\njust for {name}', side: 'right', dy: 30 },
       { target: 'balance', shape: 'circle', note: 'from Perks', side: 'right' },
     ],
   },
@@ -211,21 +211,21 @@ const ALL_BEATS = [
     id: 'style', act: 'app', layout: 'phone', phone: 'style', step: 'style', wait: 1300,
     kicker: 'Style',
     title: 'The Style shop, already signed in',
-    points: ['Style’s own app, moved in as a package', 'Its web view is signed in by the shell', 'Her saved size is already chosen'],
+    points: ['Style’s own app, moved in as a package', 'Its web view is signed in by the shell', 'The saved size is already chosen'],
     marks: [{ target: 'signed-in', shape: 'circle', note: 'no second login', side: 'right' }],
   },
   {
     id: 'perks', act: 'app', layout: 'phone', phone: 'perks', step: 'perks', wait: 900,
     kicker: 'Perks',
     title: 'Activate a perk once. It works everywhere.',
-    points: ['It shows on the matching Style product', 'It counts at the till on the next scan', 'Money back lands as soon as she finishes'],
+    points: ['It shows on the matching Food or Style product', 'It counts at the till on the next scan', 'Money back lands as soon as the shop is finished'],
     marks: [{ target: 'activate', shape: 'circle', note: 'tap Activate', side: 'right' }],
   },
   {
     id: 'scan', act: 'app', layout: 'phone', phone: 'scan', step: 'scan', wait: 900,
     kicker: 'Scan',
     title: 'The list comes into the store',
-    points: ['Scan ticks off the list made at home', 'Perks apply as she scans', 'The server sets every price, never the phone'],
+    points: ['Scan ticks off the list made at home', 'Perks apply as each item is scanned', 'The server sets every price, never the phone'],
     marks: [{ target: 'aisle', shape: 'circle', note: 'tap to scan', side: 'right' }],
   },
 

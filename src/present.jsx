@@ -1,5 +1,5 @@
 // The presentation: the story one focused point at a time, with marker notes and animated transitions.
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { customers } from '../shared/data.js';
 import { APPS, PART, PAINS, BUSINESS_PAINS, TECH, RECS, ROADMAP, RISKS } from './steps.js';
@@ -125,10 +125,12 @@ const titled = (text, name) => fill(text, name).split(/\*(.+?)\*/).map((part, i)
 function Beat({ beat, demo, name, onExplore }) {
   const root = useRef(null);
   const Layout = { title: TitleBeat, act: ActBeat, phone: PhoneBeat, visual: VisualBeat, finale: FinaleBeat }[beat.layout];
+  // Notes can name the customer too. Kept stable, so the marks aren't redrawn on every render.
+  const marks = useMemo(() => beat.marks?.map((m) => (m.note ? { ...m, note: fill(m.note, name) } : m)), [beat, name]);
   return (
     <div className={`beat beat-${beat.layout}`} ref={root}>
       <Layout beat={beat} demo={demo} name={name} onExplore={onExplore} />
-      <Marks marks={beat.marks} root={root} wait={calm() ? 50 : beat.wait} />
+      <Marks marks={marks} root={root} wait={calm() ? 50 : beat.wait} />
     </div>
   );
 }
@@ -166,7 +168,7 @@ function PhoneBeat({ beat, demo, name }) {
         <p className="b-kicker r" style={{ '--i': 0 }}>{beat.kicker}</p>
         <h1 className="b-title r" style={{ '--i': 1 }}>{titled(beat.title, name)}</h1>
         <ol className="b-points">
-          {beat.points.map((p, i) => <li key={p} className="r" style={{ '--i': i + 2 }}><i>{i + 1}</i>{p}</li>)}
+          {beat.points.map((p, i) => <li key={p} className="r" style={{ '--i': i + 2 }}><i>{i + 1}</i>{fill(p, name)}</li>)}
         </ol>
         {beat.act === 'app' && <p className="b-hint r" style={{ '--i': beat.points.length + 2 }}>Live: tap anything on the phone</p>}
       </div>
