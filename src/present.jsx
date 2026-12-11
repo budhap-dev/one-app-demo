@@ -6,7 +6,7 @@ import { APPS, PAINS, BUSINESS_PAINS, TECH, RECS, ROADMAP, RISKS } from './steps
 import { BEATS, PRESENT_ACTS } from './beats.js';
 import { Phone } from './phone.jsx';
 import { AppIcon } from './story-phone.jsx';
-import { TodayMap, Builds, Repos, Binary, Contract, ArchOne, EventFlow, Roles, Releases, Hackathon, HackathonPlan } from './story-panel.jsx';
+import { TodayMap, ShellBuild, Repos, Binary, Contract, ArchOne, EventFlow, Roles, Releases, Hackathon, HackathonPlan } from './story-panel.jsx';
 import { THEMES } from './panel.jsx';
 import { Marks } from './marks.jsx';
 import './present.css';
@@ -325,7 +325,10 @@ const VISUALS = {
   'today-map': () => <div className="map-wrap"><TodayMap pulse={null} pains={[]} signIns={0} /></div>,
   business: Business,
   options: Options,
-  builds: () => <Builds bare />,
+  'build-strip': () => <ShellBuild from="today" to="strip" hold={2200} />,
+  'build-shell': () => <ShellBuild from="strip" to="shell" />,
+  'build-plug': () => <ShellBuild from="shell" to="plug" />,
+  'build-ship': () => <ShellBuild from="plug" to="ship" />,
   repos: Repos,
   binary: Binary,
   contract: Contract,

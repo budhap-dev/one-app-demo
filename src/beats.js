@@ -100,20 +100,47 @@ const ALL_BEATS = [
     marks: [{ target: 'option-pick', shape: 'circle', note: 'reuse most of the code', side: 'bottom' }],
   },
   {
-    id: 'builds', act: 'merge', layout: 'visual', visual: 'builds', step: 'tech', wait: 6800, // BUILDS_HOLD, then ~1.8s to merge
-    kicker: 'Technology',
-    title: 'Four store files can’t be merged. The code can.',
-    text: 'Each app takes its own route into one build, with one app ID in the stores.',
+    id: 'strip', act: 'merge', layout: 'visual', visual: 'build-strip', step: 'tech', wait: 3500, // shows today for 2.2s, then strips
+    kicker: 'Technology · 1 of 4',
+    title: 'Keep what customers use. *Remove* the rest.',
+    text: 'Food’s Flutter app only frames its website, so it goes. Style, Perks and Scan keep their apps, and lose only their own login.',
     marks: [
-      { target: 'builds-shell', shape: 'none', note: 'one React Native\nshell for all four', side: 'right' },
-      { target: 'builds-flutter', shape: 'circle', note: 'replaced, not carried along', side: 'bottom', dx: 120 },
+      { target: 'sb-card-food', shape: 'underline', note: 'only the Flutter app goes', side: 'bottom' },
+      { target: 'sb-cards-rn', shape: 'underline', note: 'three React Native apps, kept', side: 'bottom' },
+    ],
+  },
+  {
+    id: 'shell', act: 'merge', layout: 'visual', visual: 'build-shell', step: 'tech', wait: 2900,
+    kicker: 'Technology · 2 of 4',
+    title: 'Build one new *shell*',
+    text: 'A new React Native app, owned by a platform team. It holds what every part shares, and has a tab ready for each part.',
+    marks: [{ target: 'sb-chips', shape: 'underline', note: 'built once, shared by all four', side: 'bottom' }],
+  },
+  {
+    id: 'plug', act: 'merge', layout: 'visual', visual: 'build-plug', step: 'tech', wait: 2800,
+    kicker: 'Technology · 3 of 4',
+    title: 'Plug them in, *two ways*',
+    text: 'Style, Perks and Scan are built in as packages. Food’s website loads into the shell’s web view. Both websites still ship without a store release.',
+    marks: [
+      { target: 'sb-web-food', shape: 'circle', note: 'the shell’s web view', side: 'bottom', dy: 50 },
+      { target: 'sb-keep-style', shape: 'circle', note: 'a package, with its own web view', side: 'bottom', dy: 50, dx: 130 },
+    ],
+  },
+  {
+    id: 'ship', act: 'merge', layout: 'visual', visual: 'build-ship', step: 'tech', wait: 2400,
+    kicker: 'Technology · 4 of 4',
+    title: 'One app in the *stores*',
+    text: 'The shell builds one APK and one IPA under the busiest app’s ID. The other three apps send customers to it in a last update, then close.',
+    marks: [
+      { target: 'sb-ship-2', shape: 'circle', note: 'customers just update', side: 'bottom', dx: -150 },
+      { target: 'sb-ship-3', shape: 'underline', note: 'then close', side: 'bottom' },
     ],
   },
   {
     id: 'repos', act: 'merge', layout: 'visual', visual: 'repos', step: 'tech', wait: 1600,
     kicker: 'Technology',
     title: 'Every team keeps its *repo*',
-    text: 'Perks and Scan publish versioned packages. Food and Style keep deploying their websites. A new shell repo pins them and builds the app.',
+    text: 'Style, Perks and Scan publish versioned packages. Food and Style keep deploying their websites. A new shell repo pins the packages and builds the app.',
     marks: [
       { target: 'repo-out', shape: 'circle', note: 'one build, one signing key', side: 'bottom' },
       { target: 'repo-scan', shape: 'none', note: 'pinned versions, not copied code', side: 'bottom' },
@@ -130,7 +157,7 @@ const ALL_BEATS = [
     id: 'contract', act: 'merge', layout: 'visual', visual: 'contract', step: 'tech', wait: 1500,
     kicker: 'Technology',
     title: 'One SDK, two ways in',
-    text: 'The shell offers a small set of calls. Perks and Scan make them directly. Food and Style make the same calls from their web view.',
+    text: 'The shell offers a small set of calls. Style, Perks and Scan make them directly. Food’s website makes the same calls from its web view.',
     marks: [{ target: 'ct-sdk', shape: 'underline', note: 'the only thing every team shares', side: 'bottom' }],
   },
   {
@@ -174,7 +201,7 @@ const ALL_BEATS = [
     id: 'style', act: 'app', layout: 'phone', phone: 'style', step: 'style', wait: 1300,
     kicker: 'Style',
     title: 'The Style shop, already signed in',
-    points: ['The same Style website its app shows today, in a web view', 'The shell hands over the session', 'Her saved size is already chosen'],
+    points: ['Style’s own app, moved in as a package', 'Its web view is signed in by the shell', 'Her saved size is already chosen'],
     marks: [{ target: 'signed-in', shape: 'circle', note: 'no second login', side: 'right' }],
   },
   {
