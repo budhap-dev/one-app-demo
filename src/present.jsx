@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { customers } from '../shared/data.js';
-import { APPS, PAINS, BUSINESS_PAINS, TECH, RECS, ROADMAP, RISKS } from './steps.js';
+import { APPS, PART, PAINS, BUSINESS_PAINS, TECH, RECS, ROADMAP, RISKS } from './steps.js';
 import { BEATS, PRESENT_ACTS } from './beats.js';
 import { Phone } from './phone.jsx';
 import { AppIcon } from './story-phone.jsx';
@@ -260,7 +260,7 @@ function Login() {
   return (
     <ol className="flow">
       {TECH.login.map((l, i) => (
-        <li key={l.who} style={{ '--i': i }} data-mark={l.who === 'Module' ? 'login-module' : undefined}><b>{l.who}</b><span>{l.text}</span></li>
+        <li key={l.who} style={{ '--i': i }} data-mark={l.who === 'Each app' ? 'login-module' : undefined}><b>{l.who}</b><span>{l.text}</span></li>
       ))}
     </ol>
   );
@@ -292,7 +292,7 @@ function Teams() {
           <div key={a.id} className="team" data-app={a.id} style={{ '--i': i }}>
             <AppIcon app={a} />
             <b>{a.name} team</b>
-            <span>{a.name} module + {a.name === 'Scan' ? 'tills' : `${a.name} service`}</span>
+            <span>{PART[a.id]} + {a.name === 'Scan' ? 'tills' : `${a.name} service`}</span>
             <small>Ships behind its own flags</small>
           </div>
         ))}

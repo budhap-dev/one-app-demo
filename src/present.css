@@ -255,3 +255,9 @@ html[data-theme=dark] .b-word { animation: ink .25s .85s forwards; }
 .b-visual .role ul { gap: 4px; }
 .b-visual .rhythm li { padding: 12px 18px; }
 .b-visual .rhythm b { font-size: 18px; } .b-visual .rhythm span { font-size: 15px; }
+
+/* On a short screen the phone is short too: a smaller product picture keeps the button and its mark clear of the tabs. */
+@media (max-height: 780px) {
+  .present .site .photo { padding: 8px; }
+  .present .site .photo svg { width: 108px; height: 108px; }
+}
