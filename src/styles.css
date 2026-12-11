@@ -205,6 +205,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .aisle button:disabled { opacity: .55; }
 .aisle svg { display: block; width: 100%; }
 .trolley li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--lilac-line); font-size: 15px; }
+.trolley li > span { flex: 1; }
+.trolley .qty { flex: none; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--scan); color: #fff; font-size: 13px; display: grid; place-items: center; animation: bump .4s; }
+.trolley small { display: block; font-size: 13px; color: var(--aubergine-mid); }
 .trolley em { display: block; font-style: normal; font-size: 13px; font-weight: 700; color: var(--recs); }
 .trolley .todo { color: var(--aubergine-mid); } .trolley i { font-style: normal; font-size: 13px; }
 .done { padding: 60px 22px 30px; display: flex; flex-direction: column; gap: 18px; background: var(--lemon); flex: 1; }
