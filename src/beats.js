@@ -122,8 +122,8 @@ const ALL_BEATS = [
     title: 'Plug them in, *two ways*',
     text: 'Style, Perks and Scan are built in as packages. Food’s website loads into the shell’s web view. Both websites still ship without a store release.',
     marks: [
-      { target: 'sb-web-food', shape: 'circle', note: 'the shell’s web view', side: 'bottom', dy: 50 },
-      { target: 'sb-keep-style', shape: 'circle', note: 'a package, with its own web view', side: 'bottom', dy: 50, dx: 130 },
+      { target: 'sb-web-food', shape: 'circle', note: '1. the shell’s web view', side: 'bottom', dy: 50 },
+      { target: 'sb-slots-pkg', shape: 'underline', note: '2. three packages, built in', side: 'bottom', dy: 50 },
     ],
   },
   {

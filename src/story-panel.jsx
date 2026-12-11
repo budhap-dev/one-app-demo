@@ -201,6 +201,7 @@ export function ShellBuild({ from, to, hold = 600 }) {
           {/* Where the marker points: the Flutter app, and the three React Native apps */}
           <rect className="sb-hit" x={X(0)} y="4" width={W} height="206" data-mark="sb-card-food" />
           <rect className="sb-hit" x={X(1)} y="4" width={X(3) + W - X(1)} height="206" data-mark="sb-cards-rn" />
+          <rect className="sb-hit" x={X(1)} y="158" width={X(3) + W - X(1)} height="80" data-mark="sb-slots-pkg" />
 
           {/* The new shell: a tab for each part, and what every part shares */}
           <g className="shell">
