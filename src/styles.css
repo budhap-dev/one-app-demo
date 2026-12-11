@@ -534,7 +534,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .sb .wv { fill: #fff; stroke: var(--brand); stroke-width: 2.5; } .sb .wv-bar { fill: var(--brand); }
 .sb .wv-url { font-size: 11px; font-weight: 700; fill: var(--brand-on); }
 .sb .wv-name { font-size: 16px; font-weight: 800; fill: #2b1238; } .sb .wv-sub { font-size: 12px; fill: #5d4a69; }
-.sb .band, .sb .link { opacity: 0; }
+.sb .band, .sb .link, .sb .site { opacity: 0; transition: opacity .6s; }
+.sb .site rect { fill: var(--brand); } .sb .site text { fill: var(--brand-on); }
 .sb .band rect { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
 .sb .band text, .sb .link text { text-anchor: start; font-size: 12px; font-weight: 700; fill: var(--muted); }
 .sb .link line { stroke: var(--text); stroke-width: 2; stroke-dasharray: 6 5; animation: flow .9s linear infinite; }
@@ -554,9 +555,10 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .sb.r2 .shell { opacity: 1; transition-delay: .35s; }
 .sb.r2 .chip { animation: pop .45s both; animation-delay: calc(.8s + var(--i) * 120ms); }
 /* 4. Plug them in: packages move into their tabs, websites load into web views */
-.sb.r3 .keep.package { transform: translateY(134px); transition-delay: calc((var(--i) - 2) * 150ms); }
+.sb.r3 .keep.package { transform: translateY(134px); transition-delay: calc((var(--i) - 1) * 150ms); }
 .sb.r3 .k-sub.a { opacity: 0; } .sb.r3 .k-sub.b { opacity: 1; transition-delay: .7s; }
 .sb.r3 .webview { opacity: 1; transition-delay: .5s; }
+.sb.r3 .site { opacity: 1; transition-delay: .7s; }
 .sb.r3 .band, .sb.r3 .link { opacity: 1; transition-delay: .9s; }
 .sb.r3 .msg { animation: sb-msg 2.4s ease-in-out infinite; animation-delay: calc(1.2s + var(--i) * .8s); }
 @keyframes sb-msg { 0% { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateY(60px); opacity: 0; } }
@@ -608,7 +610,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .contract .ct-sdk ul { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .contract h4 { font-size: 15px; font-weight: 800; } .contract p { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
 .ct-side { padding: 12px; border-radius: 16px; background: var(--soft); border-top: 5px solid var(--brand, var(--primary)); animation: rise .45s both; }
-.ct-native { --brand: var(--perks); animation-delay: .3s; } .ct-web { --brand: var(--style); animation-delay: .5s; }
+.ct-native { --brand: var(--perks); animation-delay: .3s; } .ct-web { --brand: var(--food); animation-delay: .5s; }
 .ct-sdk { position: relative; padding: 12px; border-radius: 16px; background: var(--lemon); color: #2b1238; box-shadow: 0 0 0 3px #2b1238; animation: pop .5s .9s both; }
 .ct-sdk p { color: #2b1238; opacity: .8; }
 .ct-sdk ul { display: grid; gap: 6px; } .ct-sdk li { display: grid; gap: 1px; padding: 6px 9px; border-radius: 9px; background: rgba(255, 255, 255, .55); font-size: 12px; animation: rise .35s both; animation-delay: calc(1.1s + var(--i) * 90ms); }

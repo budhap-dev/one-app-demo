@@ -112,7 +112,7 @@ function Plan({ demo }) {
           const bagged = journey.bag.includes(p.id);
           return (
             <li key={p.id}>
-              <From layer={p.store} label={p.store === 'food' ? 'Food · website in a web view' : 'Opens the Style web view'} className="pick">
+              <From layer={p.store} label={p.store === 'food' ? 'Food · website in a web view' : 'Opens the Style package'} className="pick">
                 <Art className="tile" svg={productSvg(p.id)} />
                 <div>
                   <span className="name">{p.name}</span>
@@ -184,7 +184,7 @@ function Style({ demo }) {
         <strong>Style</strong>
         <span className={journey.bag.length ? 'bag full' : 'bag'}>{journey.bag.length ? `Bag: ${journey.bag.length}` : 'Bag'}</span>
       </From>
-      <From layer="style" label="Style · website in a web view" className="style-module">
+      <From layer="style" label="Style · React Native package, with its web view" className="style-module">
         {!who && <p className="loading">Getting a token from the shell…</p>}
         {who?.wall && (
           <section className="wall">

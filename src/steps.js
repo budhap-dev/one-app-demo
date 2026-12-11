@@ -58,29 +58,29 @@ export const TECH = {
   ],
   modules: [
     { app: 'food', today: 'Flutter app, showing the Food website', becomes: 'Web view', reused: 'The Food website: search, past orders, basket and checkout', removed: 'Its Flutter app and its own login' },
-    { app: 'style', today: 'React Native app, showing the Style website', becomes: 'Web view', reused: 'The Style website: product pages, sizes, basket and checkout', removed: 'Its React Native app and its own login' },
-    { app: 'perks', today: 'React Native', becomes: 'Package', reused: 'Its screens, and the loyalty service behind them', removed: 'Its own login and navigation' },
+    { app: 'style', today: 'React Native app, showing the Style website', becomes: 'Package', reused: 'Its app, with its web view and its messages to the website, and the Style website: product pages, sizes, basket and checkout', removed: 'Its own login and start screen' },
+    { app: 'perks', today: 'React Native', becomes: 'Package', reused: 'Its screens, and the loyalty service behind them', removed: 'Its own login and tabs' },
     { app: 'scan', today: 'React Native', becomes: 'Package', reused: 'Its screens, the scanner and the link to the tills', removed: 'Its own login, and its own list: the one shared list takes over' },
   ],
   /** The Technology diagram, in five stages: what is kept and removed, the new shell, how each part plugs in, and the one app in the stores. */
   build: {
     stages: [
       { id: 'today', label: 'Today', text: 'Four apps, each with its own APK, IPA and app ID. In each, what customers use sits inside an app around it.' },
-      { id: 'strip', label: 'Keep and remove', text: 'Keep what customers use: the Food and Style websites, and the Perks and Scan screens. Remove the apps around them. Food’s Flutter app and Style’s React Native app only frame their websites, so both go completely.' },
+      { id: 'strip', label: 'Keep and remove', text: 'Keep what customers use: the Food website, and the Style, Perks and Scan apps. Remove what the one app will do once for all of them: each app’s own login and start screen. Food’s Flutter app only frames its website, so it goes completely.' },
       { id: 'shell', label: 'Build the shell', text: 'A new React Native app, shell-app, owned by a platform team and on Perks’ React Native version. It holds what every part shares, and has a tab ready for each part.' },
-      { id: 'plug', label: 'Plug them in', text: 'Perks and Scan are built in as npm packages. Food and Style stay on the web and load from their own URLs into a web view, signed in by the shell, so they still ship any day.' },
+      { id: 'plug', label: 'Plug them in', text: 'Style, Perks and Scan are built in as npm packages. Style’s package keeps its own web view, which loads the Style website. Food’s website loads into the shell’s web view. Both websites stay on the web, signed in by the shell, so they still ship any day.' },
       { id: 'ship', label: 'Ship one app', text: 'The shell builds one APK and one IPA under the busiest app’s ID, so its customers just update. The other three apps send customers to it in a last update, then close.' },
     ],
     apps: [
       { app: 'food', keep: 'Food website', keepSub: 'React', wrap: 'Flutter app', wrapSub: 'a frame, and its own login', how: 'web', url: 'food.shop.example' },
-      { app: 'style', keep: 'Style website', keepSub: 'React', wrap: 'React Native app', wrapSub: 'a frame, and its own login', how: 'web', url: 'style.shop.example' },
-      { app: 'perks', keep: 'Perks screens', keepSub: 'React Native', wrap: 'The app around them', wrapSub: 'own login and navigation', how: 'package', pkg: '@shop/perks' },
-      { app: 'scan', keep: 'Scan screens', keepSub: 'and its scanner', wrap: 'The app around them', wrapSub: 'own login and own list', how: 'package', pkg: '@shop/scan' },
+      { app: 'style', keep: 'Style app', keepSub: 'React Native + web view', wrap: 'Its own login', wrapSub: 'and its start screen', how: 'package', pkg: '@shop/style', site: 'Style website', url: 'style.shop.example' },
+      { app: 'perks', keep: 'Perks screens', keepSub: 'React Native', wrap: 'Its own login', wrapSub: 'and its own tabs', how: 'package', pkg: '@shop/perks' },
+      { app: 'scan', keep: 'Scan screens', keepSub: 'and its scanner', wrap: 'Its own login', wrapSub: 'and its own list', how: 'package', pkg: '@shop/scan' },
     ],
     today: 'Own app ID and store listing',
     shell: { name: 'shell-app', about: 'new repo · React Native · platform team', parts: ['One login', 'Tabs and back', '@shop/shell-sdk', 'Design system', 'Analytics · push'] },
     web: 'Stays on the web: ships any day, no store release',
-    webview: 'in a web view, signed in',
+    webview: 'in the shell’s web view',
     runtime: 'loaded at run time',
     builtIn: 'built in',
     ship: [
@@ -90,10 +90,10 @@ export const TECH = {
       { text: '✕ Three app IDs retire', gone: true },
     ],
   },
-  stack: 'Three of the four apps are React Native already, so the shell is React Native too. Food’s Flutter app and Style’s React Native app mainly show their websites, so both apps are removed and the websites are kept. Carrying Flutter along would make the app bigger for no gain.',
+  stack: 'Three of the four apps are React Native already, so the shell is React Native too, and those three move in as packages: Style keeps its app, web view and all. Food’s Flutter app mainly shows its website, so it is removed and the website is kept. Carrying Flutter along would make the app bigger for no gain.',
   work: [
-    { title: 'One session in every web view', text: 'The shell passes the customer’s session into the Food and Style web views, and each website skips its own login.' },
-    { title: 'One set of messages', text: 'Both websites talk to the shell the same way: get the session, add to the list, open a screen, record an event. An adapter covers Food’s old Flutter messages until the website is updated.' },
+    { title: 'One session in every web view', text: 'The shell passes the customer’s session into Food’s web view, and Style’s package passes it into its own. Each website skips its own login.' },
+    { title: 'One set of messages', text: 'Both websites talk to the shell the same way: get the session, add to the list, open a screen, record an event. Style’s package passes its website’s messages on. An adapter covers Food’s old Flutter messages until the website is updated.' },
     { title: 'One list', text: 'Scan’s list moves to one service behind the app API. The plan and Food’s past orders fill it, and Scan ticks it off in store.' },
     { title: 'One React Native version', text: 'Style, Perks and Scan move to the same React Native version and the same libraries first.' },
     { title: 'Back goes back', text: 'The shell’s tabs, the Android back button and each website’s own history work together, so back never throws a customer out.' },
@@ -102,14 +102,14 @@ export const TECH = {
   login: [
     { who: 'Customer', text: 'Signs in once, with the login they already have' },
     { who: 'Shell', text: 'Keeps one token in the phone’s secure storage' },
-    { who: 'Module', text: 'Asks the shell for a token for its own service. Food and Style get theirs passed into their web view. No module shows a login.' },
+    { who: 'Module', text: 'Asks the shell for a token for its own service. Style passes its token into its own web view, and the shell passes Food’s into Food’s. No module shows a login.' },
     { who: 'App API', text: 'Swaps the shell’s token for one that only that service accepts' },
   ],
   /** Every team keeps its repo: what each one ships, and how the shell repo builds the one app. */
   repos: {
     teams: [
       { app: 'food', repo: 'food-website', ships: 'Website, deployed as today', out: 'food.shop.example', how: 'url' },
-      { app: 'style', repo: 'style-website', ships: 'Website, deployed as today', out: 'style.shop.example', how: 'url' },
+      { app: 'style', repo: 'style-app', ships: 'Package. Its website deploys as today', out: '@shop/style 3.2.0', how: 'package' },
       { app: 'perks', repo: 'perks-app', ships: 'Package, on the private npm registry', out: '@shop/perks 2.4.0', how: 'package' },
       { app: 'scan', repo: 'scan-app', ships: 'Package, on the private npm registry', out: '@shop/scan 1.9.0', how: 'package' },
     ],
@@ -120,12 +120,12 @@ export const TECH = {
       code: [
         '"dependencies": {',
         '  "@shop/shell-sdk": "1.6.0",',
+        '  "@shop/style": "3.2.0",',
         '  "@shop/perks": "2.4.0",',
         '  "@shop/scan": "1.9.0"',
         '}',
-        '// websites: remote config',
-        'food:  https://food.shop.example',
-        'style: https://style.shop.example',
+        '// Food’s website: remote config',
+        'food: https://food.shop.example',
       ],
       steps: ['Install the pinned packages', 'Bundle the JavaScript (Hermes)', 'Gradle → one .aab', 'Xcode → one .ipa', 'Sign with the kept app’s keys'],
       out: ['Google Play', 'App Store'],
@@ -135,13 +135,13 @@ export const TECH = {
   /** What goes into the one binary, and what doesn't. */
   binary: {
     inside: [
-      { title: 'One JavaScript bundle', text: 'The shell, @shop/perks and @shop/scan, compiled together with Hermes' },
+      { title: 'One JavaScript bundle', text: 'The shell, @shop/style, @shop/perks and @shop/scan, compiled together with Hermes' },
       { title: 'Native modules', text: 'Scan’s camera and barcode reader, web view, secure storage, push. Packages declare them as peer dependencies; autolinking adds them' },
       { title: 'One React Native', text: 'Every package builds against the shell’s version, so each native library is in the app once' },
       { title: 'One native project', text: 'One AndroidManifest and Info.plist: merged permissions and all four apps’ deep links. One app ID, one signing key' },
     ],
     outside: [
-      { title: 'Food and Style websites', text: 'From their own URLs, in a web view. They ship whenever their teams like' },
+      { title: 'Food and Style websites', text: 'From their own URLs: Food’s in the shell’s web view, Style’s in its package’s. They ship whenever their teams like' },
       { title: 'Content and prices', text: 'Every screen’s data comes from the app API' },
     ],
     gone: [
@@ -159,7 +159,7 @@ export const TECH = {
       { call: 'track(event, props)', text: 'One event stream' },
     ],
     native: {
-      title: 'Perks and Scan: packages',
+      title: 'Style, Perks and Scan: packages',
       text: 'Called directly, in the same JavaScript runtime',
       code: [
         '// perks-app/src/index.ts',
@@ -176,23 +176,23 @@ export const TECH = {
       ],
     },
     web: {
-      title: 'Food and Style: web views',
+      title: 'Food: the shell’s web view',
       text: 'The same calls, sent as messages across the web view',
       code: [
-        '// shell-app: the Style tab',
+        '// shell-app: the Food tab',
         '<WebView',
-        '  source={{ uri: STYLE_URL }}',
+        '  source={{ uri: FOOD_URL }}',
         '  injectedJavaScriptBeforeContentLoaded={',
         '    withSession(token)}',
         '  onMessage={bridge.handle} />',
         '',
-        '// style-website: the web build of the SDK',
+        '// food-website: the web build of the SDK',
         'import { shell } from \'@shop/shell-sdk/web\';',
-        'await shell.list.add({ sku, size });',
+        'await shell.list.add({ sku });',
         '// → postMessage → shell → reply',
       ],
     },
-    note: 'The SDK is versioned. Each package names the SDK versions it works with as a peer dependency, so a mismatch fails the install, not the app. An adapter turns Food’s old Flutter messages into SDK calls until its website is updated.',
+    note: 'The SDK is versioned. Each package names the SDK versions it works with as a peer dependency, so a mismatch fails the install, not the app. The Style website uses the same web build of the SDK inside its package’s web view, and the package passes its messages to the shell. An adapter turns Food’s old Flutter messages into SDK calls until its website is updated.',
   },
 };
 
@@ -268,7 +268,7 @@ export const UPKEEP = {
   releases: {
     lanes: [
       { id: 'web', what: 'Website change', who: 'Food, Style', path: ['Merge in its own repo', 'Deploy to its URL', 'Live at next open'], when: 'Same day', undo: 'Redeploy the last build' },
-      { id: 'js', what: 'Screen or logic change', who: 'Perks, Scan, the shell', path: ['Publish the package', 'Bump it in shell-app', 'Over-the-air update'], when: 'Next day', undo: 'Roll the update back' },
+      { id: 'js', what: 'Screen or logic change', who: 'Style, Perks, Scan, the shell', path: ['Publish the package', 'Bump it in shell-app', 'Over-the-air update'], when: 'Next day', undo: 'Roll the update back' },
       { id: 'native', what: 'Native change', who: 'A new library, permission or React Native', path: ['Weekly train', 'Store review', 'Staged rollout'], when: '1 to 2 weeks', undo: 'Halt the rollout' },
     ],
     train: [
@@ -285,7 +285,7 @@ export const UPKEEP = {
 export const ROADMAP = [
   { title: 'Shell and login', text: 'The React Native shell, the design system and one login, with Perks moved inside it.' },
   { title: 'Scan and the list', text: 'Scan moves in with its scanner, and one list from home to store.' },
-  { title: 'Food and Style move in', text: 'Both websites open in web views, using the shell’s session and messages. Food’s Flutter app is retired.' },
+  { title: 'Food and Style move in', text: 'Style’s app moves in as a package, with its web view. Food’s website opens in the shell’s web view, and its Flutter app is retired. Both use the shell’s session and messages.' },
   { title: 'Picks for everyone', text: 'The shared profile, consent and recommendations on Home.' },
   { title: 'Retire the old apps', text: 'The four apps point to the new one, then close.' },
 ];
@@ -307,10 +307,10 @@ export const HACKATHON = {
     { title: 'Install one build', text: 'An Android test build. The iPhone runs it from Xcode' },
     { title: 'Sign in once', text: 'With the login customers already have' },
     { title: 'Activate a perk', text: 'In the real Perks screens, inside the shell' },
-    { title: 'Open Style', text: 'Its website, already signed in, the perk on the product' },
+    { title: 'Open Style', text: 'Its own app inside the shell, already signed in, the perk on the product' },
     { title: 'Order again in Food', text: 'Last week’s order goes onto the shell’s list' },
   ],
-  build: ['A React Native shell, tabs, one login', 'Perks’ offer screens, linked in', 'Style and Food websites in web views', 'A bridge: token, perks.active, list.add', 'An Android test build from CI'],
+  build: ['A React Native shell, tabs, one login', 'Perks’ offer screens and Style’s app, linked in', 'Food’s website in the shell’s web view', 'A bridge: token, perks.active, list.add', 'An Android test build from CI'],
   /** If access isn't ready in time, each part has a way round it, so the demo still runs. */
   fallbacks: [
     'No login for the shell yet: reuse Perks’ settings',
@@ -326,10 +326,10 @@ export const HACKATHON = {
       id: 'shell', who: 'Dev 1', role: 'Shell', app: 'shell',
       cells: ['Login setup, test accounts', 'React Native app, tabs', 'Sign-in, token kept safe', 'Tokens to every part', 'Join up, rehearse demo'],
       tasks: [
-        ['Register the shell with the login service', 'Test accounts with offers and past orders', 'Match perks-app’s React Native version'],
+        ['Register the shell with the login service', 'Test accounts with offers and past orders', 'Compare perks-app’s and style-app’s React Native versions'],
         ['Create shell-app on that version', 'Tabs: Home, Perks, Style, Food, List', 'Shared colours and type'],
         ['Sign in through the existing login page', 'Keep the token in Keychain and Keystore', 'Refresh it when it expires'],
-        ['token(service) for Perks', 'Session for the Style and Food web views', 'Links between tabs'],
+        ['token(service) for Perks and Style', 'Session for Food’s web view', 'Links between tabs'],
         ['Join the five demo steps', 'Rehearse twice, on both phones', 'Write down what was hard'],
       ],
     },
@@ -346,23 +346,23 @@ export const HACKATHON = {
     },
     {
       id: 'style', who: 'Dev 3', role: 'Style', app: 'style',
-      cells: ['Style website runs locally', 'Accept an outside session', 'Web view, session on load', 'Active perk on a product', 'Back button and history'],
+      cells: ['style-app runs locally', 'Export it as a package', 'Link in, drop its login', 'Active perk on a product', 'Back button and history'],
       tasks: [
-        ['Read access to style-website', 'Run it where a phone can reach it', 'Find out how it keeps its session'],
-        ['Accept a session handed over by the shell', 'Skip its own login when it has one', 'Or: the shell sets its session cookie'],
-        ['Style tab: a web view on that URL', 'Session in place before the page loads', 'Check it on Android and iPhone'],
+        ['Read access to style-app and style-website', 'Run both where a phone can reach them', 'Find out how the website keeps its session'],
+        ['Export its web view screen from one index file', 'Take out its own start screen and navigation', 'The website accepts a session handed over'],
+        ['Link into shell-app with yalc', 'Swap its login for the shell’s token, passed into its web view', 'Line up React Native and shared libraries'],
         ['Ask the shell for perks.active()', 'Show the active perk on the product page', 'Hide Style’s own header in the app'],
         ['Android back goes back in the web view', 'Keep its history across tab switches', 'Write down what was hard'],
       ],
     },
     {
       id: 'food', who: 'Dev 4', role: 'Food, bridge', app: 'food',
-      cells: ['Food website runs, stubs', 'Message contract, CI build', 'Bridge in the shell', 'Food web view, same route', 'Order again → the list'],
+      cells: ['Food website runs, stubs', 'Message contract, CI build', 'Bridge in the shell', 'Food tab: a web view', 'Order again → the list'],
       tasks: [
         ['Read access to food-website, run it locally', 'Stubs for the login and Perks, in case access is late', 'A CI runner and the Android signing key'],
         ['Messages: token, perks.active, list.add', 'Android build of shell-app in CI', 'Share test builds with the team'],
-        ['The shell answers web view messages', 'A small script that Style and Food load', 'A test for each message'],
-        ['Food tab: a web view, the same as Style', 'Session cookie, so Food skips its login', 'Map Food’s old Flutter messages'],
+        ['The shell answers web view messages', 'A small script that both websites load', 'A test for each message'],
+        ['Food tab: a web view in the shell', 'Session cookie, so Food skips its login', 'Map Food’s old Flutter messages'],
         ['Order again sends list.add', 'A list tab in the shell', 'Write down what was hard'],
       ],
     },
@@ -374,7 +374,7 @@ export const HACKATHON = {
     { title: 'Cost', text: 'The size and start-up time the shell adds' },
     { title: 'Clashes', text: 'Native libraries that don’t fit together' },
   ],
-  note: 'Four developers, Dev 1 to Dev 4, one on each part. None of them works on these apps today, so access is sorted the week before: repo access, test accounts, a login set up for the shell, and every part running on a laptop. While the others get their apps running, Dev 4 builds the stubs, so a late access never blocks anyone. Each owning team gives a one-hour walkthrough on day 1 morning and stays on call. The shell uses Perks’ React Native version, so Perks’ screens drop in without upgrades. Food comes in on day 2 by the route Style proved on day 1. If time is left: an iOS build from CI, or a Scan tab that shows the list.',
+  note: 'Four developers, Dev 1 to Dev 4, one on each part. None of them works on these apps today, so access is sorted the week before: repo access, test accounts, a login set up for the shell, and every part running on a laptop. While the others get their apps running, Dev 4 builds the stubs, so a late access never blocks anyone. Each owning team gives a one-hour walkthrough on day 1 morning and stays on call. The shell uses Perks’ React Native version, so Perks’ screens drop in without upgrades. Style may need an upgrade to match, which day 1 shows. Food comes in on day 2 through the shell’s own web view, using the session handover Style proved on day 1. If time is left: an iOS build from CI, or a Scan tab that shows the list.',
 };
 
 export const STEPS = [
@@ -391,7 +391,7 @@ export const STEPS = [
   {
     id: 'tech', act: 'merge', label: 'Technology',
     title: 'One shell, four modules',
-    text: 'Don’t throw away four working apps. Three are already React Native, and Food and Style are mobile apps that show their websites in a web view. So each becomes a module inside one React Native shell, which does once what all four need: login, navigation, design system, networking and analytics.',
+    text: 'Don’t throw away four working apps. Style, Perks and Scan are already React Native, so each moves into one React Native shell as a package. Food’s Flutter app only shows its website, so the shell shows that website itself. The shell does once what all four need: login, navigation, design system, networking and analytics.',
   },
   {
     id: 'arch', act: 'merge', label: 'Architecture',
@@ -439,10 +439,10 @@ export const STEPS = [
   },
   {
     id: 'style', act: 'app', label: 'Style',
-    title: 'The Style website, reused in a web view',
-    text: 'This is the Style website’s own product page, in a web view inside the one app. It gets its sign-in from the shell, and tells the shell when something goes in the bag. Turn off “Shared sign-in” to see what happens if the apps are just bundled together.',
+    title: 'The Style app, moved in as a package',
+    text: 'This is the Style app, inside the one app as a package. Its web view still shows the Style website’s own product page. It gets its sign-in from the shell, and tells the shell when something goes in the bag. Turn off “Shared sign-in” to see what happens if the apps are just bundled together.',
     demo: 'A React component that gets a token from the mock API',
-    real: 'The Style website in a web view in the React Native shell, given the shell’s session and talking to it through one set of messages',
+    real: 'Style’s React Native app as a package in the shell. Its web view shows the Style website, given the shell’s session, and passes the website’s messages to the shell',
     uses: ['bus', 'modules', 'api', 'identity'],
     merge: [
       { name: 'Style', now: 'Its own app. Uses the shared login, but keeps its own session.', together: 'Its screens run inside the one app, already signed in.' },
@@ -450,7 +450,7 @@ export const STEPS = [
       { name: 'Perks', now: 'Offers are kept apart from the Style app.', together: 'An activated offer shows on the matching product page.' },
     ],
     needs: [
-      'The Style website shown in the shell’s web view, without its own login and navigation',
+      'Style’s app published as a package, without its own login and start screen, on the shell’s React Native version',
       'The shell’s design system used, so its pages look like the rest of the app',
       'One agreed set of messages between the websites and the shell',
       'Tokens that only the Style service accepts, given out by the app API',

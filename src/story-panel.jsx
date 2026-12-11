@@ -198,8 +198,9 @@ export function ShellBuild({ from, to, hold = 600 }) {
             </g>
           ))}
 
-          {/* Where the marker points at both apps that only frame a website */}
-          <rect className="sb-hit" x={X(0)} y="4" width={X(1) + W - X(0)} height="206" data-mark="sb-wraps-web" />
+          {/* Where the marker points: the Flutter app, and the three React Native apps */}
+          <rect className="sb-hit" x={X(0)} y="4" width={W} height="206" data-mark="sb-card-food" />
+          <rect className="sb-hit" x={X(1)} y="4" width={X(3) + W - X(1)} height="206" data-mark="sb-cards-rn" />
 
           {/* The new shell: a tab for each part, and what every part shares */}
           <g className="shell">
@@ -231,12 +232,19 @@ export function ShellBuild({ from, to, hold = 600 }) {
             </g>
           </g>
 
-          {/* Food and Style stay on the web, and load into their web views */}
+          {/* Food and Style stay on the web: Food's loads into the shell's web view, Style's into its package's */}
           <g className="band" data-mark="sb-band">
             <rect x="11" y="5" width="470" height="99" rx="14" />
             <text x="24" y="22">{TECH.build.web}</text>
           </g>
-          {apps.map((a, i) => a.how === 'web' && (
+          {apps.map((a, i) => a.site && (
+            <g key={a.app} className="site" data-app={a.app}>
+              <rect x={X(i) + 6} y="30" width={W - 12} height="68" rx="12" />
+              <text className="k-name" x={X(i) + W / 2} y="59">{a.site}</text>
+              <text className="k-sub" x={X(i) + W / 2} y="81">{a.url}</text>
+            </g>
+          ))}
+          {apps.map((a, i) => a.url && (
             <g key={a.app} className="link" style={{ '--i': i }}>
               <line x1={X(i) + 36} y1="98" x2={X(i) + 36} y2="158" />
               <circle className="msg" cx={X(i) + 36} cy="98" r="4.5" />
@@ -244,7 +252,7 @@ export function ShellBuild({ from, to, hold = 600 }) {
             </g>
           ))}
 
-          {/* What customers use: kept. Perks and Scan move into their tabs as packages */}
+          {/* What customers use: kept. Style, Perks and Scan move into their tabs as packages */}
           {apps.map((a, i) => (
             <g key={a.app} className={`keep ${a.how}`} data-app={a.app} data-mark={`sb-keep-${a.app}`} style={{ '--i': i }}>
               <rect x={X(i) + 6} y="30" width={W - 12} height="68" rx="12" />

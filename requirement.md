@@ -25,7 +25,7 @@ The owner is taking part in a hackathon about joining several shopping services 
 | App | Built with | In the one app |
 |---|---|---|
 | Food | A Flutter app whose main screen is a web view showing the Food website, written in React | A web view in the shell, showing the same website. The Flutter app is replaced, not embedded. |
-| Style | A React Native app whose main screen is a web view showing the Style website, written in React | A web view in the shell, showing the same website |
+| Style | A React Native app whose main screen is a web view showing the Style website, written in React | A package in the shell: its own app, with its web view showing the same website. The owner chose this on 11 December 2026, in place of a web view in the shell |
 | Perks | React Native | A package in the shell, with its own screens |
 | Scan | React Native | A package in the shell, with its own screens and scanner |
 
@@ -91,7 +91,7 @@ The demo has two modes.
 | Act | Steps | Phone | Panel |
 |---|---|---|---|
 | 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login, each labelled with what it is built with. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, past orders that never reach the store. What the business runs into. |
-| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. A diagram in five stages, which plays in turn and can be replayed stage by stage: today's four apps, each with its own APK, IPA and app ID; what is kept (the Food and Style websites, the Perks and Scan screens) and what is removed (Food's Flutter app, Style's React Native app, and the login and navigation around Perks and Scan); the new React Native shell with a tab for each part and what they all share; Perks and Scan moving in as packages while Food and Style load from their URLs into web views; and one APK and IPA under one app ID, with the other three retiring. The presentation gives each of the last four stages its own beat. Three ways to build it, with “One shell, four modules” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
+| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. A diagram in five stages, which plays in turn and can be replayed stage by stage: today's four apps, each with its own APK, IPA and app ID; what is kept (the Food website, and the Style, Perks and Scan apps) and what is removed (Food's Flutter app, and each React Native app's own login and start screen); the new React Native shell with a tab for each part and what they all share; Style, Perks and Scan moving in as packages, Style with its own web view loading the Style website, while Food's website loads into the shell's web view; and one APK and IPA under one app ID, with the other three retiring. The presentation gives each of the last four stages its own beat. Three ways to build it, with “One shell, four modules” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
 | 3 One app | Home, Plan, Style, Perks, Scan | The one app, as described below | As described below |
 | 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four module teams, and how business, development and QA each work, with the rhythm they share. Five phases, and five risks with a plan for each. |
 
@@ -103,7 +103,7 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 |---|---|
 | Home | Greet the customer, show their plan, four picked products, their Perks balance and one offer. All of it comes from one request. |
 | Plan | List four products from Food and Style together, each with the reason it was picked. Food items go on the list for the store. Style items open the Style screen. |
-| Style | Show the Style website's product page, in a web view inside the one app. With shared sign-in on, the module gets a token through the shell, the customer is already signed in, and their saved size is chosen if the product comes in it. With it off, the module asks them to sign in again. Adding to the bag updates the count in the app. |
+| Style | Show the Style app as a package inside the one app, with its web view showing the Style website's product page. With shared sign-in on, the module gets a token through the shell, the customer is already signed in, and their saved size is chosen if the product comes in it. With it off, the module asks them to sign in again. Adding to the bag updates the count in the app. |
 | Perks | Show the balance and the offers. An activated offer must take effect on Scan, and show on the matching Style product page. |
 | Scan | Scan an item by tapping it, show its price and any offer, tick off the shopping list, then finish and add the money back to the balance. |
 
@@ -138,10 +138,10 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 
 | Layer | In this demo | In a real app |
 |---|---|---|
-| App screens | React 19 in the browser | A React Native shell. Perks and Scan move in as packages, and the Food and Style websites open in web views |
+| App screens | React 19 in the browser | A React Native shell. Style, Perks and Scan move in as packages, and the Food website opens in the shell's web view |
 | App API | Vercel functions in `api/` | One API in front of the existing services |
 | Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
-| Style module | A React component inside the phone | The Style website in a web view in the shell |
+| Style module | A React component inside the phone | Style's React Native app as a package, showing the Style website in its own web view |
 | Shared sign-in | A random token that nothing checks | The shell's login, swapped by the app API for a token only one service accepts |
 | Scanning | Tapping a product | The Scan app's own scanner, moved into the shell |
 
@@ -268,7 +268,7 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 2c. Done, not yet reviewed: light and dark themes, the Technology diagram of four store files becoming one, what each app is built with in act 1, and X-ray labels that say how each part arrives.
 2d. Done, not yet reviewed: the presentation. A laptop now opens on focused beats with hand-drawn marks and slides between them, and the full page became Explore.
 2e. Done, not yet reviewed, after the owner's review on 10 December 2026: Food is shown as online orders with past orders, not a shopping list. The stacks beat notes all four apps, the design phone shows real tabs, "moments" is highlighted, all four teams are underlined, a new beat and Explore section show how business, development and QA work, and the theme change is animated.
-2f. Done, not yet reviewed, after the owner asked on 11 December 2026 for the packaging to be clear: the Technology diagram now shows, stage by stage, what is kept and removed from each app, how the shell is built, how each part plugs in, and the one app in the stores. Style's React Native app is shown as removed, like Food's Flutter app.
+2f. Done, not yet reviewed, after the owner asked on 11 December 2026 for the packaging to be clear: the Technology diagram now shows, stage by stage, what is kept and removed from each app, how the shell is built, how each part plugs in, and the one app in the stores. On the same day the owner chose to keep Style's React Native app as a package, like Perks and Scan, so only Food's Flutter app is removed. Technology, the Style step and beat, X-ray labels, the roadmap and the hackathon plan were changed to match.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
 4. Done: pull request 1 was merged into `main` on 10 December 2026.
 5. Once the owner agrees, deploy to Vercel.

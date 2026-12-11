@@ -103,8 +103,11 @@ const ALL_BEATS = [
     id: 'strip', act: 'merge', layout: 'visual', visual: 'build-strip', step: 'tech', wait: 3500, // shows today for 2.2s, then strips
     kicker: 'Technology · 1 of 4',
     title: 'Keep what customers use. *Remove* the rest.',
-    text: 'Food’s and Style’s apps only frame their websites, so the apps go. Perks and Scan keep their screens, not their own login.',
-    marks: [{ target: 'sb-wraps-web', shape: 'underline', note: 'both apps go: only their websites stay', side: 'bottom' }],
+    text: 'Food’s Flutter app only frames its website, so it goes. Style, Perks and Scan keep their apps, and lose only their own login.',
+    marks: [
+      { target: 'sb-card-food', shape: 'underline', note: 'only the Flutter app goes', side: 'bottom' },
+      { target: 'sb-cards-rn', shape: 'underline', note: 'three React Native apps, kept', side: 'bottom' },
+    ],
   },
   {
     id: 'shell', act: 'merge', layout: 'visual', visual: 'build-shell', step: 'tech', wait: 2900,
@@ -117,10 +120,10 @@ const ALL_BEATS = [
     id: 'plug', act: 'merge', layout: 'visual', visual: 'build-plug', step: 'tech', wait: 2800,
     kicker: 'Technology · 3 of 4',
     title: 'Plug them in, *two ways*',
-    text: 'Perks and Scan are built in as packages. Food and Style load their websites into a web view, so they still ship without a store release.',
+    text: 'Style, Perks and Scan are built in as packages. Food’s website loads into the shell’s web view. Both websites still ship without a store release.',
     marks: [
-      { target: 'sb-web-food', shape: 'circle', note: 'its own URL, at run time', side: 'bottom', dy: 50 },
-      { target: 'sb-keep-perks', shape: 'circle', note: 'an npm package, built in', side: 'bottom', dy: 50 },
+      { target: 'sb-web-food', shape: 'circle', note: 'the shell’s web view', side: 'bottom', dy: 50 },
+      { target: 'sb-keep-style', shape: 'circle', note: 'a package, with its own web view', side: 'bottom', dy: 50, dx: 130 },
     ],
   },
   {
@@ -137,7 +140,7 @@ const ALL_BEATS = [
     id: 'repos', act: 'merge', layout: 'visual', visual: 'repos', step: 'tech', wait: 1600,
     kicker: 'Technology',
     title: 'Every team keeps its *repo*',
-    text: 'Perks and Scan publish versioned packages. Food and Style keep deploying their websites. A new shell repo pins them and builds the app.',
+    text: 'Style, Perks and Scan publish versioned packages. Food and Style keep deploying their websites. A new shell repo pins the packages and builds the app.',
     marks: [
       { target: 'repo-out', shape: 'circle', note: 'one build, one signing key', side: 'bottom' },
       { target: 'repo-scan', shape: 'none', note: 'pinned versions, not copied code', side: 'bottom' },
@@ -154,7 +157,7 @@ const ALL_BEATS = [
     id: 'contract', act: 'merge', layout: 'visual', visual: 'contract', step: 'tech', wait: 1500,
     kicker: 'Technology',
     title: 'One SDK, two ways in',
-    text: 'The shell offers a small set of calls. Perks and Scan make them directly. Food and Style make the same calls from their web view.',
+    text: 'The shell offers a small set of calls. Style, Perks and Scan make them directly. Food’s website makes the same calls from its web view.',
     marks: [{ target: 'ct-sdk', shape: 'underline', note: 'the only thing every team shares', side: 'bottom' }],
   },
   {
@@ -198,7 +201,7 @@ const ALL_BEATS = [
     id: 'style', act: 'app', layout: 'phone', phone: 'style', step: 'style', wait: 1300,
     kicker: 'Style',
     title: 'The Style shop, already signed in',
-    points: ['The same Style website its app shows today, in a web view', 'The shell hands over the session', 'Her saved size is already chosen'],
+    points: ['Style’s own app, moved in as a package', 'Its web view is signed in by the shell', 'Her saved size is already chosen'],
     marks: [{ target: 'signed-in', shape: 'circle', note: 'no second login', side: 'right' }],
   },
   {

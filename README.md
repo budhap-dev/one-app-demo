@@ -57,11 +57,11 @@ Use **Next** or the left and right arrow keys to move through the 13 steps.
 |---|---|---|---|
 | 1 Today | Four apps | Open Food and add to the basket. Open Perks and activate an offer. Then open Style and Scan. | Four apps, one login, and nothing else shared. Watch the problems light up. |
 | 2 Bring them together | Design | Let the four icons merge | Organise around what customers do, not around the four teams. |
-| | Technology | Let the diagram play its five stages: keep and remove, build the shell, plug them in, ship. Press a stage to go back to it. Point at the recommended option | Keep what customers use and remove the apps around it: Food’s Flutter app and Style’s React Native app go, their websites stay. A new React Native shell holds what all four share. Perks and Scan are built in as packages, and Food and Style load into web views. |
+| | Technology | Let the diagram play its five stages: keep and remove, build the shell, plug them in, ship. Press a stage to go back to it. Point at the recommended option | Keep what customers use. Only Food’s Flutter app goes, and its website stays. A new React Native shell holds what all four share. Style, Perks and Scan are built in as packages, Style with its own web view, and Food’s website loads into the shell’s web view. |
 | | Architecture | Press **Today**, then **One app** | One front door, services unchanged, events instead of wiring. |
 | 3 One app | Home | Switch from Maya to Owen, then back | One request decides the whole home screen. |
 | | Plan | Add the sun cream to the list | Food and Style products in one plan, each with a reason. |
-| | Style | Choose a size and add to bag, then turn off **Shared sign-in** | The Style website is reused in a web view, signed in through the shell. |
+| | Style | Choose a size and add to bag, then turn off **Shared sign-in** | Style’s own app moves in as a package. Its web view shows the Style website, signed in through the shell. |
 | | Perks | Activate the sun cream perk | The Perks app’s own screens move in as they are. |
 | | Scan | Scan the sun cream and milk, then finish | The list and the perk follow the customer into the store. |
 | 4 Make it better | Recommendations, Data, Maintainability, Roadmap | Let each step animate | Picks across all shops, one stream of events, teams that ship behind their own flags, and five phases to get there, with a plan for each risk. |
@@ -77,10 +77,10 @@ Two strong extras in act 3:
 
 | Part | In this demo | In a real app |
 |---|---|---|
-| App screens | React in a browser | A React Native shell. Perks and Scan move in as packages, and the Food and Style websites open in web views |
+| App screens | React in a browser | A React Native shell. Style, Perks and Scan move in as packages, and the Food website opens in the shell’s web view |
 | App API | Vercel functions in `api/` | One API in front of the existing services |
 | Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
-| Style module | A React component inside the phone | The Style website in a web view in the shell |
+| Style module | A React component inside the phone | Style’s React Native app as a package, showing the Style website in its own web view |
 | Shared sign-in | A random token that nothing checks | The shell’s login, swapped by the app API for a token only one service accepts |
 | Scanning | Tapping a product | The Scan app’s own scanner, moved into the shell |
 | Data | `shared/data.js` | The live services |
