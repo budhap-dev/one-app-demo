@@ -105,7 +105,15 @@ function layout(mark, r, size, ns) {
     const top = side === 'top';
     to = [cx + dx * 0.25, top ? r.y - padY : r.y + r.h + padY];
     x = clampX(cx + dx - textW / 2, textW);
-    y = clampY(top ? to[1] - 62 - textH + dy : to[1] + 50 + dy);
+    const want = top ? to[1] - 62 - textH + dy : to[1] + 50 + dy;
+    y = clampY(want);
+    // On a short screen there may be no room above or below. A note pushed
+    // back over its own circle or underline would hide it, so it is left out.
+    if (y !== want && shape) {
+      const [mx0, mx1] = mark.shape === 'circle' ? [cx - shape.rx, cx + shape.rx] : [r.x, r.x + r.w];
+      const [my0, my1] = mark.shape === 'circle' ? [cy - shape.ry, cy + shape.ry] : [r.y + r.h, r.y + r.h + padY];
+      if (x < mx1 && x + textW > mx0 && y < my1 && y + textH > my0) return { shape };
+    }
     anchor = 'start';
     from = [x + textW / 2, top ? y + textH + 4 : y - 6];
   }

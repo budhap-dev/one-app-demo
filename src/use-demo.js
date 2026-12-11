@@ -87,8 +87,12 @@ export function useDemo({ syncAddress = true } = {}) {
 
   // Act 1: four separate apps.
   const openApp = (id) => {
-    // Scan also shows that a perk activated in Perks can't be seen there.
-    setToday((t) => withPain(withPain({ ...t, open: id }, OPENING_PAIN[id]), id === 'scan' && t.active.length ? 'perk' : null));
+    // Scan also shows that a perk activated in Perks can't be seen there,
+    // and a second app asking for the same login shows the sign-in problem.
+    setToday((t) => {
+      const again = t.signedIn.length && !t.signedIn.includes(id) ? 'signin' : null;
+      return withPain(withPain(withPain({ ...t, open: id }, OPENING_PAIN[id]), id === 'scan' && t.active.length ? 'perk' : null), again);
+    });
     ping([id]);
   };
   const closeApp = () => setToday((t) => ({ ...t, open: null }));

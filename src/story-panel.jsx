@@ -203,14 +203,14 @@ export function ShellBuild({ from, to, hold = 600 }) {
           <rect className="sb-hit" x={X(1)} y="4" width={X(3) + W - X(1)} height="206" data-mark="sb-cards-rn" />
           <rect className="sb-hit" x={X(1)} y="158" width={X(3) + W - X(1)} height="80" data-mark="sb-slots-pkg" />
 
-          {/* The new shell: a tab for each part, and what every part shares */}
+          {/* The new shell: a place for each part (Food has no tab), and what every part shares */}
           <g className="shell">
             <rect className="shell-frame" x="6" y="122" width="948" height="176" rx="18" />
             <text className="shell-name" x="940" y="146" data-mark="sb-shell"><tspan className="nm">{shell.name}</tspan>{`  ${shell.about}`}</text>
             {apps.map((a, i) => (
               <g key={a.app} className="slot">
                 <rect x={X(i)} y="158" width={W} height="80" rx="12" />
-                <text x={X(i) + W / 2} y="203">{appById[a.app].name} tab</text>
+                <text x={X(i) + W / 2} y="203">{a.slot || `${appById[a.app].name} tab`}</text>
               </g>
             ))}
             {apps.map((a, i) => a.how === 'web' && (
@@ -304,14 +304,14 @@ export function Repos() {
   );
 }
 
-/** What goes into the one APK and IPA, what is loaded at run time, and what is left out. */
+/** What goes into the one app build, what is loaded at run time, and what is left out. */
 export function Binary() {
   const { inside, outside, gone } = TECH.binary;
   const list = (items, offset) => items.map((b, i) => <li key={b.title} style={{ '--i': i + offset }}><b>{b.title}</b><span>{b.text}</span></li>);
   return (
     <div className="binary">
       <div className="bin-inside" data-mark="bin-inside">
-        <h4>In the one APK and IPA</h4>
+        <h4>In the one .aab and .ipa</h4>
         <ol>{list(inside, 0)}</ol>
       </div>
       <div className="bin-outside" data-mark="bin-outside"><h4>Loaded at run time</h4><ul>{list(outside, 4)}</ul></div>
@@ -379,7 +379,7 @@ function Tech({ demo }) {
         <p className="aside">{TECH.repos.note}</p>
       </div>
       <div className="card-list">
-        <h3>Inside the one APK and IPA</h3>
+        <h3>Inside the one .aab and .ipa</h3>
         <Binary />
       </div>
       <div className="card-list">
@@ -398,7 +398,7 @@ function Tech({ demo }) {
         <ol className="flow">
           {TECH.login.map((l, i) => <li key={l.who} style={{ '--i': i }}><b>{l.who}</b><span>{l.text}</span></li>)}
         </ol>
-        <p className="aside">In the one app, turn off <b>Shared sign-in</b> on the Style step to see what happens without this. {demo.switches.sharedSignIn ? 'It is on now.' : 'It is off now.'}</p>
+        <p className="aside">In the one app, turn off <b>Shared sign-in</b> on the Food or Style step to see what happens without this. {demo.switches.sharedSignIn ? 'It is on now.' : 'It is off now.'}</p>
       </div>
     </>
   );

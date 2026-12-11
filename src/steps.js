@@ -23,7 +23,7 @@ export const PAINS = [
   { id: 'signin', title: 'Signing in again and again', text: 'One login, but each app asks for it and keeps its own session.', hint: 'Open two apps' },
   { id: 'picks', title: 'Picks from one shop only', text: 'Each app suggests only its own products, from its own data.', hint: 'Open Food' },
   { id: 'perk', title: 'Perks out of sight', text: 'An offer activated in Perks shows in no other app: not in Food, Style or Scan.', hint: 'Activate a perk, then open Style or Scan' },
-  { id: 'list', title: 'Past orders never reach the store', text: 'Food knows what she orders every week. Scan, in the store, can’t see it, so its list starts empty.', hint: 'Look at Order again in Food, then open Scan' },
+  { id: 'list', title: 'Past orders never reach the store', text: 'Food knows what is ordered every week. Scan, in the store, can’t see it, so its list starts empty.', hint: 'Look at Order again in Food, then open Scan' },
 ];
 
 export const BUSINESS_PAINS = [
@@ -68,14 +68,14 @@ export const TECH = {
   /** The Technology diagram, in five stages: what is kept and removed, the new shell, how each part plugs in, and the one app in the stores. */
   build: {
     stages: [
-      { id: 'today', label: 'Today', text: 'Four apps, each with its own APK, IPA and app ID. In each, what customers use sits inside an app around it.' },
+      { id: 'today', label: 'Today', text: 'Four apps, each with its own store builds and app ID. In each, what customers use sits inside an app around it.' },
       { id: 'strip', label: 'Keep and remove', text: 'Keep what customers use: the Food website, and the Style, Perks and Scan apps. Remove what the one app will do once for all of them: each app’s own login and start screen. Food’s Flutter app only frames its website, so it goes completely.' },
-      { id: 'shell', label: 'Build the shell', text: 'A new React Native app, shell-app, owned by a platform team and on Perks’ React Native version. It holds what every part shares, and has a tab ready for each part.' },
+      { id: 'shell', label: 'Build the shell', text: 'A new React Native app, shell-app, owned by a platform team and on Perks’ React Native version. It holds what every part shares, with tabs ready for Style, Perks and Scan. Food’s website will open from Home and the plan.' },
       { id: 'plug', label: 'Plug them in', text: 'Style, Perks and Scan are built in as npm packages. Style’s package keeps its own web view, which loads the Style website. Food’s website loads into the shell’s web view. Both websites stay on the web, signed in by the shell, so they still ship any day.' },
-      { id: 'ship', label: 'Ship one app', text: 'The shell builds one APK and one IPA under the busiest app’s ID, so its customers just update. The other three apps send customers to it in a last update, then close.' },
+      { id: 'ship', label: 'Ship one app', text: 'The shell builds one .aab and one .ipa under the busiest app’s ID, so its customers just update. The other three apps send customers to it in a last update, then close.' },
     ],
     apps: [
-      { app: 'food', keep: 'Food website', keepSub: 'React', wrap: 'Flutter app', wrapSub: 'a frame, and its own login', how: 'web', url: 'food.shop.example' },
+      { app: 'food', keep: 'Food website', keepSub: 'React', wrap: 'Flutter app', wrapSub: 'a frame, and its own login', how: 'web', url: 'food.shop.example', slot: 'Web view, from Home' },
       { app: 'style', keep: 'Style app', keepSub: 'React Native + web view', wrap: 'Its own login', wrapSub: 'and its start screen', how: 'package', pkg: '@shop/style', site: 'Style website', url: 'style.shop.example' },
       { app: 'perks', keep: 'Perks screens', keepSub: 'React Native', wrap: 'Its own login', wrapSub: 'and its own tabs', how: 'package', pkg: '@shop/perks' },
       { app: 'scan', keep: 'Scan screens', keepSub: 'and its scanner', wrap: 'Its own login', wrapSub: 'and its own list', how: 'package', pkg: '@shop/scan' },
@@ -158,7 +158,7 @@ export const TECH = {
       { call: 'token(service)', text: 'A token for one service' },
       { call: 'open(route, params)', text: 'Go to any screen, in any part' },
       { call: 'list.add(item)', text: 'Add to the one shared list' },
-      { call: 'perks.active()', text: 'The perks she has turned on' },
+      { call: 'perks.active()', text: 'The perks the customer has turned on' },
       { call: 'track(event, props)', text: 'One event stream' },
     ],
     native: {
@@ -182,7 +182,7 @@ export const TECH = {
       title: 'Food: the shell’s web view',
       text: 'The same calls, sent as messages across the web view',
       code: [
-        '// shell-app: the Food tab',
+        '// shell-app: the Food screen',
         '<WebView',
         '  source={{ uri: FOOD_URL }}',
         '  injectedJavaScriptBeforeContentLoaded={',
@@ -422,7 +422,7 @@ export const STEPS = [
   },
   {
     id: 'plan', act: 'app', label: 'Plan',
-    title: 'Food and clothing in one list',
+    title: 'Food and clothing in one plan',
     text: 'The customer sees one plan, even though two separate services sell the products. Each product says why it was picked.',
     demo: 'A simple points score over mock shopping history',
     real: 'A recommendation service using real history, with the customer’s consent',
@@ -488,7 +488,7 @@ export const STEPS = [
     merge: [
       { name: 'Perks', now: 'Its own app, opened only to check the balance.', together: 'Its screens move into the one app, over the same loyalty service.' },
       { name: 'Scan', now: 'Offers and shopping in store are handled apart.', together: 'An offer activated here counts on the next scan.' },
-      { name: 'Style', now: 'Offers and the Style app are handled apart.', together: 'The same offer shows on the matching product page.' },
+      { name: 'Food, Style', now: 'Offers are handled apart from both shops.', together: 'The same offer shows on the matching product page.' },
     ],
     needs: [
       'An API over the existing loyalty service for balance, offers and activation',
@@ -505,7 +505,7 @@ export const STEPS = [
     uses: ['api', 'food', 'till', 'perks'],
     merge: [
       { name: 'Scan', now: 'A separate app with its own list, not linked to Food’s orders or to Perks.', together: 'Part of the one app. It ticks off the list as you scan.' },
-      { name: 'Food', now: 'Its past orders stay in the Food app. The store never sees them.', together: 'What she orders often, and the plan, go on the list she takes into the store.' },
+      { name: 'Food', now: 'Its past orders stay in the Food app. The store never sees them.', together: 'What is ordered often, and the plan, go on the list taken into the store.' },
       { name: 'Perks', now: 'Money back is shown in its own app.', together: 'Money back is added as soon as you finish.' },
     ],
     needs: [

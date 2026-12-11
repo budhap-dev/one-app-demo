@@ -42,7 +42,7 @@ The audience is a mix of business sponsors and engineers, probably watching on a
 |---|---|---|
 | Q1 | Could loyalty and in-store scanning live in one cross-platform app, such as React Native? What can be reused, and what must be rebuilt? | Perks and Scan |
 | Q2 | How could customer data from several services build a profile and recommend what to show next? | Home and Plan |
-| Q3 | How could the existing apps’ screens be reused inside one app, instead of being rebuilt? | Technology and Style |
+| Q3 | How could the existing apps’ screens be reused inside one app, instead of being rebuilt? | Technology, Food and Style |
 | Q4 | What makes one app worth having, and how is it kept healthy over time? | Act 4 |
 
 ## 3. Names used in the demo
@@ -56,7 +56,7 @@ All invented. Use these in place of any real name.
 | Style | The clothing app |
 | Perks | The loyalty app |
 | Scan | The app for scanning items in store |
-| Shell | The new app that holds the four as modules |
+| Shell | The new React Native app that holds the four: Style, Perks and Scan as packages, and Food's website in its web view |
 | Plan | A themed set of products, such as "A week in the sun" |
 | Maya, Owen, Leila | The three customers |
 
@@ -86,14 +86,14 @@ The demo has two modes.
 
 ### The story
 
-13 steps in four acts. The panel shows the act and its steps, a progress bar and a Next button. The left and right arrow keys move through all 13.
+14 steps in four acts. The panel shows the act and its steps, a progress bar and a Next button. The left and right arrow keys move through all 14.
 
 | Act | Steps | Phone | Panel |
 |---|---|---|---|
 | 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login, each labelled with what it is built with. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, past orders that never reach the store. What the business runs into. |
-| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. A diagram in five stages, which plays in turn and can be replayed stage by stage: today's four apps, each with its own APK, IPA and app ID; what is kept (the Food website, and the Style, Perks and Scan apps) and what is removed (Food's Flutter app, and each React Native app's own login and start screen); the new React Native shell with a tab for each part and what they all share; Style, Perks and Scan moving in as packages, Style with its own web view loading the Style website, while Food's website loads into the shell's web view; and one APK and IPA under one app ID, with the other three retiring. The presentation gives each of the last four stages its own beat. Three ways to build it, with “One shell, four modules” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
+| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the four parts drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. A diagram in five stages, which plays in turn and can be replayed stage by stage: today's four apps, each with its own store builds and app ID; what is kept (the Food website, and the Style, Perks and Scan apps) and what is removed (Food's Flutter app, and each React Native app's own login and start screen); the new React Native shell, with tabs for Style, Perks and Scan, a web view opened from Home for Food, and what they all share; Style, Perks and Scan moving in as packages, Style with its own web view loading the Style website, while Food's website loads into the shell's web view; and one .aab and one .ipa under one app ID, with the other three retiring. The presentation gives each of the last four stages its own beat. Three ways to build it, with “One shell, four apps inside” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
 | 3 One app | Home, Plan, Food, Style, Perks, Scan | The one app, as described below | As described below |
-| 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four module teams, and how business, development and QA each work, with the rhythm they share. Five phases, and five risks with a plan for each. |
+| 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four service teams, and how business, development and QA each work, with the rhythm they share. Five phases, and five risks with a plan for each. |
 
 The wording for every step is in `src/steps.js`. The example measures in Data are made up, and each tile is marked “Example”. Events in Data use a coded customer ID, never a name.
 
@@ -165,7 +165,7 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | `api/*.js` | One small Vercel function per endpoint |
 | `src/use-demo.js` | All state and actions |
 | `src/api.js` | Sends requests, with the offline fallback |
-| `src/phone.jsx` | The one app's screens, including the Style module |
+| `src/phone.jsx` | The one app's screens, including the Food website and the Style package |
 | `src/story-phone.jsx` | The phone in acts 1 and 2: the four apps, then the merge |
 | `src/panel.jsx` | The controls, story navigation, map and request list |
 | `src/story-panel.jsx` | The panel in acts 1, 2 and 4: maps, diagrams, cards and animations |
@@ -197,15 +197,17 @@ Every successful response includes `trace`, a list of the services involved. The
 - The server works out the total itself in `/api/finish`. The app never sends a price.
 - The server keeps nothing between requests, so the browser holds the list, bag, trolley and balance.
 
-### Events from the Style module to the shell
+### Events from the websites to the shell
 
-These show in the request list as "Event". In the demo they are only logged. In a real app they would go through the shell's event bus.
+These show in the request list as "Event". In the demo they are only logged. In a real app the Food website would send them through `@shop/shell-sdk` over postMessage, and the Style package would pass its website's on.
 
-| Event | Meaning |
-|---|---|
-| `token-needed` | The module asks the shell for a Style token |
-| `added-to-bag` | A product and size were added |
-| `signed-in-again` | Shared sign-in is off, and the customer signed in by hand |
+| Event | From | Meaning |
+|---|---|---|
+| `session-needed` | Food website | The website asks the shell for the customer's session |
+| `added-to-list` | Food website | A product went on the one shared list |
+| `token-needed` | Style package | The package asks the shell for a Style token |
+| `added-to-bag` | Style package | A product and size were added |
+| `signed-in-again` | Either | Shared sign-in is off, and the customer signed in by hand |
 
 ## 7. Look and wording
 
@@ -226,14 +228,15 @@ These were design choices, so the owner can change them.
 | Check | Result |
 |---|---|
 | Mock API tests (`npm test`) | All 6 pass |
-| All 13 steps in headless Chromium, the four apps in act 1, the Style module with shared sign-in on and off, and X-ray view | Works, with no console errors |
+| All 14 steps in headless Chromium, the four apps in act 1, the Food website and Style package with shared sign-in on and off, and X-ray view | Works, with no console errors |
 | Laptop, tablet and phone sizes | Laid out correctly. On a phone the diagrams scroll sideways. |
 | API unreachable | Falls back to the browser copy |
 | `npm install` on the owner's computer | Works with Node 24 and npm 11. npm skips esbuild's install script, which does no harm |
 | Vite: `npm run dev`, hot reload and `npm run preview` | Works. Style and screen edits keep the demo's place, wording edits return to the same step, and the mock API answers in both modes |
 | Vercel deployment | Deployed from `main` with the Vercel CLI on 11 December 2026, to https://one-app-demo.vercel.app. The page, fonts and the functions in `api/` answer, and the presentation and the Style screen work there with no console errors |
 | Light and dark themes, at laptop and phone sizes, in headless Chromium | Works, with no console errors. The Technology diagram animates in both |
-| All 27 beats of the presentation, at 1440×900 and 1280×720, in light and dark, in headless Chromium | Works, with no console errors. Every mark draws and no note covers content. Keys, Explore and back, tapping the live phone, and links to a beat all work |
+| All 35 beats of the presentation, at 1440×900 and 1280×720, in light and dark, in headless Chromium | Works, with no console errors. Every mark draws and no note covers content. Keys, Explore and back, tapping the live phone, and links to a beat all work |
+| Text contrast on all 14 steps and 35 beats, in light and dark, and on the callouts in act 1 | All text meets WCAG AA (4.5 to 1, or 3 to 1 for large text), except the disabled arrow at the start and end of the presentation |
 | The presentation at phone size | Fits with no sideways scrolling. Notes are hidden |
 | Safari, Firefox and a real phone | **Not checked** |
 
@@ -274,6 +277,8 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 2f. Done, not yet reviewed, after the owner asked on 11 December 2026 for the packaging to be clear: the Technology diagram now shows, stage by stage, what is kept and removed from each app, how the shell is built, how each part plugs in, and the one app in the stores. On the same day the owner chose to keep Style's React Native app as a package, like Perks and Scan, so only Food's Flutter app is removed. Technology, the Style step and beat, X-ray labels, the roadmap and the hackathon plan were changed to match.
 2g. Done, not yet reviewed, after the owner asked on 11 December 2026 for the live demo to match the new approach: act 3 now shows both ways of plugging in. Food products open Food's website in the shell's web view (a new Food screen, Explore step and beat), signed in by the shell, and adding to the list there sends the shell a message. The Explore map now shows the packages and the web view apart. Everywhere else, "module" was changed to say what each app becomes: the Food website or a package (the options, sign-in, data, teams, roles and risks), and the data step's events now name the app each one came from.
 2h. Done, not yet reviewed, after the owner asked on 11 December 2026: the switches in Explore show only on the steps where they change something, and none show in acts 1 and 2. A changed switch stays in view in the one app.
+2i. Done, not yet reviewed, after the owner asked on 11 December 2026: scanning the same item again adds to its line in the trolley, with a count, instead of adding a new line.
+2j. Done, not yet reviewed, after the owner asked on 11 December 2026 for everything to be checked: the act 1 callouts had purple text on a dark background, and are now white. Faded boxes in the Explore map, and a few slightly faded labels, are now readable. Wording that was left from before the package approach was corrected: .aab instead of APK, tabs for Style, Perks and Scan only, Food's website opening from Home, and no fixed "she" or "her" for a customer who can be changed. Opening a second app in act 1 now counts as finding the sign-in problem, as its hint says.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
 4. Done: pull request 1 was merged into `main` on 10 December 2026.
 5. Done: the owner asked for it, and `main` was deployed to https://one-app-demo.vercel.app on 11 December 2026. On the same day the Vercel project was connected to the GitHub repository, so every merge to `main` now deploys to production, and every pull request gets its own preview link.
