@@ -227,7 +227,7 @@ export const DATA = {
 
 export const UPKEEP = {
   practices: [
-    { title: 'One repository, clear borders', text: 'Each module has its own folder and owners. Shared code goes through the platform team.' },
+    { title: 'Separate repos, clear borders', text: 'Each team keeps its own repo and owners. Shared code, such as the shell SDK, goes through the platform team.' },
     { title: 'Contract tests', text: 'Every request and event between shell, modules and app API is tested, so one team can’t quietly break another.' },
     { title: 'Release often, safely', text: 'Feature flags and over-the-air updates let a team ship screen and logic changes any day. Native changes ride a shared app release, rolled out to a few customers first.' },
     { title: 'Plumbing built once', text: 'Networking, analytics, crash reports and notifications, built once instead of four times.' },
@@ -254,6 +254,22 @@ export const UPKEEP = {
     { when: 'Every week', what: 'One app release, to a few customers first' },
     { when: 'Every two weeks', what: 'One planning for the shared parts' },
   ],
+  /** How a change reaches customers: it depends on what the change touches. */
+  releases: {
+    lanes: [
+      { id: 'web', what: 'Web app change', who: 'Food, Style', path: ['Merge in its own repo', 'Deploy to its URL', 'Live at next open'], when: 'Same day', undo: 'Redeploy the last build' },
+      { id: 'js', what: 'Screen or logic change', who: 'Perks, Scan, the shell', path: ['Publish the package', 'Bump it in shell-app', 'Over-the-air update'], when: 'Next day', undo: 'Roll the update back' },
+      { id: 'native', what: 'Native change', who: 'A new library, permission or React Native', path: ['Weekly train', 'Store review', 'Staged rollout'], when: '1 to 2 weeks', undo: 'Halt the rollout' },
+    ],
+    train: [
+      { day: 'Mon to Wed', what: 'Teams merge package bumps into shell-app' },
+      { day: 'Wednesday', what: 'Release branch cut. A late part rides next week’s train' },
+      { day: 'Thursday', what: 'Whole app tested. Each team signs off its part' },
+      { day: 'Friday', what: 'Submitted to Google Play and the App Store' },
+      { day: 'Next week', what: '1%, 10%, then everyone. Stopped if crashes rise' },
+    ],
+    note: 'Every change ships behind a feature flag, so the product owner chooses the day it goes live, and any part can be switched off without a release. Over-the-air updates only carry JavaScript built for the native version already installed, as both stores allow. An urgent native fix is cherry-picked onto the release branch and goes out on its own.',
+  },
 };
 
 export const ROADMAP = [
