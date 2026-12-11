@@ -92,32 +92,36 @@ function layout(mark, r, size, ns) {
   const { side = 'right', dx = 0, dy = 0 } = mark;
   const clampX = (x, w) => Math.min(Math.max(x, 12), size.w - w - 12);
   const clampY = (y) => Math.min(Math.max(y, 12), size.h - textH - 6);
+  // What the note must not cover: the circle, or the target and its underline.
+  const [mx0, mx1, my0, my1] = mark.shape === 'circle'
+    ? [cx - shape.rx, cx + shape.rx, cy - shape.ry, cy + shape.ry]
+    : [r.x, r.x + r.w, r.y, r.y + r.h + padY];
+  const covers = (x, y) => x < mx1 && x + textW > mx0 && y < my1 && y + textH > my0;
 
-  let to; let from; let x; let y; let anchor;
-  if (side === 'right' || side === 'left') {
-    const right = side === 'right';
-    to = [right ? r.x + r.w + padX : r.x - padX, cy];
-    x = clampX(right ? to[0] + 58 + dx : to[0] - 58 - textW + dx, textW);
-    y = clampY(cy - textH / 2 - 26 + dy);
-    anchor = 'start';
-    from = [right ? x - 8 : x + textW + 8, y + LINE * 0.55];
-  } else {
-    const top = side === 'top';
-    to = [cx + dx * 0.25, top ? r.y - padY : r.y + r.h + padY];
-    x = clampX(cx + dx - textW / 2, textW);
-    const want = top ? to[1] - 62 - textH + dy : to[1] + 50 + dy;
-    y = clampY(want);
-    // On a short screen there may be no room above or below. A note pushed
-    // back over its own circle or underline would hide it, so it is left out.
-    if (y !== want && shape) {
-      const [mx0, mx1] = mark.shape === 'circle' ? [cx - shape.rx, cx + shape.rx] : [r.x, r.x + r.w];
-      const [my0, my1] = mark.shape === 'circle' ? [cy - shape.ry, cy + shape.ry] : [r.y + r.h, r.y + r.h + padY];
-      if (x < mx1 && x + textW > mx0 && y < my1 && y + textH > my0) return { shape };
+  const place = (s, flipped) => {
+    // A flipped note mirrors its nudge, so it keeps the same distance from the mark.
+    const ndx = flipped && (s === 'left' || s === 'right') ? -dx : dx;
+    const ndy = flipped && (s === 'top' || s === 'bottom') ? -dy : dy;
+    if (s === 'right' || s === 'left') {
+      const right = s === 'right';
+      const to = [right ? r.x + r.w + padX : r.x - padX, cy];
+      const x = clampX(right ? to[0] + 58 + ndx : to[0] - 58 - textW + ndx, textW);
+      const y = clampY(cy - textH / 2 - 26 + dy);
+      return { to, x, y, from: [right ? x - 8 : x + textW + 8, y + LINE * 0.55] };
     }
-    anchor = 'start';
-    from = [x + textW / 2, top ? y + textH + 4 : y - 6];
-  }
-  return { shape, arrow: arrow(from, to, rnd), note: { x, y, lines, anchor, ns } };
+    const top = s === 'top';
+    const to = [cx + dx * 0.25, top ? r.y - padY : r.y + r.h + padY];
+    const x = clampX(cx + dx - textW / 2, textW);
+    const y = clampY(top ? to[1] - 62 - textH + ndy : to[1] + 50 + ndy);
+    return { to, x, y, from: [x + textW / 2, top ? y + textH + 4 : y - 6] };
+  };
+  // On a small screen there may be no room on the mark's side, and the note is
+  // pushed back over what it points at. It then tries the other side, and is
+  // left out if that doesn't fit either.
+  const other = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' }[side];
+  const spot = [place(side, false), place(other, true)].find((p) => !covers(p.x, p.y));
+  if (!spot) return { shape };
+  return { shape, arrow: arrow(spot.from, spot.to, rnd), note: { x: spot.x, y: spot.y, lines, anchor: 'start', ns } };
 }
 
 /** Draws the beat's marks once it has settled, then keeps them on their targets. */
@@ -131,6 +135,8 @@ export function Marks({ marks = [], root, wait = 900 }) {
     const measure = () => {
       const box = el.getBoundingClientRect();
       const size = { w: box.width, h: box.height };
+      // On a small window the beat can be wider than what shows, so notes are kept within what shows.
+      const seen = { w: Math.min(box.width, window.innerWidth - box.left), h: Math.min(box.height, window.innerHeight - box.top) };
       const ns = noteSize();
       setPlaced({
         size,
@@ -139,7 +145,7 @@ export function Marks({ marks = [], root, wait = 900 }) {
           if (!target) return null;
           const t = target.getBoundingClientRect();
           if (t.width === 0 && t.height === 0) return null;
-          return layout(m, { x: t.left - box.left, y: t.top - box.top, w: t.width, h: t.height }, size, ns);
+          return layout(m, { x: t.left - box.left, y: t.top - box.top, w: t.width, h: t.height }, seen, ns);
         }),
       });
     };
@@ -152,11 +158,13 @@ export function Marks({ marks = [], root, wait = 900 }) {
       watch.observe(el, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
       resize.observe(el);
       el.addEventListener('scroll', later, true);
+      window.addEventListener('resize', later);
     }, wait);
     return () => {
       clearTimeout(start); clearTimeout(begin); clearTimeout(timer);
       watch.disconnect(); resize.disconnect();
       el.removeEventListener('scroll', later, true);
+      window.removeEventListener('resize', later);
     };
   }, [marks, root, wait]);
 
