@@ -318,6 +318,12 @@ function Scan({ demo }) {
   const shelf = [...new Set([...data.products.filter((p) => p.store === 'food').map((p) => p.id), 'milk', 'bananas'])];
   const { trolley, done, list } = journey;
   const total = trolley.reduce((sum, t) => sum + t.price, 0);
+  // One line per product, in the order first scanned. A perk pays out once per offer, as the server works it out.
+  const lines = trolley.reduce((all, t) => {
+    const line = all.find((l) => l.id === t.id);
+    if (line) { line.qty += 1; line.price += t.price; line.perk = Math.max(line.perk, t.perk); } else all.push({ ...t, unit: t.price, qty: 1 });
+    return all;
+  }, []);
 
   if (done) {
     return (
@@ -361,8 +367,12 @@ function Scan({ demo }) {
         <h2>Your trolley</h2>
         {trolley.length === 0 && list.length === 0 && <p className="hint">Scanned items appear here with their price.</p>}
         <ul>
-          {trolley.map((t, i) => (
-            <li key={i}><span>{t.name}{t.perk > 0 && <em>{money(t.perk)} back in perks</em>}</span><b>{money(t.price)}</b></li>
+          {lines.map((l) => (
+            <li key={l.id}>
+              {l.qty > 1 && <b className="qty" key={l.qty} aria-label={`${l.qty} of`}>{l.qty}</b>}
+              <span>{l.name}{l.qty > 1 && <small>{l.qty} × {money(l.unit)}</small>}{l.perk > 0 && <em>{money(l.perk)} back in perks</em>}</span>
+              <b>{money(l.price)}</b>
+            </li>
           ))}
           {list.filter((id) => !trolley.some((t) => t.id === id)).map((id) => (
             <li key={id} className="todo"><span>{products[id].name}</span><i>On your list</i></li>

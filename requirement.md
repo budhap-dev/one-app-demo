@@ -106,7 +106,7 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | Food | Show the Food website's product page in the shell's web view, with its address. With shared sign-in on, the website gets the session through the shell and the customer is already signed in. With it off, the website asks them to sign in again. Adding to the list sends the shell a message, and the item goes on the one list that Scan takes into the store. |
 | Style | Show the Style app as a package inside the one app, with its web view showing the Style website's product page. With shared sign-in on, the package gets a token through the shell, the customer is already signed in, and their saved size is chosen if the product comes in it. With it off, the package asks them to sign in again. Adding to the bag updates the count in the app. |
 | Perks | Show the balance and the offers. An activated offer must take effect on Scan, and show on the matching Style product page. |
-| Scan | Scan an item by tapping it, show its price and any offer, tick off the shopping list, then finish and add the money back to the balance. |
+| Scan | Scan an item by tapping it, show its price and any offer, tick off the shopping list, then finish and add the money back to the balance. Scanning the same item again shows one line with its count and line total, and its perk once, as the server pays it. |
 
 ### Controls
 
