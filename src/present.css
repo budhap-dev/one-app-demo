@@ -165,16 +165,19 @@
 .b-visual .hack-demo ol { gap: 18px; } .b-visual .hack-demo li:not(:last-child)::after { right: -15px; font-size: 20px; }
 .b-visual .hack-demo li { padding: clamp(8px, 1.4vh, 14px) 16px; font-size: clamp(13px, 1.8vh, 15px); } .b-visual .hack-demo b { font-size: clamp(16px, 2.2vh, 19px); }
 .b-visual .hack-demo i { width: 26px; height: 26px; font-size: 14px; }
-.b-visual .hack-build, .b-visual .hack-skip { padding: clamp(10px, 1.6vh, 16px) 18px; }
-.b-visual .hack-build li, .b-visual .hack-skip li { font-size: clamp(13px, 1.85vh, 16px); }
-.b-visual .hack-build ul, .b-visual .hack-skip ul { gap: clamp(3px, .6vh, 6px); }
+.b-visual .hack-build, .b-visual .hack-fallback, .b-visual .hack-skip { padding: clamp(10px, 1.6vh, 16px) 18px; }
+.b-visual .hack-build li, .b-visual .hack-fallback li, .b-visual .hack-skip li { font-size: clamp(13px, 1.85vh, 16px); }
+.b-visual .hack-build ul, .b-visual .hack-fallback ul, .b-visual .hack-skip ul { gap: clamp(3px, .6vh, 6px); }
 .b-visual .hack-plan { gap: clamp(10px, 1.8vh, 18px); }
 .b-visual .hp-grid, .b-visual .hp-row { gap: clamp(5px, .9vh, 8px); }
 .b-visual .hp-head { font-size: 12px; }
-.b-visual .hp-who { padding: clamp(6px, 1vh, 10px) 14px; } .b-visual .hp-who b { font-size: clamp(14px, 2vh, 17px); }
-/* The squad's name is enough on a slide */
-.b-visual .hp-who small { display: none; }
-.b-visual .hp-cell { padding: clamp(6px, 1vh, 10px) 14px; font-size: clamp(13px, 1.8vh, 15px); }
+.b-visual .hp-who { padding: clamp(6px, 1vh, 10px) 14px; } .b-visual .hp-who b { font-size: clamp(14px, 2vh, 17px); } .b-visual .hp-who span { font-size: clamp(13px, 1.8vh, 15px); }
+.b-visual .hp-cell { padding: clamp(6px, 1vh, 10px) 12px; font-size: clamp(12.5px, 1.75vh, 15px); }
+.b-visual .hp-check span { font-size: clamp(12px, 1.7vh, 14px); padding: clamp(3px, .6vh, 6px) 14px; } .b-visual .hp-check span:first-child { font-size: 12px; }
+.b-visual .hp-dev { gap: clamp(5px, .9vh, 8px); }
+.b-visual .hp-tasks ul { padding: clamp(6px, 1vh, 10px) 12px; } .b-visual .hp-tasks li { font-size: clamp(12px, 1.65vh, 14px); } .b-visual .hp-tasks-label { font-size: 12px; }
+/* A developer's tasks take the place of the summary underneath, so the slide still fits */
+.b-visual .hack-plan.has-open .hp-learn { display: none; }
 .b-visual .hp-learn { padding: clamp(10px, 1.6vh, 16px) 18px; } .b-visual .hp-learn h4 { font-size: clamp(15px, 2vh, 18px); margin-bottom: clamp(6px, 1vh, 10px); }
 .b-visual .hp-learn li { font-size: clamp(13px, 1.8vh, 15px); } .b-visual .hp-learn li b { font-size: clamp(14px, 2vh, 17px); }
 @media (max-width: 859px) { .b-visual .hack, .b-visual .hack-demo ol, .b-visual .hp-learn ul { grid-template-columns: 1fr; } .b-visual .hack-demo li::after { display: none; } .b-visual .hp-grid { overflow-x: auto; } .b-visual .hp-row { min-width: 640px; } }
