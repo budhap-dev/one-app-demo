@@ -271,7 +271,7 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 2f. Done, not yet reviewed, after the owner asked on 11 December 2026 for the packaging to be clear: the Technology diagram now shows, stage by stage, what is kept and removed from each app, how the shell is built, how each part plugs in, and the one app in the stores. On the same day the owner chose to keep Style's React Native app as a package, like Perks and Scan, so only Food's Flutter app is removed. Technology, the Style step and beat, X-ray labels, the roadmap and the hackathon plan were changed to match.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
 4. Done: pull request 1 was merged into `main` on 10 December 2026.
-5. Done: the owner asked for it, and `main` was deployed to https://one-app-demo.vercel.app on 11 December 2026. The Vercel project isn't connected to GitHub, so each deploy is run by hand with `npx vercel deploy --prod`. Running `vercel git connect` would deploy every merge to `main` automatically.
+5. Done: the owner asked for it, and `main` was deployed to https://one-app-demo.vercel.app on 11 December 2026. On the same day the Vercel project was connected to the GitHub repository, so every merge to `main` now deploys to production, and every pull request gets its own preview link.
 6. Check the deployed site on the laptop that will be used to present.
 
 ### How changes reach `main`
