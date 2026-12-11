@@ -228,7 +228,7 @@ These were design choices, so the owner can change them.
 | API unreachable | Falls back to the browser copy |
 | `npm install` on the owner's computer | Works with Node 24 and npm 11. npm skips esbuild's install script, which does no harm |
 | Vite: `npm run dev`, hot reload and `npm run preview` | Works. Style and screen edits keep the demo's place, wording edits return to the same step, and the mock API answers in both modes |
-| Vercel deployment | **Not checked** |
+| Vercel deployment | Deployed from `main` with the Vercel CLI on 11 December 2026, to https://one-app-demo.vercel.app. The page, fonts and the functions in `api/` answer, and the presentation and the Style screen work there with no console errors |
 | Light and dark themes, at laptop and phone sizes, in headless Chromium | Works, with no console errors. The Technology diagram animates in both |
 | All 27 beats of the presentation, at 1440×900 and 1280×720, in light and dark, in headless Chromium | Works, with no console errors. Every mark draws and no note covers content. Keys, Explore and back, tapping the live phone, and links to a beat all work |
 | The presentation at phone size | Fits with no sideways scrolling. Notes are hidden |
@@ -271,7 +271,7 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 2f. Done, not yet reviewed, after the owner asked on 11 December 2026 for the packaging to be clear: the Technology diagram now shows, stage by stage, what is kept and removed from each app, how the shell is built, how each part plugs in, and the one app in the stores. On the same day the owner chose to keep Style's React Native app as a package, like Perks and Scan, so only Food's Flutter app is removed. Technology, the Style step and beat, X-ray labels, the roadmap and the hackathon plan were changed to match.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
 4. Done: pull request 1 was merged into `main` on 10 December 2026.
-5. Once the owner agrees, deploy to Vercel.
+5. Done: the owner asked for it, and `main` was deployed to https://one-app-demo.vercel.app on 11 December 2026. The Vercel project isn't connected to GitHub, so each deploy is run by hand with `npx vercel deploy --prod`. Running `vercel git connect` would deploy every merge to `main` automatically.
 6. Check the deployed site on the laptop that will be used to present.
 
 ### How changes reach `main`
