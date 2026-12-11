@@ -1,6 +1,6 @@
 // The panel in acts 1, 2 and 4: the story around the one app.
 import { useEffect, useState } from 'react';
-import { APPS, PAINS, BUSINESS_PAINS, DESIGN, TECH, ARCH, RECS, DATA, UPKEEP, ROADMAP, RISKS, HACKATHON } from './steps.js';
+import { APPS, PART, PAINS, BUSINESS_PAINS, DESIGN, TECH, ARCH, RECS, DATA, UPKEEP, ROADMAP, RISKS, HACKATHON } from './steps.js';
 import { AppIcon } from './story-phone.jsx';
 import { Why } from './panel.jsx';
 
@@ -459,7 +459,7 @@ const ARCH_SERVICES = [
 export function ArchOne() {
   const sx = (i) => 20 + i * 138;
   return (
-    <svg className="map arch" viewBox="0 0 860 400" role="img" aria-label="One app: a shell with four modules, one app API, the existing services, an event stream and a data platform">
+    <svg className="map arch" viewBox="0 0 860 400" role="img" aria-label="One app: a shell with three packages and a web view, one app API, the existing services, an event stream and a data platform">
       <g className="pop" style={{ '--i': 0 }}>
         <rect className="one-app" x="20" y="14" width="820" height="80" rx="16" />
         <text className="on light big start" x="40" y="62">One app</text>
@@ -522,16 +522,18 @@ function Recs({ demo }) {
 }
 
 const PSEUDONYM = { maya: 'c-4f2a', owen: 'c-91d3', leila: 'c-07be' };
-const EVENT_NAMES = { '/api/home': 'home_viewed', '/api/token': 'module_signed_in', '/api/offer': 'perk_activated', '/api/scan': 'item_scanned', '/api/finish': 'shop_finished' };
+const EVENT_NAMES = { '/api/home': 'home_viewed', '/api/token': 'signed_in_by_shell', '/api/offer': 'perk_activated', '/api/scan': 'item_scanned', '/api/finish': 'shop_finished' };
 
 function Data({ demo }) {
   const events = demo.log
-    .filter((e) => (e.kind === 'call' && e.status === 200) || (e.kind === 'event' && e.body.type === 'added-to-bag'))
+    .filter((e) => (e.kind === 'call' && e.status === 200) || (e.kind === 'event' && ['added-to-bag', 'added-to-list'].includes(e.body.type)))
     .slice(0, 5)
     .map((e) => ({
       id: e.id,
-      event: e.kind === 'call' ? EVENT_NAMES[e.path] : 'added_to_bag',
-      module: e.kind === 'event' ? 'style' : { '/api/scan': 'scan', '/api/finish': 'scan', '/api/offer': 'perks', '/api/token': 'style' }[e.path] || 'shell',
+      event: e.kind === 'call' ? EVENT_NAMES[e.path] : e.body.type.replaceAll('-', '_'),
+      app: e.kind === 'event' ? (e.from.startsWith('Food') ? 'food' : 'style')
+        : e.path === '/api/token' ? e.input.service
+        : { '/api/scan': 'scan', '/api/finish': 'scan', '/api/offer': 'perks' }[e.path] || 'shell',
     }));
   return (
     <>
@@ -551,7 +553,7 @@ function Data({ demo }) {
           {events.length === 0 ? <p className="aside">Walk through the one app to see its events here.</p> : (
             <ul className="events">
               {events.map((e) => (
-                <li key={e.id}><code>{`{ event: "${e.event}", module: "${e.module}", customer: "${PSEUDONYM[demo.customerId]}", consent: ${demo.switches.consent} }`}</code></li>
+                <li key={e.id}><code>{`{ event: "${e.event}", app: "${e.app}", customer: "${PSEUDONYM[demo.customerId]}", consent: ${demo.switches.consent} }`}</code></li>
               ))}
             </ul>
           )}
@@ -593,14 +595,14 @@ export function EventFlow() {
   const y = (i) => 40 + i * 58;
   const outs = [{ label: 'Picks', y: 60 }, { label: 'Dashboards', y: 130 }, { label: 'A/B tests', y: 200 }];
   return (
-    <svg className="map flow-map" viewBox="0 0 860 260" role="img" aria-label="Events from the four modules flow into one stream and one data platform, which feeds picks, dashboards and tests">
+    <svg className="map flow-map" viewBox="0 0 860 260" role="img" aria-label="Events from the four apps’ parts flow into one stream and one data platform, which feeds picks, dashboards and tests">
       {APPS.map((a, i) => {
         const d = `M180 ${y(i)}C260 ${y(i)} 250 130 330 130`;
         return (
           <g key={a.id} data-app={a.id}>
             <path className="wire" d={d} />
             <rect className="fill" x="20" y={y(i) - 20} width="160" height="40" rx="10" />
-            <text className="on" x="100" y={y(i) + 6}>{a.name} module</text>
+            <text className="on" x="100" y={y(i) + 6}>{PART[a.id]}</text>
             {moving && [0, 1].map((k) => (
               <circle key={k} r="7" className="dot-move">
                 <animateMotion dur="2.2s" begin={`${i * 0.4 + k * 1.1}s`} repeatCount="indefinite" path={d} />
@@ -691,7 +693,7 @@ function Upkeep() {
             <div key={a.id} className="team" data-app={a.id} style={{ '--i': i }}>
               <AppIcon app={a} />
               <b>{a.name} team</b>
-              <span>{a.name} module + {a.name === 'Scan' ? 'tills' : `${a.name} service`}</span>
+              <span>{PART[a.id]} + {a.name === 'Scan' ? 'tills' : `${a.name} service`}</span>
               <small>Ships behind its own flags</small>
             </div>
           ))}

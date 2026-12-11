@@ -12,7 +12,9 @@ const From = ({ layer, label, className = '', children }) => (
 );
 
 
-const SCREENS = { home: Home, plan: Plan, style: Style, perks: Perks, scan: Scan };
+const SCREENS = { home: Home, plan: Plan, food: Food, style: Style, perks: Perks, scan: Scan };
+// Food has no tab: its website opens from Home and the plan.
+const TABBED = new Set(['style', 'perks', 'scan']);
 
 export function Phone({ demo }) {
   const { screen, step, data, goTo, switches } = demo;
@@ -31,7 +33,7 @@ export function Phone({ demo }) {
 
   // Acts 3 and 4 show the one app. Act 4 keeps it on Home.
   const Screen = SCREENS[screen.name] || Home;
-  const tab = SCREENS[screen.name] && screen.name !== 'plan' ? screen.name : 'home';
+  const tab = TABBED.has(screen.name) ? screen.name : 'home';
 
   return (
     <div className={`phone one ${switches.xray ? 'xray' : ''}`} aria-label="Phone app">
@@ -63,7 +65,7 @@ function Ticket({ offer, demo, mark }) {
 function Home({ demo }) {
   const { data, journey, goTo } = demo;
   const tailored = data.why.mode === 'personal';
-  const openProduct = (p) => (p.store === 'style' ? goTo('style', { product: p.id }) : goTo('plan'));
+  const openProduct = (p) => goTo(p.store, { product: p.id });
   return (
     <>
       <From layer="shell" label="Shell · new" className="top">
@@ -98,7 +100,7 @@ function Home({ demo }) {
 }
 
 function Plan({ demo }) {
-  const { data, journey, goTo, toggleList } = demo;
+  const { data, journey, goTo } = demo;
   return (
     <>
       <From layer="shell" label="Shell · new" className="plan-top">
@@ -112,7 +114,7 @@ function Plan({ demo }) {
           const bagged = journey.bag.includes(p.id);
           return (
             <li key={p.id}>
-              <From layer={p.store} label={p.store === 'food' ? 'Food · website in a web view' : 'Opens the Style package'} className="pick">
+              <From layer={p.store} label={p.store === 'food' ? 'Opens the Food website, in the web view' : 'Opens the Style package'} className="pick">
                 <Art className="tile" svg={productSvg(p.id)} />
                 <div>
                   <span className="name">{p.name}</span>
@@ -120,7 +122,7 @@ function Plan({ demo }) {
                   <span className="pick-foot">
                     <b>{money(p.price)}</b>
                     {p.store === 'food'
-                      ? <button className={listed ? 'small picked' : 'small'} aria-pressed={listed} onClick={() => toggleList(p.id)}>{listed ? 'On your list' : 'Add to list'}</button>
+                      ? <button className={listed ? 'small picked' : 'small'} data-mark={i === 0 ? 'view-food' : undefined} onClick={() => goTo('food', { product: p.id })}>{listed ? 'On your list' : 'View in Food'}</button>
                       : <button className={bagged ? 'small picked' : 'small'} onClick={() => goTo('style', { product: p.id })}>{bagged ? 'In your bag' : 'View in Style'}</button>}
                   </span>
                 </div>
@@ -136,6 +138,79 @@ function Plan({ demo }) {
   );
 }
 
+/** Food's own website, in the shell's web view. The shell gives it the session; it tells the shell what goes on the list. */
+function Food({ demo }) {
+  const { customerId, data, screen, switches, journey, goTo, record, call, toggleList } = demo;
+  const productId = screen.product || data.products.find((p) => p.store === 'food')?.id || 'suncream';
+  const product = products[productId];
+  const perk = journey.active.map((id) => offers[id]).find((o) => o.product === productId);
+  const listed = journey.list.includes(productId);
+  const [who, setWho] = useState(null);
+  const visit = `${customerId}-${productId}-${switches.sharedSignIn}`;
+
+  const tellShell = useCallback((body) => record({ kind: 'event', from: 'Food website', to: 'shell', body, trace: ['bus', 'webview'] }), [record]);
+
+  useEffect(() => {
+    let open = true;
+    setWho(null);
+    if (!switches.sharedSignIn) {
+      setWho({ wall: true });
+      return undefined;
+    }
+    tellShell({ type: 'session-needed', site: 'food.shop.example' });
+    call('token', 'POST', { customerId, service: 'food' }).then(({ status, body }) => {
+      if (open && status === 200) setWho(body);
+    });
+    return () => { open = false; };
+  }, [visit]);
+
+  const signInAgain = () => {
+    tellShell({ type: 'signed-in-again' });
+    setWho({ firstName: null });
+  };
+  const add = () => {
+    if (listed) return;
+    toggleList(productId);
+    tellShell({ type: 'added-to-list', product: productId });
+  };
+
+  return (
+    <div className="style-screen">
+      <From layer="shell" label="Shell · web view" className="web-bar">
+        <button onClick={() => goTo('plan')}>Close</button>
+        <strong className="url" data-mark="food-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" /></svg>food.shop.example</strong>
+        <span className={journey.list.length ? 'bag full food' : 'bag'}>{journey.list.length ? `List: ${journey.list.length}` : 'List'}</span>
+      </From>
+      <From layer="food" label="Food · its website, in the shell’s web view" className="site food-site">
+        {!who && <p className="loading">Getting the session from the shell…</p>}
+        {who?.wall && (
+          <section className="wall">
+            <h1>Sign in to Food</h1>
+            <p>You are signed in to the app, but the Food website still keeps its own login.</p>
+            <div className="field" aria-hidden="true">Email address</div>
+            <div className="field" aria-hidden="true">Password</div>
+            <button className="main" onClick={signInAgain}>Sign in again</button>
+          </section>
+        )}
+        {who && !who.wall && (
+          <>
+            <p className="who" data-mark="food-signed-in">{who.firstName ? `Signed in as ${who.firstName}, through the shell` : 'Signed in'}</p>
+            <Art className="photo" svg={productSvg(productId)} />
+            <section className="product-page">
+              <h1>{product.name}</h1>
+              <p>{product.detail}</p>
+              <p className="price">{money(product.price)}</p>
+              {perk && <p className="perk-tag">Your {money(perk.back)} perk is on</p>}
+              <p className="site-note">Deliver it, or take it on your list into the store.</p>
+              <button className="main" data-mark="food-add" onClick={add} disabled={listed}>{listed ? 'On your list' : 'Add to my list'}</button>
+            </section>
+          </>
+        )}
+      </From>
+    </div>
+  );
+}
+
 function Style({ demo }) {
   const { customerId, data, screen, switches, journey, goTo, record, call, addToBag } = demo;
   const productId = screen.product || data.products.find((p) => p.store === 'style')?.id || 'towel';
@@ -146,7 +221,7 @@ function Style({ demo }) {
   const [added, setAdded] = useState(false);
   const visit = `${customerId}-${productId}-${switches.sharedSignIn}`;
 
-  const tellShell = useCallback((body) => record({ kind: 'event', from: 'Style module', to: 'shell', body, trace: ['bus', 'modules'] }), [record]);
+  const tellShell = useCallback((body) => record({ kind: 'event', from: 'Style package', to: 'shell', body, trace: ['bus', 'modules'] }), [record]);
 
   useEffect(() => {
     let open = true;
@@ -184,12 +259,12 @@ function Style({ demo }) {
         <strong>Style</strong>
         <span className={journey.bag.length ? 'bag full' : 'bag'}>{journey.bag.length ? `Bag: ${journey.bag.length}` : 'Bag'}</span>
       </From>
-      <From layer="style" label="Style · React Native package, with its web view" className="style-module">
+      <From layer="style" label="Style · React Native package, with its web view" className="site style-module">
         {!who && <p className="loading">Getting a token from the shell…</p>}
         {who?.wall && (
           <section className="wall">
             <h1>Sign in to Style</h1>
-            <p>You are signed in to the app, but this module still keeps its own login.</p>
+            <p>You are signed in to the app, but this package still keeps its own login.</p>
             <div className="field" aria-hidden="true">Email address</div>
             <div className="field" aria-hidden="true">Password</div>
             <button className="main" onClick={signInAgain}>Sign in again</button>

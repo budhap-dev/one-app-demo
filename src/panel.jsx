@@ -5,7 +5,7 @@ import { StoryBody } from './story-panel.jsx';
 
 const SWITCHES = [
   { key: 'xray', label: 'X-ray view', hint: 'Colour each part by the app it comes from' },
-  { key: 'sharedSignIn', label: 'Shared sign-in', hint: 'Modules use the shell’s login' },
+  { key: 'sharedSignIn', label: 'Shared sign-in', hint: 'Packages and the web view use the shell’s login' },
   { key: 'consent', label: 'Personalisation consent', hint: 'The customer allows tailored picks' },
   { key: 'recommendations', label: 'Recommendation service', hint: 'Turn off to pretend it has failed' },
 ];
@@ -230,8 +230,8 @@ function Map({ uses, pulse, recsDown, recsOff }) {
       <text className="device-label" x="24" y="34">One app</text>
 
       <path className={`line ${state('api')}`} d="M196 95H318" />
-      <path className={`line bridge ${state('bus')}`} d="M110 142V190" />
-      <text className={`line-label ${state('bus')}`} x="122" y="171">events</text>
+      <path className={`line bridge ${state('bus')}`} d="M110 128V150M66 150V162M154 150V162M66 150H154" />
+      <text className={`line-label ${state('bus')}`} x="122" y="145">events</text>
 
       {SERVICES.map((s, i) => {
         const down = s.id === 'recs' && (recsDown || recsOff);
@@ -239,10 +239,15 @@ function Map({ uses, pulse, recsDown, recsOff }) {
       })}
 
       <g className={`node shell ${state('api', 'bus')}`}>
-        <rect x="24" y="50" width="172" height="92" rx="12" /><text x="110" y="92">Shell</text><text className="sub" x="110" y="114">login · navigation</text>
+        <rect x="24" y="50" width="172" height="78" rx="12" /><text x="110" y="85">Shell</text><text className="sub" x="110" y="107">login · navigation</text>
       </g>
-      <g className={`node modules ${state('bus', 'modules')}`}>
-        <rect x="24" y="190" width="172" height="92" rx="12" /><text x="110" y="232">Modules</text><text className="sub" x="110" y="254">from the four apps</text>
+      <g className={`node modules ${state('modules')}`}>
+        <rect x="24" y="162" width="84" height="120" rx="12" /><text x="66" y="210">Packages</text>
+        <text className="sub" x="66" y="234">Style</text><text className="sub" x="66" y="252">Perks</text><text className="sub" x="66" y="270">Scan</text>
+      </g>
+      <g className={`node webview food ${state('webview')}`}>
+        <rect x="112" y="162" width="84" height="120" rx="12" /><text x="154" y="210">Web view</text>
+        <text className="sub" x="154" y="234">Food</text><text className="sub" x="154" y="252">website</text>
       </g>
       <g className={`node api ${state('api')}`}>
         <rect x="318" y="50" width="150" height="92" rx="12" /><text x="393" y="92">App API</text><text className="sub" x="393" y="114">one front door</text>

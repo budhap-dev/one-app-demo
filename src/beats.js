@@ -194,8 +194,18 @@ const ALL_BEATS = [
     id: 'plan', act: 'app', layout: 'phone', phone: 'plan', step: 'plan', wait: 900,
     kicker: 'Plan',
     title: 'Food and Style, in one plan',
-    points: ['Every pick says why it was chosen', 'Food items go on one shared list', 'Style items open the Style shop'],
+    points: ['Every pick says why it was chosen', 'Food items open Food’s website', 'Style items open the Style package'],
     marks: [{ target: 'reason', shape: 'underline', note: 'why it was picked', side: 'right' }],
+  },
+  {
+    id: 'food', act: 'app', layout: 'phone', phone: 'food', step: 'food', wait: 1300,
+    kicker: 'Food',
+    title: 'Food’s own website, in the shell’s *web view*',
+    points: ['No Flutter app: the website, loaded at run time', 'Signed in by the shell, with no second login', 'Add to my list puts it on the one shared list'],
+    marks: [
+      { target: 'food-signed-in', shape: 'underline', note: 'signed in\nby the shell', side: 'right' },
+      { target: 'food-add', shape: 'circle', note: 'tap to add', side: 'right' },
+    ],
   },
   {
     id: 'style', act: 'app', layout: 'phone', phone: 'style', step: 'style', wait: 1300,

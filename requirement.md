@@ -68,7 +68,7 @@ Everything in this section is built, unless section 9 says otherwise.
 
 The demo has two modes.
 
-- **Presentation** is what a laptop opens on. It shows one point at a time, full screen, in 34 beats across the four acts, for an audience of both technical and non-technical people. Each beat has a short title, a few lines, and one picture: a diagram, a set of cards, or the live phone. Hand-drawn circles, underlines, braces, arrows and notes in red marker, and a highlighter on a key word in a title, then draw onto the points that matter, one after another. Beats slide between each other, and an act opens with a large numbered card. In act 3 the phone is live, so the presenter can tap it.
+- **Presentation** is what a laptop opens on. It shows one point at a time, full screen, in 35 beats across the four acts, for an audience of both technical and non-technical people. Each beat has a short title, a few lines, and one picture: a diagram, a set of cards, or the live phone. Hand-drawn circles, underlines, braces, arrows and notes in red marker, and a highlighter on a key word in a title, then draw onto the points that matter, one after another. Beats slide between each other, and an act opens with a large numbered card. In act 3 the phone is live, so the presenter can tap it.
 - **Explore** is the full page described in the rest of this section: phone, story panel and controls. The Explore button, the E key or a link to a step (such as `#plan`) opens it, on the step that matches the beat. "Back to the presentation" returns to the same beat. A phone opens on Explore.
 
 | Key | Does |
@@ -92,7 +92,7 @@ The demo has two modes.
 |---|---|---|---|
 | 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login, each labelled with what it is built with. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, past orders that never reach the store. What the business runs into. |
 | 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. A diagram in five stages, which plays in turn and can be replayed stage by stage: today's four apps, each with its own APK, IPA and app ID; what is kept (the Food website, and the Style, Perks and Scan apps) and what is removed (Food's Flutter app, and each React Native app's own login and start screen); the new React Native shell with a tab for each part and what they all share; Style, Perks and Scan moving in as packages, Style with its own web view loading the Style website, while Food's website loads into the shell's web view; and one APK and IPA under one app ID, with the other three retiring. The presentation gives each of the last four stages its own beat. Three ways to build it, with “One shell, four modules” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
-| 3 One app | Home, Plan, Style, Perks, Scan | The one app, as described below | As described below |
+| 3 One app | Home, Plan, Food, Style, Perks, Scan | The one app, as described below | As described below |
 | 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four module teams, and how business, development and QA each work, with the rhythm they share. Five phases, and five risks with a plan for each. |
 
 The wording for every step is in `src/steps.js`. The example measures in Data are made up, and each tile is marked “Example”. Events in Data use a coded customer ID, never a name.
@@ -102,8 +102,9 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | Screen | It must |
 |---|---|
 | Home | Greet the customer, show their plan, four picked products, their Perks balance and one offer. All of it comes from one request. |
-| Plan | List four products from Food and Style together, each with the reason it was picked. Food items go on the list for the store. Style items open the Style screen. |
-| Style | Show the Style app as a package inside the one app, with its web view showing the Style website's product page. With shared sign-in on, the module gets a token through the shell, the customer is already signed in, and their saved size is chosen if the product comes in it. With it off, the module asks them to sign in again. Adding to the bag updates the count in the app. |
+| Plan | List four products from Food and Style together, each with the reason it was picked. Food items open the Food screen. Style items open the Style screen. |
+| Food | Show the Food website's product page in the shell's web view, with its address. With shared sign-in on, the website gets the session through the shell and the customer is already signed in. With it off, the website asks them to sign in again. Adding to the list sends the shell a message, and the item goes on the one list that Scan takes into the store. |
+| Style | Show the Style app as a package inside the one app, with its web view showing the Style website's product page. With shared sign-in on, the package gets a token through the shell, the customer is already signed in, and their saved size is chosen if the product comes in it. With it off, the package asks them to sign in again. Adding to the bag updates the count in the app. |
 | Perks | Show the balance and the offers. An activated offer must take effect on Scan, and show on the matching Style product page. |
 | Scan | Scan an item by tapping it, show its price and any offer, tick off the shopping list, then finish and add the money back to the balance. |
 
@@ -141,7 +142,8 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | App screens | React 19 in the browser | A React Native shell. Style, Perks and Scan move in as packages, and the Food website opens in the shell's web view |
 | App API | Vercel functions in `api/` | One API in front of the existing services |
 | Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
-| Style module | A React component inside the phone | Style's React Native app as a package, showing the Style website in its own web view |
+| Food website | A React component inside the phone that sends the shell messages | Food's own website, in the shell's web view, talking to the shell through `@shop/shell-sdk` |
+| Style package | A React component inside the phone | Style's React Native app as a package, showing the Style website in its own web view |
 | Shared sign-in | A random token that nothing checks | The shell's login, swapped by the app API for a token only one service accepts |
 | Scanning | Tapping a product | The Scan app's own scanner, moved into the shell |
 
@@ -269,6 +271,7 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 2d. Done, not yet reviewed: the presentation. A laptop now opens on focused beats with hand-drawn marks and slides between them, and the full page became Explore.
 2e. Done, not yet reviewed, after the owner's review on 10 December 2026: Food is shown as online orders with past orders, not a shopping list. The stacks beat notes all four apps, the design phone shows real tabs, "moments" is highlighted, all four teams are underlined, a new beat and Explore section show how business, development and QA work, and the theme change is animated.
 2f. Done, not yet reviewed, after the owner asked on 11 December 2026 for the packaging to be clear: the Technology diagram now shows, stage by stage, what is kept and removed from each app, how the shell is built, how each part plugs in, and the one app in the stores. On the same day the owner chose to keep Style's React Native app as a package, like Perks and Scan, so only Food's Flutter app is removed. Technology, the Style step and beat, X-ray labels, the roadmap and the hackathon plan were changed to match.
+2g. Done, not yet reviewed, after the owner asked on 11 December 2026 for the live demo to match the new approach: act 3 now shows both ways of plugging in. Food products open Food's website in the shell's web view (a new Food screen, Explore step and beat), signed in by the shell, and adding to the list there sends the shell a message. The Explore map now shows the packages and the web view apart. Everywhere else, "module" was changed to say what each app becomes: the Food website or a package (the options, sign-in, data, teams, roles and risks), and the data step's events now name the app each one came from.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
 4. Done: pull request 1 was merged into `main` on 10 December 2026.
 5. Done: the owner asked for it, and `main` was deployed to https://one-app-demo.vercel.app on 11 December 2026. On the same day the Vercel project was connected to the GitHub repository, so every merge to `main` now deploys to production, and every pull request gets its own preview link.
@@ -294,7 +297,7 @@ Ask the owner before starting any of these.
 
 - [ ] `npm test` passes.
 - [ ] `npm run build` passes.
-- [ ] The full journey still works: Home, Plan, Perks, Style, Scan.
+- [ ] The full journey still works: Home, Plan, Food, Style, Perks, Scan.
 - [ ] Each of the four switches still does what section 4 says.
 - [ ] No company terms were added.
 - [ ] This file is updated if behaviour changed.

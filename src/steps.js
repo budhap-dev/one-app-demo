@@ -1,5 +1,8 @@
 // Everything the demo says. Edit the wording here.
 
+/** What each of today's apps becomes inside the one app. */
+export const PART = { food: 'Food website', style: 'Style package', perks: 'Perks package', scan: 'Scan package' };
+
 /** The four mobile apps that exist today. */
 export const APPS = [
   { id: 'food', name: 'Food', built: 'Flutter + website', what: 'Grocery orders online', icon: 'M3 9h18l-2.2 11H5.2zM7.5 9 12 3.5 16.5 9M9 13v3.5M15 13v3.5' },
@@ -39,7 +42,7 @@ export const DESIGN = {
   ],
   // Which of today's apps feeds each tab of the one app. Scan feeds Home too: what people buy in store shapes their picks and balance.
   links: [['food', 'home'], ['food', 'scan'], ['style', 'home'], ['style', 'style'], ['perks', 'home'], ['perks', 'perks'], ['perks', 'scan'], ['scan', 'home'], ['scan', 'scan']],
-  note: 'Food has no tab of its own. It runs through Home, the plan and the list you take into Scan. Scan stays a tab because shopping in store is its own moment: camera first, quick, and with the list and perks in view.',
+  note: 'Food has no tab of its own. It runs through Home, the plan and the list you take into Scan, and its website opens from there in the shell’s web view. Scan stays a tab because shopping in store is its own moment: camera first, quick, and with the list and perks in view.',
   principles: [
     { title: 'One design system', text: 'Shared colours, type and components, so screens from four teams feel like one app.' },
     { title: 'Tabs for moments, not teams', text: 'Home, Style, Perks and Scan. Food runs through Home, the plan and the list.' },
@@ -53,8 +56,8 @@ export const DESIGN = {
 export const TECH = {
   options: [
     { id: 'a', title: 'Rebuild everything', text: 'Write one new app, then retire the four.', good: 'Cleanest code, one way of working', bad: 'Slowest and riskiest. Throws away working code.' },
-    { id: 'b', title: 'One shell, four modules', text: 'Each app becomes a module inside one shell app. Every team keeps its own repo.', good: 'Reuses most of the code. Each team keeps its module.', bad: 'Shared parts must be agreed and kept in step.', pick: true },
-    { id: 'c', title: 'Mini-apps loaded later', text: 'The shell downloads each team’s module on its own.', good: 'Teams release on their own', bad: 'The most complex. App store rules limit it.' },
+    { id: 'b', title: 'One shell, four apps inside', text: 'Style, Perks and Scan move in as packages. Food’s website loads in the shell’s web view. Every team keeps its own repo.', good: 'Reuses most of the code. Each team keeps its own part.', bad: 'Shared parts must be agreed and kept in step.', pick: true },
+    { id: 'c', title: 'Mini-apps loaded later', text: 'The shell downloads each team’s part on its own.', good: 'Teams release on their own', bad: 'The most complex. App store rules limit it.' },
   ],
   modules: [
     { app: 'food', today: 'Flutter app, showing the Food website', becomes: 'Web view', reused: 'The Food website: search, past orders, basket and checkout', removed: 'Its Flutter app and its own login' },
@@ -102,7 +105,7 @@ export const TECH = {
   login: [
     { who: 'Customer', text: 'Signs in once, with the login they already have' },
     { who: 'Shell', text: 'Keeps one token in the phone’s secure storage' },
-    { who: 'Module', text: 'Asks the shell for a token for its own service. Style passes its token into its own web view, and the shell passes Food’s into Food’s. No module shows a login.' },
+    { who: 'Each app', text: 'Asks the shell for a token for its own service. Style passes its token into its own web view, and the shell passes Food’s into Food’s website. None of them shows a login.' },
     { who: 'App API', text: 'Swaps the shell’s token for one that only that service accepts' },
   ],
   /** Every team keeps its repo: what each one ships, and how the shell repo builds the one app. */
@@ -238,11 +241,11 @@ export const DATA = {
 export const UPKEEP = {
   practices: [
     { title: 'Separate repos, clear borders', text: 'Each team keeps its own repo and owners. Shared code, such as the shell SDK, goes through the platform team.' },
-    { title: 'Contract tests', text: 'Every request and event between shell, modules and app API is tested, so one team can’t quietly break another.' },
+    { title: 'Contract tests', text: 'Every request and event between the shell, the packages, the websites and the app API is tested, so one team can’t quietly break another.' },
     { title: 'Release often, safely', text: 'Feature flags and over-the-air updates let a team ship screen and logic changes any day. Native changes ride a shared app release, rolled out to a few customers first.' },
     { title: 'Plumbing built once', text: 'Networking, analytics, crash reports and notifications, built once instead of four times.' },
     { title: 'See every request', text: 'Tracing follows each request from the phone, through the app API, to each service.' },
-    { title: 'Keep the app small and fast', text: 'Each module has a size and start-up budget, checked on every build. Libraries the four apps each brought in are removed.' },
+    { title: 'Keep the app small and fast', text: 'Each package has a size and start-up budget, checked on every build. Libraries the four apps each brought in are removed.' },
   ],
   /** How business, development and QA work on one app without waiting for each other. */
   roles: [
@@ -251,12 +254,12 @@ export const UPKEEP = {
       points: ['Keeps their own roadmap, budget and targets', 'Chooses the day a feature goes live, with a flag', 'Agrees the shared parts, such as Home, in one planning'],
     },
     {
-      id: 'dev', who: 'Development', lead: 'Each team in its own module',
-      points: ['Runs its module alone in a dev shell, already signed in', 'Food and Style change their websites any day', 'Native changes join the weekly app release'],
+      id: 'dev', who: 'Development', lead: 'Each team in its own package or website',
+      points: ['Runs its package or website alone in a dev shell, already signed in', 'Food and Style change their websites any day', 'Native changes join the weekly app release'],
     },
     {
       id: 'qa', who: 'QA', lead: 'Testing at three levels',
-      points: ['Each team tests its own module', 'Contract tests stop one team breaking another', 'Every merge builds the whole app and runs the main journeys'],
+      points: ['Each team tests its own part', 'Contract tests stop one team breaking another', 'Every merge builds the whole app and runs the main journeys'],
     },
   ],
   rhythm: [
@@ -293,8 +296,8 @@ export const ROADMAP = [
 /** What could go wrong, and what we do about it. Shown on the Roadmap step. */
 export const RISKS = [
   { risk: 'Customers don’t move', plan: 'Grow the most used app into the one app, so its installs, ratings and sign-ins carry over. A welcome perk for moving.' },
-  { risk: 'One bad release hits all four', plan: 'Feature flags, staged rollouts and crash alerts for each module, so a fault is switched off in minutes.' },
-  { risk: 'A bigger, slower app', plan: 'A size and start-up budget for each module, checked on every build.' },
+  { risk: 'One bad release hits all four', plan: 'Feature flags, staged rollouts and crash alerts for each part, so a fault is switched off in minutes.' },
+  { risk: 'A bigger, slower app', plan: 'A size and start-up budget for each package, checked on every build.' },
   { risk: 'Teams slow each other down', plan: 'Clear owners, a platform team for shared parts, and contract tests between them.' },
   { risk: 'Customers lose trust', plan: 'Consent asked once, data protection sign-off before any profiling, and picks that explain themselves.' },
 ];
@@ -390,7 +393,7 @@ export const STEPS = [
   },
   {
     id: 'tech', act: 'merge', label: 'Technology',
-    title: 'One shell, four modules',
+    title: 'One shell, four apps inside',
     text: 'Don’t throw away four working apps. Style, Perks and Scan are already React Native, so each moves into one React Native shell as a package. Food’s Flutter app only shows its website, so the shell shows that website itself. The shell does once what all four need: login, navigation, design system, networking and analytics.',
   },
   {
@@ -425,8 +428,8 @@ export const STEPS = [
     real: 'A recommendation service using real history, with the customer’s consent',
     uses: ['api', 'recs', 'food', 'style'],
     merge: [
-      { name: 'Food', now: 'Suggests only its own products.', together: 'Its products sit in one plan with Style’s, and go on one list.' },
-      { name: 'Style', now: 'Suggests only its own products.', together: 'Its products sit in the same plan, and open its own module.' },
+      { name: 'Food', now: 'Suggests only its own products.', together: 'Its products sit in one plan with Style’s, and open its website in the shell’s web view.' },
+      { name: 'Style', now: 'Suggests only its own products.', together: 'Its products sit in the same plan, and open its own package.' },
       { name: 'Perks', now: 'Offers are chosen on their own.', together: 'Offers are matched to the customer’s plan.' },
     ],
     needs: [
@@ -438,6 +441,25 @@ export const STEPS = [
     ],
   },
   {
+    id: 'food', act: 'app', label: 'Food',
+    title: 'The Food website, in the shell’s web view',
+    text: 'Food’s Flutter app only framed its website, so it is gone. The same website now opens inside the one app, in the shell’s web view, already signed in. When something goes on the list, the website tells the shell, so the one list is shared across the app. Turn off “Shared sign-in” to see the website ask for its own login again.',
+    demo: 'A React component that gets a token from the mock API and sends the shell a message',
+    real: 'Food’s own website, loaded from food.shop.example in the shell’s web view. The shell hands it the session, and it talks to the shell through @shop/shell-sdk over postMessage',
+    uses: ['bus', 'webview', 'api', 'identity'],
+    merge: [
+      { name: 'Food', now: 'A Flutter app that frames its website, with its own login.', together: 'The same website, in the shell’s web view. The Flutter app is removed.' },
+      { name: 'List', now: 'Food’s list stays in Food. The store never sees it.', together: 'The website adds to the shell’s one list, which Scan takes into the store.' },
+      { name: 'Releases', now: 'The website ships any day, but its app frame needs store releases.', together: 'The website still ships any day, with no store release at all.' },
+    ],
+    needs: [
+      'The Food website fitted to a phone screen in the shell, without its own header and login',
+      'The shell’s session handed to the web view, so the website is already signed in',
+      'One agreed set of messages between the website and the shell, through @shop/shell-sdk',
+      'Only food.shop.example allowed to load in the shell’s web view',
+    ],
+  },
+  {
     id: 'style', act: 'app', label: 'Style',
     title: 'The Style app, moved in as a package',
     text: 'This is the Style app, inside the one app as a package. Its web view still shows the Style website’s own product page. It gets its sign-in from the shell, and tells the shell when something goes in the bag. Turn off “Shared sign-in” to see what happens if the apps are just bundled together.',
@@ -446,7 +468,7 @@ export const STEPS = [
     uses: ['bus', 'modules', 'api', 'identity'],
     merge: [
       { name: 'Style', now: 'Its own app. Uses the shared login, but keeps its own session.', together: 'Its screens run inside the one app, already signed in.' },
-      { name: 'Bag', now: 'Only the Style app knows what is in it.', together: 'The module tells the shell, so the count shows across the app.' },
+      { name: 'Bag', now: 'Only the Style app knows what is in it.', together: 'The package tells the shell, so the count shows across the app.' },
       { name: 'Perks', now: 'Offers are kept apart from the Style app.', together: 'An activated offer shows on the matching product page.' },
     ],
     needs: [
@@ -501,12 +523,12 @@ export const STEPS = [
   {
     id: 'data', act: 'better', label: 'Data',
     title: 'One stream of events, one view of the customer',
-    text: 'Today each app tracks customers its own way, in its own store. In one app, every module sends the same kind of event, tied to the same customer ID. Journeys across services can be seen for the first time.',
+    text: 'Today each app tracks customers its own way, in its own store. In one app, every part sends the same kind of event, tied to the same customer ID. Journeys across services can be seen for the first time.',
   },
   {
     id: 'upkeep', act: 'better', label: 'Maintainability',
     title: 'Four teams, one app, no traffic jams',
-    text: 'One app must not mean one giant team. A platform team owns the shell. Each service team keeps its own module and service, and ships changes behind its own flags without waiting for the others.',
+    text: 'One app must not mean one giant team. A platform team owns the shell. Each service team keeps its own part and service, and ships changes behind its own flags without waiting for the others.',
   },
   {
     id: 'roadmap', act: 'better', label: 'Roadmap',
@@ -516,4 +538,4 @@ export const STEPS = [
 ];
 
 export const stepFor = (id) => STEPS.find((s) => s.id === id) || STEPS[0];
-export const APP_SCREENS = new Set(['home', 'plan', 'style', 'perks', 'scan']);
+export const APP_SCREENS = new Set(['home', 'plan', 'food', 'style', 'perks', 'scan']);

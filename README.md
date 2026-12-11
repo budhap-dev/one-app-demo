@@ -33,7 +33,7 @@ Other commands:
 
 ## Present it
 
-Open the site on the laptop and press **F** for full screen. There are 34 beats in four acts. Each one shows a single point, then circles, underlines and notes draw onto what matters, so wait a moment before moving on.
+Open the site on the laptop and press **F** for full screen. There are 35 beats in four acts. Each one shows a single point, then circles, underlines and notes draw onto what matters, so wait a moment before moving on.
 
 | Key | Does |
 |---|---|
@@ -60,7 +60,8 @@ Use **Next** or the left and right arrow keys to move through the 13 steps.
 | | Technology | Let the diagram play its five stages: keep and remove, build the shell, plug them in, ship. Press a stage to go back to it. Point at the recommended option | Keep what customers use. Only Food’s Flutter app goes, and its website stays. A new React Native shell holds what all four share. Style, Perks and Scan are built in as packages, Style with its own web view, and Food’s website loads into the shell’s web view. |
 | | Architecture | Press **Today**, then **One app** | One front door, services unchanged, events instead of wiring. |
 | 3 One app | Home | Switch from Maya to Owen, then back | One request decides the whole home screen. |
-| | Plan | Add the sun cream to the list | Food and Style products in one plan, each with a reason. |
+| | Plan | Point at the reason under each pick | Food and Style products in one plan, each with a reason. Food items open Food’s website; Style items open the Style package. |
+| | Food | Add the sun cream to the list, then turn off **Shared sign-in** | No Flutter app any more: Food’s own website, in the shell’s web view, signed in by the shell. It tells the shell what goes on the one list. |
 | | Style | Choose a size and add to bag, then turn off **Shared sign-in** | Style’s own app moves in as a package. Its web view shows the Style website, signed in through the shell. |
 | | Perks | Activate the sun cream perk | The Perks app’s own screens move in as they are. |
 | | Scan | Scan the sun cream and milk, then finish | The list and the perk follow the customer into the store. |
@@ -80,7 +81,8 @@ Two strong extras in act 3:
 | App screens | React in a browser | A React Native shell. Style, Perks and Scan move in as packages, and the Food website opens in the shell’s web view |
 | App API | Vercel functions in `api/` | One API in front of the existing services |
 | Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
-| Style module | A React component inside the phone | Style’s React Native app as a package, showing the Style website in its own web view |
+| Food website | A React component inside the phone that sends the shell messages | Food’s own website at food.shop.example, in the shell’s web view, talking to the shell through `@shop/shell-sdk` |
+| Style package | A React component inside the phone | Style’s React Native app as a package, showing the Style website in its own web view |
 | Shared sign-in | A random token that nothing checks | The shell’s login, swapped by the app API for a token only one service accepts |
 | Scanning | Tapping a product | The Scan app’s own scanner, moved into the shell |
 | Data | `shared/data.js` | The live services |
