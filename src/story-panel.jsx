@@ -141,6 +141,8 @@ const STAGES = TECH.build.stages;
 const stageAt = (id) => Math.max(0, STAGES.findIndex((s) => s.id === id));
 const SB_COL = (i) => 17 + i * 234; // each app's column
 const SB_W = 224;
+// How much of the diagram each stage needs, so a beat isn't shrunk to make room for stages still to come.
+const SB_HEIGHT = [214, 214, 302, 350, 350];
 
 export function ShellBuild({ from, to, hold = 600 }) {
   const explore = to === undefined;
@@ -175,7 +177,7 @@ export function ShellBuild({ from, to, hold = 600 }) {
         </div>
       )}
       <div className="map-wrap">
-        <svg className={`map sb ${reached}`} viewBox="0 0 960 350" role="img" aria-label={`${now.label}. ${now.text}`}>
+        <svg className={`map sb ${reached}`} viewBox={`0 0 960 ${explore ? 350 : SB_HEIGHT[end]}`} role="img" aria-label={`${now.label}. ${now.text}`}>
           {/* Today: each app, with its own frame and app ID */}
           {apps.map((a, i) => (
             <g key={a.app} className="card" data-app={a.app}>
@@ -197,7 +199,7 @@ export function ShellBuild({ from, to, hold = 600 }) {
           ))}
 
           {/* Where the marker points at both apps that only frame a website */}
-          <rect className="sb-hit" x={X(0) + 6} y="108" width={X(1) + W - 6 - (X(0) + 6)} height="56" data-mark="sb-wraps-web" />
+          <rect className="sb-hit" x={X(0)} y="4" width={X(1) + W - X(0)} height="206" data-mark="sb-wraps-web" />
 
           {/* The new shell: a tab for each part, and what every part shares */}
           <g className="shell">

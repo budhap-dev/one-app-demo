@@ -103,7 +103,7 @@ const ALL_BEATS = [
     id: 'strip', act: 'merge', layout: 'visual', visual: 'build-strip', step: 'tech', wait: 3500, // shows today for 2.2s, then strips
     kicker: 'Technology · 1 of 4',
     title: 'Keep what customers use. *Remove* the rest.',
-    text: 'Food’s and Style’s apps only frame their websites, so those apps go and the websites stay. Perks and Scan keep their screens and lose their own login.',
+    text: 'Food’s and Style’s apps only frame their websites, so the apps go. Perks and Scan keep their screens, not their own login.',
     marks: [{ target: 'sb-wraps-web', shape: 'underline', note: 'both apps go: only their websites stay', side: 'bottom' }],
   },
   {
@@ -119,8 +119,8 @@ const ALL_BEATS = [
     title: 'Plug them in, *two ways*',
     text: 'Perks and Scan are built in as packages. Food and Style load their websites into a web view, so they still ship without a store release.',
     marks: [
-      { target: 'sb-web-food', shape: 'circle', note: 'its own URL, at run time', side: 'bottom' },
-      { target: 'sb-keep-perks', shape: 'circle', note: 'an npm package, built in', side: 'bottom' },
+      { target: 'sb-web-food', shape: 'circle', note: 'its own URL, at run time', side: 'bottom', dy: 50 },
+      { target: 'sb-keep-perks', shape: 'circle', note: 'an npm package, built in', side: 'bottom', dy: 50 },
     ],
   },
   {
