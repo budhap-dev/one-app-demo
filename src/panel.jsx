@@ -2,18 +2,26 @@ import { useEffect, useState } from 'react';
 import { customers } from '../shared/data.js';
 import { ACTS, STEPS } from './steps.js';
 import { StoryBody } from './story-panel.jsx';
+import { DEFAULT_SWITCHES } from './use-demo.js';
 
+// Each switch shows only on the steps where flipping it changes what you see.
 const SWITCHES = [
-  { key: 'xray', label: 'X-ray view', hint: 'Colour each part by the app it comes from' },
-  { key: 'sharedSignIn', label: 'Shared sign-in', hint: 'Packages and the web view use the shell’s login' },
-  { key: 'consent', label: 'Personalisation consent', hint: 'The customer allows tailored picks' },
-  { key: 'recommendations', label: 'Recommendation service', hint: 'Turn off to pretend it has failed' },
+  { key: 'xray', label: 'X-ray view', hint: 'Colour each part by the app it comes from', steps: ['home', 'plan', 'food', 'style', 'perks', 'scan', 'upkeep'] },
+  { key: 'sharedSignIn', label: 'Shared sign-in', hint: 'The website uses the shell’s login', steps: ['food', 'style'] },
+  { key: 'consent', label: 'Personalisation consent', hint: 'The customer allows tailored picks', steps: ['home', 'plan', 'recs', 'data'] },
+  { key: 'recommendations', label: 'Recommendation service', hint: 'Turn off to pretend it has failed', steps: ['home', 'plan', 'recs'] },
 ];
+const ONE_APP = new Set(['app', 'better']);
+
+/** The switches that matter on this step. One that was changed stays in view while the one app is shown, so its effect is never hidden. */
+const switchesFor = (step, switches) => SWITCHES.filter((s) => s.steps.includes(step.id)
+  || (ONE_APP.has(step.act) && switches[s.key] !== DEFAULT_SWITCHES[s.key]));
 
 export const THEMES = [{ id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }, { id: 'auto', label: 'Auto' }];
 
 export function Controls({ demo, theme, onPresent }) {
-  const { customerId, switches, flip, restart } = demo;
+  const { customerId, switches, flip, restart, step } = demo;
+  const shown = switchesFor(step, switches);
   return (
     <div className="controls">
       <div className="brand-row">
@@ -33,15 +41,17 @@ export function Controls({ demo, theme, onPresent }) {
           </label>
         ))}
       </fieldset>
-      <fieldset className="switches">
-        <legend>Try changing, in the one app</legend>
-        {SWITCHES.map((s) => (
-          <label key={s.key}>
-            <input type="checkbox" role="switch" checked={switches[s.key]} onChange={() => flip(s.key)} />
-            <span><b>{s.label}</b>{s.hint}</span>
-          </label>
-        ))}
-      </fieldset>
+      {shown.length > 0 && (
+        <fieldset className="switches">
+          <legend>Try changing, on this screen</legend>
+          {shown.map((s) => (
+            <label key={s.key}>
+              <input type="checkbox" role="switch" checked={switches[s.key]} onChange={() => flip(s.key)} />
+              <span><b>{s.label}</b>{s.hint}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
       <button className="restart" onClick={() => restart()}>Start again</button>
       {onPresent && <button className="present-again" onClick={onPresent}>Back to the presentation</button>}
     </div>
