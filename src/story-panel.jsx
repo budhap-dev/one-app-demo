@@ -157,8 +157,8 @@ export function Builds({ bare = false }) {
       <div className="map-wrap">
         <svg className={`map builds ${one ? 'is-one' : 'is-today'}`} viewBox="0 0 860 300" role="img"
           aria-label={one
-            ? 'One app with one APK and one IPA: the Food and Style web apps in web views, Perks and Scan as packages, all on one React Native shell. The Flutter wrapper is replaced.'
-            : 'Today: four apps, each with its own APK, IPA and app ID. Food is a web app in a Flutter wrapper, Style a web app in a React Native wrapper, Perks and Scan are React Native.'}>
+            ? 'One app with one APK and one IPA: the Food and Style websites in web views, Perks and Scan as packages, all on one React Native shell. Food’s Flutter app is replaced.'
+            : 'Today: four apps, each with its own APK, IPA and app ID. Food is a Flutter app and Style a React Native app, each showing its website in a web view. Perks and Scan are React Native.'}>
           <g className="one-frame">
             <rect className="one-box" x="20" y="10" width="820" height="280" rx="18" />
             <text className="one-title" x="40" y="44">{TECH.builds.one.title}</text>
@@ -635,7 +635,7 @@ function Upkeep() {
 
 /** What a two-day hackathon shows at the end, and what it builds and leaves out. */
 export function Hackathon() {
-  const { demo, build, skip } = HACKATHON;
+  const { demo, build, fallbacks, skip } = HACKATHON;
   return (
     <div className="hack">
       <div className="hack-demo">
@@ -645,6 +645,7 @@ export function Hackathon() {
         </ol>
       </div>
       <div className="hack-build"><h4>We build</h4><ul>{build.map((x, i) => <li key={x} style={{ '--i': i }}>{x}</li>)}</ul></div>
+      <div className="hack-fallback"><h4>If access is late</h4><ul>{fallbacks.map((x, i) => <li key={x} style={{ '--i': i }}>{x}</li>)}</ul></div>
       <div className="hack-skip" data-mark="hk-skip"><h4>We leave out, on purpose</h4><ul>{skip.map((x, i) => <li key={x} style={{ '--i': i }}>{x}</li>)}</ul></div>
     </div>
   );
@@ -652,17 +653,39 @@ export function Hackathon() {
 
 /** Who does what in the two days, and what we know at the end. */
 export function HackathonPlan() {
-  const { slots, squads, learn } = HACKATHON;
+  const { slots, squads, checkpoints, learn } = HACKATHON;
+  const [open, setOpen] = useState(null);
   return (
-    <div className="hack-plan">
-      <div className="hp-grid" role="table" aria-label="Who does what in the two days">
-        <div className="hp-row hp-head" role="row"><span role="columnheader">Squad</span>{slots.map((t) => <span key={t} role="columnheader">{t}</span>)}</div>
-        {squads.map((q, i) => (
-          <div key={q.id} className="hp-row" role="row" data-app={q.app || undefined} style={{ '--i': i }}>
-            <span className="hp-who" role="rowheader"><b>{q.who}</b><small>{q.from}</small></span>
-            {q.cells.map((c, k) => <span key={k} role="cell" className="hp-cell" data-mark={`hp-${q.id}-${k}`}>{c}</span>)}
-          </div>
-        ))}
+    <div className={`hack-plan ${open ? 'has-open' : ''}`}>
+      <div className="hp-grid" role="table" aria-label="What each developer does in the two days">
+        <div className="hp-row hp-head" role="row"><span role="columnheader">Developer <small>click for tasks</small></span>{slots.map((t) => <span key={t} role="columnheader">{t}</span>)}</div>
+        {squads.map((q, i) => {
+          const on = open === q.id;
+          return (
+            <div key={q.id} className={`hp-dev ${on ? 'open' : ''}`} data-app={q.app} style={{ '--i': i }}>
+              <div className="hp-row" role="row">
+                <span role="rowheader">
+                  <button className="hp-who" aria-expanded={on} aria-controls={`hp-tasks-${q.id}`} onClick={() => setOpen(on ? null : q.id)}>
+                    <b>{q.who}</b><span>{q.role}</span><i aria-hidden="true">›</i>
+                  </button>
+                </span>
+                {q.cells.map((c, k) => <span key={k} role="cell" className="hp-cell" data-mark={`hp-${q.id}-${k}`}>{c}</span>)}
+              </div>
+              {on && (
+                <div className="hp-row hp-tasks" id={`hp-tasks-${q.id}`} role="row">
+                  <span role="rowheader" className="hp-tasks-label">{q.who}’s tasks</span>
+                  {q.tasks.map((list, k) => (
+                    <ul key={k} role="cell" aria-label={slots[k]}>{list.map((t, n) => <li key={t} style={{ '--n': n + k }}>{t}</li>)}</ul>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+        <div className="hp-row hp-check" role="row" style={{ '--i': squads.length }}>
+          <span role="rowheader">Checkpoint</span>
+          {checkpoints.map((c, k) => <span key={k} role="cell" data-mark={`hp-check-${k}`}>{c}</span>)}
+        </div>
       </div>
       <div className="hp-learn" data-mark="hp-learn">
         <h4>What we will know at the end</h4>
@@ -690,12 +713,14 @@ function Roadmap() {
           {RISKS.map((r, i) => <li key={r.risk} style={{ '--i': i }}><b>{r.risk}</b><span>{r.plan}</span></li>)}
         </ul>
       </div>
-      <div className="card-list">
-        <h3>Two days to prove it: a hackathon</h3>
-        <Hackathon />
-        <HackathonPlan />
-        <p className="aside">{HACKATHON.note}</p>
-      </div>
+      {HACKATHON.show && (
+        <div className="card-list">
+          <h3>Two days to prove it: a hackathon</h3>
+          <Hackathon />
+          <HackathonPlan />
+          <p className="aside">{HACKATHON.note}</p>
+        </div>
+      )}
       <div className="finale">
         <p>Four apps become one</p>
         <ul>

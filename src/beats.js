@@ -7,6 +7,7 @@
 // marks:  marker circles, underlines and arrows, drawn in order once the beat has settled.
 //         target is an element's data-mark. note is handwritten next to it, on side, nudged by dx and dy.
 // wait:   how long to let the beat animate before marking it, in milliseconds.
+// hidden: true leaves the beat out of the presentation, keeping it here to bring back later.
 // {name} is replaced by the current customer's first name.
 
 export const PRESENT_ACTS = [
@@ -17,7 +18,7 @@ export const PRESENT_ACTS = [
   { id: 'better', label: 'Make it better' },
 ];
 
-export const BEATS = [
+const ALL_BEATS = [
   {
     id: 'title', act: 'intro', layout: 'title', visual: 'merge-icons', step: 'today', wait: 2300,
     kicker: 'A demo with made-up shops, customers and prices',
@@ -63,7 +64,7 @@ export const BEATS = [
     title: 'Four separate stacks',
     text: 'Different technology, different APIs, different data. A shared login is all they have in common.',
     marks: [
-      { target: 'pair-web', shape: 'brace', note: 'web apps inside a wrapper' },
+      { target: 'pair-web', shape: 'brace', note: 'mobile apps that show a website' },
       { target: 'pair-native', shape: 'brace', note: 'React Native, all the way' },
       { target: 'login', shape: 'circle', note: 'the only shared part', side: 'bottom' },
     ],
@@ -112,7 +113,7 @@ export const BEATS = [
     id: 'repos', act: 'merge', layout: 'visual', visual: 'repos', step: 'tech', wait: 1600,
     kicker: 'Technology',
     title: 'Every team keeps its *repo*',
-    text: 'Perks and Scan publish versioned packages. Food and Style keep deploying their web apps. A new shell repo pins them and builds the app.',
+    text: 'Perks and Scan publish versioned packages. Food and Style keep deploying their websites. A new shell repo pins them and builds the app.',
     marks: [
       { target: 'repo-out', shape: 'circle', note: 'one build, one signing key', side: 'bottom' },
       { target: 'repo-scan', shape: 'none', note: 'pinned versions, not copied code', side: 'bottom' },
@@ -122,7 +123,7 @@ export const BEATS = [
     id: 'binary', act: 'merge', layout: 'visual', visual: 'binary', step: 'tech', wait: 1500,
     kicker: 'Technology',
     title: 'Inside the one APK and IPA',
-    text: 'Native code and the shell’s JavaScript go into the build. The web apps stay on the web, so they still ship without a store release.',
+    text: 'Native code and the shell’s JavaScript go into the build. The Food and Style websites stay on the web, so they still ship without a store release.',
     marks: [{ target: 'bin-outside', shape: 'underline', note: 'ships any day, no store release', side: 'bottom' }],
   },
   {
@@ -173,7 +174,7 @@ export const BEATS = [
     id: 'style', act: 'app', layout: 'phone', phone: 'style', step: 'style', wait: 1300,
     kicker: 'Style',
     title: 'The Style shop, already signed in',
-    points: ['The same Style web app as today, in a web view', 'The shell hands over the session', 'Her saved size is already chosen'],
+    points: ['The same Style website its app shows today, in a web view', 'The shell hands over the session', 'Her saved size is already chosen'],
     marks: [{ target: 'signed-in', shape: 'circle', note: 'no second login', side: 'right' }],
   },
   {
@@ -254,20 +255,21 @@ export const BEATS = [
     marks: [{ target: 'risk-0', shape: 'circle', note: 'the one to watch', side: 'bottom' }],
   },
   {
-    id: 'hackathon', act: 'better', layout: 'visual', visual: 'hackathon', step: 'roadmap', wait: 1600,
+    // Hidden while the hackathon is planned separately. Remove hidden to show it again.
+    id: 'hackathon', hidden: true, act: 'better', layout: 'visual', visual: 'hackathon', step: 'roadmap', wait: 1600,
     kicker: 'Hackathon',
     title: 'Two days to *prove* it',
-    text: 'A thin slice of the one app, on real phones, built from the code we already have. Enough to find out what is easy and what is hard.',
+    text: 'Four developers, a thin slice of the one app, on real phones, from the code we already have. Enough to find out what is easy and what is hard.',
     marks: [
       { target: 'hk-demo-3', shape: 'circle', note: 'the moment that sells it', side: 'top' },
       { target: 'hk-skip', shape: 'underline', note: 'day 3 and later', side: 'bottom', dy: -20 },
     ],
   },
   {
-    id: 'hackathon-plan', act: 'better', layout: 'visual', visual: 'hackathon-plan', step: 'roadmap', wait: 1600,
+    id: 'hackathon-plan', hidden: true, act: 'better', layout: 'visual', visual: 'hackathon-plan', step: 'roadmap', wait: 1600,
     kicker: 'Hackathon',
-    title: 'Four squads, four half-days',
-    text: 'Each squad works in its own repo, as it would for real. By the end we know the hard parts, and have code that carries into phase 1.',
+    title: 'Four developers, four half-days',
+    text: 'One developer on each part. Access is sorted the week before, and a checkpoint every half-day keeps the demo safe.',
     marks: [
       { target: 'hp-learn', shape: 'underline', note: 'this shapes the roadmap', side: 'bottom', dy: -34 },
     ],
@@ -280,3 +282,5 @@ export const BEATS = [
     marks: [{ target: 'chip-last', shape: 'circle', note: 'the real prize', side: 'right' }],
   },
 ];
+
+export const BEATS = ALL_BEATS.filter((b) => !b.hidden);

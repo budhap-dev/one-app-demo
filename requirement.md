@@ -24,8 +24,8 @@ The owner is taking part in a hackathon about joining several shopping services 
 
 | App | Built with | In the one app |
 |---|---|---|
-| Food | A Flutter app whose main screen is a web view showing the Food web app, written in React | A web view in the shell, showing the same web app. The Flutter wrapper is replaced, not embedded. |
-| Style | A React Native app whose main screen is a web view showing the Style web app, written in React | A web view in the shell, showing the same web app |
+| Food | A Flutter app whose main screen is a web view showing the Food website, written in React | A web view in the shell, showing the same website. The Flutter app is replaced, not embedded. |
+| Style | A React Native app whose main screen is a web view showing the Style website, written in React | A web view in the shell, showing the same website |
 | Perks | React Native | A package in the shell, with its own screens |
 | Scan | React Native | A package in the shell, with its own screens and scanner |
 
@@ -68,7 +68,7 @@ Everything in this section is built, unless section 9 says otherwise.
 
 The demo has two modes.
 
-- **Presentation** is what a laptop opens on. It shows one point at a time, full screen, in 33 beats across the four acts, for an audience of both technical and non-technical people. Each beat has a short title, a few lines, and one picture: a diagram, a set of cards, or the live phone. Hand-drawn circles, underlines, braces, arrows and notes in red marker, and a highlighter on a key word in a title, then draw onto the points that matter, one after another. Beats slide between each other, and an act opens with a large numbered card. In act 3 the phone is live, so the presenter can tap it.
+- **Presentation** is what a laptop opens on. It shows one point at a time, full screen, in 31 beats across the four acts, for an audience of both technical and non-technical people. Each beat has a short title, a few lines, and one picture: a diagram, a set of cards, or the live phone. Hand-drawn circles, underlines, braces, arrows and notes in red marker, and a highlighter on a key word in a title, then draw onto the points that matter, one after another. Beats slide between each other, and an act opens with a large numbered card. In act 3 the phone is live, so the presenter can tap it.
 - **Explore** is the full page described in the rest of this section: phone, story panel and controls. The Explore button, the E key or a link to a step (such as `#plan`) opens it, on the step that matches the beat. "Back to the presentation" returns to the same beat. A phone opens on Explore.
 
 | Key | Does |
@@ -91,7 +91,7 @@ The demo has two modes.
 | Act | Steps | Phone | Panel |
 |---|---|---|---|
 | 1 Today | Four apps | A home screen with four app icons. Each app asks for the same login again, and shows one problem. | Four separate stacks joined only by the login, each labelled with what it is built with. Four problems, which light up as they are found: signing in again, picks from one shop, perks out of sight, past orders that never reach the store. What the business runs into. |
-| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. A diagram that animates four store files, each with its own APK, IPA and app ID, into one build: the web apps move into web views, Perks and Scan move in as packages, the three React Native layers become the shell, and Food's Flutter wrapper is replaced. Three ways to build it, with “One shell, four modules” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
+| 2 Bring them together | Design, Technology, Architecture | The four icons merge, then the home screen builds from coloured blocks. Then the modules drop onto the shell, and in Architecture the app API appears above them. | Today's apps mapped to the parts of the one app, and design principles. A diagram that animates four store files, each with its own APK, IPA and app ID, into one build: the Food and Style websites move into web views, Perks and Scan move in as packages, the three React Native layers become the shell, and Food's Flutter app is replaced. Three ways to build it, with “One shell, four modules” recommended. What each app is built with today and what it becomes. What makes it work. How one login works. An architecture diagram that animates from today to one app. |
 | 3 One app | Home, Plan, Style, Perks, Scan | The one app, as described below | As described below |
 | 4 Make it better | Recommendations, Data, Maintainability, Roadmap | The one app's Home | A ladder from popular picks to picks in the moment, with guardrails. An animated event flow, example measures that count up, and the events this demo produced. A platform team and four module teams, and how business, development and QA each work, with the rhythm they share. Five phases, and five risks with a plan for each. |
 
@@ -112,7 +112,7 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | Control | It must |
 |---|---|
 | Customer | Switch customer and reset the journey. Maya gets the sun plan, Owen school, and Leila baby. |
-| X-ray view | Colour and label each part of the phone by the app it comes from, and say how it gets there: new in the shell, a web app in a web view, or a React Native package. |
+| X-ray view | Colour and label each part of the phone by the app it comes from, and say how it gets there: new in the shell, a website in a web view, or a React Native package. |
 | Shared sign-in | Turn the Style module's use of the shell's login on or off. |
 | Personalisation consent | When off, never call recommendations. Show popular products instead. |
 | Recommendation service | When off, act as if it has failed. Show popular products, and never an error. |
@@ -138,10 +138,10 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 
 | Layer | In this demo | In a real app |
 |---|---|---|
-| App screens | React 19 in the browser | A React Native shell. Perks and Scan move in as packages, and the Food and Style web apps open in web views |
+| App screens | React 19 in the browser | A React Native shell. Perks and Scan move in as packages, and the Food and Style websites open in web views |
 | App API | Vercel functions in `api/` | One API in front of the existing services |
 | Recommendations | A points score in `shared/engine.js` | A recommendation service, used with consent |
-| Style module | A React component inside the phone | The Style web app in a web view in the shell |
+| Style module | A React component inside the phone | The Style website in a web view in the shell |
 | Shared sign-in | A random token that nothing checks | The shell's login, swapped by the app API for a token only one service accepts |
 | Scanning | Tapping a product | The Scan app's own scanner, moved into the shell |
 
@@ -240,7 +240,7 @@ These were design choices, so the owner can change them.
 - An offer on a Style product shows on its page but never adds to the balance, because Style has no checkout.
 - After finishing a shop, Scan stays on the "All done" screen until you choose Start again.
 - In X-ray view, the top label partly covers the Perks balance on Home.
-- Not known yet: which React Native version Style, Perks and Scan each use, and what Food's Flutter wrapper does besides showing the web page. Both decide how much work the merge is.
+- Not known yet: which React Native version Style, Perks and Scan each use, and what Food's Flutter app does besides showing its website. Both decide how much work the merge is.
 - In act 4 the phone shows Home only.
 - The measures in Data are example targets, not real figures.
 - In the presentation, the Technology beat plays the four store files becoming one once. Its replay buttons are only in Explore.
