@@ -1,6 +1,6 @@
 // The panel in acts 1, 2 and 4: the story around the one app.
 import { useEffect, useState } from 'react';
-import { APPS, PAINS, BUSINESS_PAINS, DESIGN, TECH, ARCH, RECS, DATA, UPKEEP, ROADMAP, RISKS } from './steps.js';
+import { APPS, PAINS, BUSINESS_PAINS, DESIGN, TECH, ARCH, RECS, DATA, UPKEEP, ROADMAP, RISKS, HACKATHON } from './steps.js';
 import { AppIcon } from './story-phone.jsx';
 import { Why } from './panel.jsx';
 
@@ -633,6 +633,45 @@ function Upkeep() {
   );
 }
 
+/** What a two-day hackathon shows at the end, and what it builds and leaves out. */
+export function Hackathon() {
+  const { demo, build, skip } = HACKATHON;
+  return (
+    <div className="hack">
+      <div className="hack-demo">
+        <h4>The demo at the end of day 2</h4>
+        <ol>
+          {demo.map((d, i) => <li key={d.title} style={{ '--i': i }} data-mark={`hk-demo-${i}`}><i>{i + 1}</i><b>{d.title}</b><span>{d.text}</span></li>)}
+        </ol>
+      </div>
+      <div className="hack-build"><h4>We build</h4><ul>{build.map((x, i) => <li key={x} style={{ '--i': i }}>{x}</li>)}</ul></div>
+      <div className="hack-skip" data-mark="hk-skip"><h4>We leave out, on purpose</h4><ul>{skip.map((x, i) => <li key={x} style={{ '--i': i }}>{x}</li>)}</ul></div>
+    </div>
+  );
+}
+
+/** Who does what in the two days, and what we know at the end. */
+export function HackathonPlan() {
+  const { slots, squads, learn } = HACKATHON;
+  return (
+    <div className="hack-plan">
+      <div className="hp-grid" role="table" aria-label="Who does what in the two days">
+        <div className="hp-row hp-head" role="row"><span role="columnheader">Squad</span>{slots.map((t) => <span key={t} role="columnheader">{t}</span>)}</div>
+        {squads.map((q, i) => (
+          <div key={q.id} className="hp-row" role="row" data-app={q.app || undefined} style={{ '--i': i }}>
+            <span className="hp-who" role="rowheader"><b>{q.who}</b><small>{q.from}</small></span>
+            {q.cells.map((c, k) => <span key={k} role="cell" className="hp-cell" data-mark={`hp-${q.id}-${k}`}>{c}</span>)}
+          </div>
+        ))}
+      </div>
+      <div className="hp-learn" data-mark="hp-learn">
+        <h4>What we will know at the end</h4>
+        <ul>{learn.map((l, i) => <li key={l.title} style={{ '--i': i }}><b>{l.title}</b><span>{l.text}</span></li>)}</ul>
+      </div>
+    </div>
+  );
+}
+
 function Roadmap() {
   return (
     <>
@@ -650,6 +689,12 @@ function Roadmap() {
         <ul className="risks">
           {RISKS.map((r, i) => <li key={r.risk} style={{ '--i': i }}><b>{r.risk}</b><span>{r.plan}</span></li>)}
         </ul>
+      </div>
+      <div className="card-list">
+        <h3>Two days to prove it: a hackathon</h3>
+        <Hackathon />
+        <HackathonPlan />
+        <p className="aside">{HACKATHON.note}</p>
       </div>
       <div className="finale">
         <p>Four apps become one</p>

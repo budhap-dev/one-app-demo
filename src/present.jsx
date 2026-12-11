@@ -6,7 +6,7 @@ import { APPS, PAINS, BUSINESS_PAINS, TECH, RECS, ROADMAP, RISKS } from './steps
 import { BEATS, PRESENT_ACTS } from './beats.js';
 import { Phone } from './phone.jsx';
 import { AppIcon } from './story-phone.jsx';
-import { TodayMap, Builds, Repos, Binary, Contract, ArchOne, EventFlow, Roles, Releases } from './story-panel.jsx';
+import { TodayMap, Builds, Repos, Binary, Contract, ArchOne, EventFlow, Roles, Releases, Hackathon, HackathonPlan } from './story-panel.jsx';
 import { THEMES } from './panel.jsx';
 import { Marks } from './marks.jsx';
 import './present.css';
@@ -336,6 +336,8 @@ const VISUALS = {
   teams: Teams,
   roles: Roles,
   releases: Releases,
+  hackathon: Hackathon,
+  'hackathon-plan': HackathonPlan,
   roadmap: Roadmap,
   risks: Risks,
 };

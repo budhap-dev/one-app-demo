@@ -68,7 +68,7 @@ Everything in this section is built, unless section 9 says otherwise.
 
 The demo has two modes.
 
-- **Presentation** is what a laptop opens on. It shows one point at a time, full screen, in 31 beats across the four acts, for an audience of both technical and non-technical people. Each beat has a short title, a few lines, and one picture: a diagram, a set of cards, or the live phone. Hand-drawn circles, underlines, braces, arrows and notes in red marker, and a highlighter on a key word in a title, then draw onto the points that matter, one after another. Beats slide between each other, and an act opens with a large numbered card. In act 3 the phone is live, so the presenter can tap it.
+- **Presentation** is what a laptop opens on. It shows one point at a time, full screen, in 33 beats across the four acts, for an audience of both technical and non-technical people. Each beat has a short title, a few lines, and one picture: a diagram, a set of cards, or the live phone. Hand-drawn circles, underlines, braces, arrows and notes in red marker, and a highlighter on a key word in a title, then draw onto the points that matter, one after another. Beats slide between each other, and an act opens with a large numbered card. In act 3 the phone is live, so the presenter can tap it.
 - **Explore** is the full page described in the rest of this section: phone, story panel and controls. The Explore button, the E key or a link to a step (such as `#plan`) opens it, on the step that matches the beat. "Back to the presentation" returns to the same beat. A phone opens on Explore.
 
 | Key | Does |
