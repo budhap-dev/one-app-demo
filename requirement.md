@@ -2,7 +2,7 @@
 
 Read this first when starting a new session. It says what the project is for, what must not change, what is already built, and what is left. `README.md` covers running, deploying and presenting the demo.
 
-Last updated: 11 December 2026
+Last updated: 15 December 2026
 
 ## 1. Ground rules
 
@@ -181,6 +181,7 @@ The wording for every step is in `src/steps.js`. The example measures in Data ar
 | `index.html` | The page that loads `src/main.jsx` |
 | `vite.config.js` | Build settings, and `mockApi()`, which runs `api/*.js` during `npm run dev` and `npm run preview` |
 | `scripts/engine.test.mjs` | Tests for the mock API |
+| `prompts/react-native-shell.md` | A prompt for building the React Native shell elsewhere. Not used by this demo |
 
 ## 6. Mock API
 
@@ -281,6 +282,7 @@ Real payments, real sign-in, a combined basket for Food and Style, a database, a
 2h. Done, not yet reviewed, after the owner asked on 11 December 2026: the switches in Explore show only on the steps where they change something, and none show in acts 1 and 2. A changed switch stays in view in the one app.
 2i. Done, not yet reviewed, after the owner asked on 11 December 2026: scanning the same item again adds to its line in the trolley, with a count, instead of adding a new line.
 2j. Done, not yet reviewed, after the owner asked on 11 December 2026 for everything to be checked: the act 1 callouts had purple text on a dark background, and are now white. Faded boxes in the Explore map, and a few slightly faded labels, are now readable. Wording that was left from before the package approach was corrected: .aab instead of APK, tabs for Style, Perks and Scan only, Food's website opening from Home, and no fixed "she" or "her" for a customer who can be changed. Opening a second app in act 1 now counts as finding the sign-in problem, as its hint says.
+2k. Done, not yet reviewed, after the owner asked on 15 December 2026: a prompt for building the React Native shell on another laptop, in `prompts/react-native-shell.md`. It follows the owner's request for four tabs, two web views (Food and Style) and two native (Perks and Scan), so Food is a tab there, while this demo opens it from Home. Brand values are blank in the prompt, and must be filled in only on the other laptop, never in this repository.
 3. Done: the repository is at https://github.com/budhap-dev/one-app-demo. It is **public**, because that lets the owner protect `main` without a paid plan. Anyone can read it, so ground rule 2 matters even more.
 4. Done: pull request 1 was merged into `main` on 10 December 2026.
 5. Done: the owner asked for it, and `main` was deployed to https://one-app-demo.vercel.app on 11 December 2026. On the same day the Vercel project was connected to the GitHub repository, so every merge to `main` now deploys to production, and every pull request gets its own preview link.
