@@ -100,6 +100,7 @@ If the network drops, the app runs the same mock API inside the browser, so the 
 | `index.html` | The page that loads the app |
 | `public/` | Fonts (Fira Sans, and Caveat for the marker notes, both under the Open Font License) |
 | `scripts/` | Tests |
+| `prompts/` | A prompt for building the React Native shell with a coding assistant |
 | `vite.config.js` | Build settings, and the mock API for local running |
 
 To change any wording in Explore, edit `src/steps.js`. For the presentation, edit `src/beats.js`.
